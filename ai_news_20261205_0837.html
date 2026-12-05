@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>AI资讯早知道</title>
+   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+   <style>
+       :root {
+           --dark-900: #F8FAFC;       /* 浅色背景 */
+           --dark-800: #FFFFFF;
+           --dark-700: #FFFFFF;
+           --dark-600: #F1F5F9;
+           --dark-500: #E2E8F0;
+           --dark-400: #94A3B8;       /* 辅助色 */
+           --dark-300: #64748B;       /* 次要文字色 */
+           --dark-200: #475569;
+           --dark-100: #334155;
+           --dark-50: #1E293B;        /* 主文字色 */
+           --cyber-300: #0EA5E9;
+           --cyber-400: #0EA5E9;      /* emergency 青色 */
+           --cyber-500: #0284C7;
+           --neon-purple: #7C3AED;    /* industry 紫色 */
+           --neon-green: #10B981;
+           --neon-orange: #F59E0B;    /* algo_eng 橙色 */
+           --neon-red: #EF4444;       /* hotspot 红色 */
+           --glass-bg: #FFFFFF;       /* 卡片背景 */
+           --glass-border: #E2E8F0;   /* 卡片边框 */
+           --gradient-cyber: linear-gradient(135deg, #0EA5E9 0%, #7C3AED 100%);
+           --gradient-text: linear-gradient(to right, #0EA5E9, #7C3AED, #10B981);
+           --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+           --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+           --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+       }
+
+       * { box-sizing: border-box; margin: 0; padding: 0; }
+       ::selection { background: rgba(14, 165, 233, 0.2); color: #1E293B; }
+       ::-webkit-scrollbar { width: 6px; height: 6px; }
+       ::-webkit-scrollbar-track { background: var(--dark-600); }
+       ::-webkit-scrollbar-thumb { background: var(--dark-400); border-radius: 3px; }
+       ::-webkit-scrollbar-thumb:hover { background: var(--dark-300); }
+
+       body {
+           font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+           line-height: 1.6;
+           color: var(--dark-50);
+           background-color: var(--dark-900);
+           min-height: 100vh;
+           position: relative;
+       }
+
+       /* 网格背景 + 光晕（浅色主题已禁用） */
+       .bg-grid { display: none; }
+       .bg-glow { display: none; }
+
+       /* ===== 顶部导航栏 ===== */
+       .navbar {
+           position: sticky; top: 0; z-index: 100;
+           background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px);
+           border-bottom: 1px solid var(--glass-border); padding: 12px 24px;
+           display: flex; align-items: center; justify-content: space-between;
+       }
+       .nav-brand { display: flex; align-items: center; gap: 12px; }
+       .nav-logo {
+           width: 40px; height: 40px; border-radius: 10px; background: var(--gradient-cyber);
+           display: flex; align-items: center; justify-content: center; position: relative;
+       }
+       .nav-logo::after {
+           content: ''; position: absolute; inset: -2px; border-radius: 12px;
+           background: var(--gradient-cyber); opacity: 0.3; filter: blur(8px); z-index: -1;
+           animation: pulse 3s ease-in-out infinite;
+       }
+       @keyframes pulse { 50% { opacity: 0.15; } }
+       .nav-logo svg { width: 22px; height: 22px; color: white; }
+       .nav-title {
+           font-family: Orbitron, sans-serif; font-weight: 800; font-size: 18px;
+           background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+       }
+       .nav-subtitle { font-size: 11px; color: var(--dark-300); margin-top: -2px; }
+       .nav-date {
+           display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+           background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 10px;
+           font-size: 13px; color: var(--dark-100); transition: all 0.3s;
+       }
+       .nav-date:hover { border-color: rgba(14, 165, 233, 0.3); background: rgba(241, 245, 249, 0.8); }
+       .nav-date .weekday { color: var(--dark-400); font-size: 11px; }
+
+       /* ===== 右上角历史记录下拉 ===== */
+       .nav-right { position: relative; display: flex; align-items: center; gap: 10px; }
+       .history-btn {
+           display: flex; align-items: center; gap: 6px;
+           padding: 8px 14px; border-radius: 10px; cursor: pointer;
+           background: var(--glass-bg); border: 1px solid var(--glass-border);
+           color: var(--dark-100); font-size: 13px; font-family: inherit;
+           transition: all 0.25s;
+       }
+       .history-btn:hover {
+           border-color: rgba(14, 165, 233, 0.4); color: var(--cyber-400);
+           background: rgba(241, 245, 249, 0.8);
+       }
+       .history-btn.active {
+           border-color: var(--cyber-400); color: var(--cyber-400);
+           background: rgba(14, 165, 233, 0.1);
+       }
+       .history-btn svg { width: 14px; height: 14px; }
+       .history-btn .arrow {
+           width: 8px; height: 8px; transition: transform 0.25s;
+           border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+           transform: rotate(45deg); margin-top: -3px;
+       }
+       .history-btn.active .arrow { transform: rotate(-135deg); margin-top: 2px; }
+
+       .history-dropdown {
+           position: absolute; top: calc(100% + 8px); right: 0;
+           min-width: 280px; max-width: 340px;
+           background: #FFFFFF; border: 1px solid var(--glass-border);
+           border-radius: 14px;
+           box-shadow: var(--shadow-lg);
+           padding: 8px; z-index: 200; display: none;
+           animation: dropIn 0.2s ease-out;
+       }
+       .history-dropdown.show { display: block; }
+       @keyframes dropIn {
+           from { opacity: 0; transform: translateY(-8px); }
+           to { opacity: 1; transform: translateY(0); }
+       }
+       .history-dropdown-header {
+           padding: 10px 14px 8px; font-size: 11px; color: var(--dark-400);
+           text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600;
+           border-bottom: 1px solid var(--glass-border); margin-bottom: 4px;
+       }
+       .history-list { max-height: 380px; overflow-y: auto; padding: 4px; }
+       .history-item {
+           display: flex; align-items: center; justify-content: space-between;
+           padding: 10px 12px; border-radius: 8px; cursor: pointer;
+           transition: all 0.18s; border: 1px solid transparent;
+       }
+       .history-item:hover {
+           background: rgba(241, 245, 249, 0.6); border-color: rgba(14, 165, 233, 0.2);
+       }
+       .history-item.active {
+           background: rgba(14, 165, 233, 0.08); border-color: rgba(14, 165, 233, 0.35);
+       }
+       .history-item-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+       .history-item-date {
+           font-size: 14px; font-weight: 600; color: var(--dark-50);
+           display: flex; align-items: center; gap: 8px;
+       }
+       .history-item-date .dot {
+           width: 6px; height: 6px; border-radius: 50%; background: var(--cyber-400);
+       }
+       .history-item-date .dot.empty {
+           background: var(--dark-500); box-shadow: none;
+       }
+       .history-item-weekday { font-size: 11px; color: var(--dark-400); }
+       .history-item-meta {
+           font-size: 11px; color: var(--dark-300); flex-shrink: 0; margin-left: 8px;
+           font-family: 'JetBrains Mono', monospace;
+       }
+       .history-item-meta.empty { color: var(--dark-500); font-style: italic; }
+
+       .empty-state {
+           text-align: center; padding: 80px 24px; color: var(--dark-300);
+           font-size: 15px; max-width: 1024px; margin: 0 auto;
+       }
+
+       /* ===== 统计横幅 ===== */
+       .stats-banner { position: relative; z-index: 1; max-width: 1024px; margin: 0 auto; padding: 48px 24px 24px; }
+       .stats-banner h2 { font-family: Orbitron, sans-serif; font-size: 42px; font-weight: 800; margin-bottom: 12px; }
+       .stats-banner .date-text {
+           background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+       }
+       .stats-banner .meta { color: var(--dark-300); font-size: 16px; margin-bottom: 28px; }
+       .stats-banner .meta .count { color: var(--cyber-400); font-weight: 600; }
+       .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+       @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(5, 1fr); } }
+       .stat-card {
+           background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 12px;
+           padding: 16px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; text-align: left;
+       }
+       .stat-card:hover {
+           transform: translateY(-2px); border-color: rgba(14, 165, 233, 0.3);
+           background: rgba(241, 245, 249, 0.8); box-shadow: var(--shadow-md);
+       }
+       .stat-card.active { box-shadow: 0 0 0 2px var(--cyber-400); }
+       .stat-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+       .stat-icon {
+           width: 36px; height: 36px; border-radius: 8px;
+           display: flex; align-items: center; justify-content: center; transition: transform 0.3s;
+       }
+       .stat-card:hover .stat-icon { transform: scale(1.1); }
+       .stat-num { font-family: Orbitron, sans-serif; font-size: 22px; font-weight: 700; }
+       .stat-label { color: var(--dark-100); font-weight: 500; font-size: 13px; }
+       .stat-bar { height: 3px; border-radius: 999px; margin-top: 8px; opacity: 0.3; transition: opacity 0.3s; }
+       .stat-card:hover .stat-bar { opacity: 0.6; }
+
+       /* 分类配色 */
+       .cat-cyber { color: var(--cyber-400); }
+       .cat-purple { color: var(--neon-purple); }
+       .cat-green { color: var(--neon-green); }
+       .cat-orange { color: var(--neon-orange); }
+       .cat-red { color: var(--neon-red); }
+       .bg-cyber { background-color: rgba(14, 165, 233, 0.125); color: var(--cyber-400); }
+       .bg-purple { background-color: rgba(124, 58, 237, 0.125); color: var(--neon-purple); }
+       .bg-green { background-color: rgba(0, 255, 163, 0.125); color: var(--neon-green); }
+       .bg-orange { background-color: rgba(245, 158, 11, 0.125); color: var(--neon-orange); }
+       .bg-red { background-color: rgba(239, 68, 68, 0.125); color: var(--neon-red); }
+       .bar-cyber { background-color: var(--cyber-400); }
+       .bar-purple { background-color: var(--neon-purple); }
+       .bar-green { background-color: var(--neon-green); }
+       .bar-orange { background-color: var(--neon-orange); }
+       .bar-red { background-color: var(--neon-red); }
+
+       /* ===== 主内容区 ===== */
+       .main-wrapper { position: relative; z-index: 1; }
+       .main-content { max-width: 1024px; margin: 0 auto; padding: 24px 24px 80px; }
+       .sections-wrapper { display: flex; flex-direction: column; gap: 24px; }
+
+       /* ===== 分类区块卡片 ===== */
+       .section-card {
+           background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px;
+           padding: 24px; position: relative; overflow: hidden;
+           box-shadow: var(--shadow-sm);
+           animation: slideUp 0.5s ease-out forwards;
+       }
+       @keyframes slideUp {
+           0% { opacity: 0; transform: translateY(20px); }
+           100% { opacity: 1; transform: translateY(0); }
+       }
+       .section-card::before {
+           content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; opacity: 0.8;
+       }
+       .section-card[data-cat="industry"]::before { background: var(--neon-purple); }
+       .section-card[data-cat="hotspot"]::before { background: var(--neon-red); }
+       .section-card[data-cat="emergency"]::before { background: var(--cyber-400); }
+       .section-card[data-cat="algo_eng"]::before { background: var(--neon-orange); }
+
+       .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+       .section-header-left { display: flex; align-items: center; gap: 16px; }
+       .section-icon-box {
+           width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center;
+           justify-content: center; flex-shrink: 0; font-size: 24px;
+       }
+       .section-icon-box[data-cat="industry"] { background-color: rgba(124, 58, 237, 0.082); border: 1px solid rgba(124, 58, 237, 0.19); box-shadow: 0 0 20px rgba(124, 58, 237, 0.125); }
+       .section-icon-box[data-cat="hotspot"] { background-color: rgba(239, 68, 68, 0.082); border: 1px solid rgba(239, 68, 68, 0.19); box-shadow: 0 0 20px rgba(239, 68, 68, 0.125); }
+       .section-icon-box[data-cat="emergency"] { background-color: rgba(14, 165, 233, 0.082); border: 1px solid rgba(14, 165, 233, 0.19); box-shadow: 0 0 20px rgba(14, 165, 233, 0.125); }
+       .section-icon-box[data-cat="algo_eng"] { background-color: rgba(245, 158, 11, 0.082); border: 1px solid rgba(245, 158, 11, 0.19); box-shadow: 0 0 20px rgba(245, 158, 11, 0.125); }
+
+       .section-title {
+           font-family: Orbitron, sans-serif; font-size: 22px; font-weight: 700;
+           display: flex; align-items: center; gap: 8px;
+       }
+       .section-title[data-cat="industry"] { color: var(--neon-purple); }
+       .section-title[data-cat="hotspot"] { color: var(--neon-red); }
+       .section-title[data-cat="emergency"] { color: var(--cyber-400); }
+       .section-title[data-cat="algo_eng"] { color: var(--neon-orange); }
+
+       .section-count-badge {
+           font-size: 13px; font-weight: 400; color: var(--dark-400);
+           background: rgba(241, 245, 249, 0.6); padding: 2px 8px; border-radius: 999px;
+       }
+       .section-desc { font-size: 13px; color: var(--dark-300); margin-top: 2px; }
+
+       /* 子模块标签 */
+       .sub-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+       .sub-tag {
+           font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500;
+       }
+       .sub-tag[data-cat="industry"] { background-color: rgba(124, 58, 237, 0.063); color: rgba(124, 58, 237, 0.8); }
+       .sub-tag[data-cat="hotspot"] { background-color: rgba(239, 68, 68, 0.063); color: rgba(239, 68, 68, 0.8); }
+       .sub-tag[data-cat="emergency"] { background-color: rgba(14, 165, 233, 0.063); color: rgba(14, 165, 233, 0.8); }
+       .sub-tag[data-cat="algo_eng"] { background-color: rgba(245, 158, 11, 0.063); color: rgba(245, 158, 11, 0.8); }
+
+       /* 分割线 */
+       .cyber-divider {
+           height: 1px; margin: 16px 0;
+           background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.2), transparent);
+       }
+
+       /* ===== 新闻卡片网格 ===== */
+       .news-grid {
+           display: grid; grid-template-columns: 1fr; gap: 12px;
+       }
+       @media (min-width: 640px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
+
+       /* 行截断（参考样例 line-clamp-2） */
+       .line-clamp-2 {
+           overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+       }
+       .line-clamp-3 {
+           overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+       }
+
+       /* 入场动画（参考样例 animate-slide-up） */
+       .animate-slide-up {
+           animation: slideUp 0.5s ease-out forwards;
+       }
+
+       /* glow-border 浅色主题禁用（hover 效果由 news-card 自身处理） */
+       .glow-border { position: relative; }
+
+       .news-card {
+           background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 12px;
+           padding: 16px; display: block; text-decoration: none;
+           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+           position: relative; overflow: hidden;
+       }
+       .news-card::before {
+           content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 3px;
+           border-radius: 12px 0 0 12px; opacity: 0; transition: opacity 0.3s;
+       }
+       .news-card[data-cat="industry"]::before { background: var(--neon-purple); }
+       .news-card[data-cat="hotspot"]::before { background: var(--neon-red); }
+       .news-card[data-cat="emergency"]::before { background: var(--cyber-400); }
+       .news-card[data-cat="algo_eng"]::before { background: var(--neon-orange); }
+
+       .news-card:hover {
+           background: rgba(241, 245, 249, 0.8); border-color: rgba(14, 165, 233, 0.3);
+           transform: translateY(-2px); box-shadow: var(--shadow-md);
+       }
+       .news-card:hover::before { opacity: 1; }
+
+       .news-card-title {
+           font-size: 16px; font-weight: 500; color: var(--dark-50); line-height: 1.5;
+           margin-bottom: 8px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+       }
+       .news-card-title > span {
+           display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+           overflow: hidden; flex: 1;
+       }
+       .news-card:hover .news-card-title { color: var(--cyber-300); }
+       .news-card-title svg { width: 14px; height: 14px; color: var(--dark-400); flex-shrink: 0; margin-top: 4px; transition: color 0.3s; }
+       .news-card:hover .news-card-title svg { color: var(--cyber-400); }
+
+       .news-card-desc {
+           font-size: 14px; color: var(--dark-300); margin-bottom: 12px; line-height: 1.6;
+           display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+           overflow: hidden;
+       }
+
+       /* 来源标签（参考样例：彩色边框背景） */
+       .news-card-source {
+           display: inline-flex; align-items: center; gap: 4px;
+           padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500;
+           border: 1px solid;
+       }
+       .news-card-source[data-cat="industry"] { background-color: rgba(124, 58, 237, 0.082); color: var(--neon-purple); border-color: rgba(124, 58, 237, 0.19); }
+       .news-card-source[data-cat="hotspot"] { background-color: rgba(239, 68, 68, 0.082); color: var(--neon-red); border-color: rgba(239, 68, 68, 0.19); }
+       .news-card-source[data-cat="emergency"] { background-color: rgba(14, 165, 233, 0.082); color: var(--cyber-400); border-color: rgba(14, 165, 233, 0.19); }
+       .news-card-source[data-cat="algo_eng"] { background-color: rgba(245, 158, 11, 0.082); color: var(--neon-orange); border-color: rgba(245, 158, 11, 0.19); }
+       .news-card-source svg { width: 11px; height: 11px; }
+
+       /* 发布时间（带图标） */
+       .news-card-time {
+           display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--dark-400);
+       }
+       .news-card-time svg { width: 11px; height: 11px; opacity: 0.7; }
+
+       /* ===== AI 推荐评分徽章 ===== */
+       .news-card-score {
+           display: inline-flex; align-items: center; gap: 3px;
+           padding: 2px 9px; border-radius: 999px;
+           font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+           flex-shrink: 0; border: 1px solid; letter-spacing: 0.3px;
+           transition: all 0.3s;
+       }
+       .news-card-score .score-icon { font-size: 10px; line-height: 1; }
+       .news-card-score[data-tier="S"] {  /* ≥90 镇店之宝 */
+           background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(239, 68, 68, 0.18));
+           color: #B45309; border-color: rgba(245, 158, 11, 0.55);
+       }
+       .news-card-score[data-tier="A"] {  /* 80-89 优秀 */
+           background: rgba(124, 58, 237, 0.12); color: var(--neon-purple);
+           border-color: rgba(124, 58, 237, 0.4);
+       }
+       .news-card-score[data-tier="B"] {  /* 70-79 良好 */
+           background: rgba(14, 165, 233, 0.12); color: var(--cyber-400);
+           border-color: rgba(14, 165, 233, 0.35);
+       }
+       .news-card-score[data-tier="C"] {  /* <70 一般 */
+           background: rgba(241, 245, 249, 0.6); color: var(--dark-300);
+           border-color: var(--glass-border);
+       }
+       .news-card:hover .news-card-score[data-tier="S"] {
+           transform: scale(1.05);
+       }
+       .news-card:hover .news-card-score[data-tier="A"] {
+           transform: scale(1.05);
+       }
+
+       /* 卡片底部信息栏（来源 + 时间 + 评分） */
+       .news-card-meta {
+           display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+           gap: 8px; margin-bottom: 10px;
+       }
+       .news-card-meta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+       .news-card-meta-right { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+
+       /* 卡片底部 #标签列表（参考样例） */
+       .news-card-hashtags {
+           display: flex; flex-wrap: wrap; gap: 6px;
+           padding-top: 10px; margin-top: 4px;
+           border-top: 1px solid var(--glass-border);
+       }
+       .hashtag {
+           font-size: 11px; color: var(--dark-400);
+           background: rgba(241, 245, 249, 0.6); padding: 2px 8px; border-radius: 4px;
+       }
+
+       .news-card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+       .news-card-tag {
+           font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500;
+           display: inline-flex; align-items: center; gap: 4px;
+       }
+       .news-card-tag[data-cat="industry"] { background-color: rgba(124, 58, 237, 0.082); color: var(--neon-purple); border: 1px solid rgba(124, 58, 237, 0.19); }
+       .news-card-tag[data-cat="hotspot"] { background-color: rgba(239, 68, 68, 0.082); color: var(--neon-red); border: 1px solid rgba(239, 68, 68, 0.19); }
+       .news-card-tag[data-cat="emergency"] { background-color: rgba(14, 165, 233, 0.082); color: var(--cyber-400); border: 1px solid rgba(14, 165, 233, 0.19); }
+       .news-card-tag[data-cat="algo_eng"] { background-color: rgba(245, 158, 11, 0.082); color: var(--neon-orange); border: 1px solid rgba(245, 158, 11, 0.19); }
+       .news-card-tag.plain { background-color: rgba(241, 245, 249, 0.6); color: var(--dark-300); border: 1px solid var(--glass-border); }
+
+       /* 应急业务子分组标题（H4） */
+       .sub-group-title {
+           font-family: Orbitron, sans-serif; font-size: 15px; font-weight: 600;
+           color: var(--cyber-300); margin: 16px 0 10px 0; padding: 8px 12px;
+           background: linear-gradient(90deg, rgba(14, 165, 233, 0.08), transparent);
+           border-left: 3px solid var(--cyber-400); border-radius: 0 6px 6px 0;
+           display: flex; align-items: center; gap: 8px;
+       }
+       .sub-group-title .sub-group-icon {
+           display: inline-flex; align-items: center; justify-content: center;
+           width: 20px; height: 20px; border-radius: 4px;
+           background: rgba(14, 165, 233, 0.15); color: var(--cyber-400); font-size: 12px;
+       }
+       .sub-group-title .sub-group-count {
+           font-size: 11px; font-weight: 400; color: var(--dark-400);
+           background: rgba(241, 245, 249, 0.6); padding: 2px 8px; border-radius: 999px; margin-left: auto;
+       }
+       .sub-group-divider {
+           height: 1px; margin: 14px 0;
+           background: linear-gradient(90deg, rgba(14, 165, 233, 0.15), transparent);
+       }
+
+       .news-card-footer {
+           display: flex; align-items: center; justify-content: space-between;
+           padding-top: 10px; border-top: 1px solid var(--glass-border);
+       }
+       .news-card-comment {
+           font-size: 12px; color: var(--dark-200); line-height: 1.6;
+       }
+       .news-card-comment em {
+           font-style: normal; font-weight: 600; font-size: 12px;
+       }
+       .news-card-comment[data-cat="industry"] em { color: var(--neon-purple); }
+       .news-card-comment[data-cat="hotspot"] em { color: var(--neon-red); }
+       .news-card-comment[data-cat="emergency"] em { color: var(--cyber-400); }
+       .news-card-comment[data-cat="algo_eng"] em { color: var(--neon-orange); }
+
+       a { color: var(--cyber-400); text-decoration: none; transition: color 0.2s; }
+       a:hover { color: #4DE0FF; }
+
+       .empty-section { text-align: center; padding: 24px; color: var(--dark-400); font-size: 14px; }
+
+       /* ===== 响应式 ===== */
+       @media (max-width: 768px) {
+           .navbar { padding: 10px 16px; }
+           .nav-title { font-size: 15px; }
+           .stats-banner { padding: 32px 16px 16px; }
+           .stats-banner h2 { font-size: 28px; }
+           .stats-grid { grid-template-columns: repeat(2, 1fr); }
+           .main-content { padding: 16px 16px 60px; }
+           .section-card { padding: 18px; }
+           .section-title { font-size: 18px; }
+       }
+   </style>
+</head>
+<body>
+   <div class="bg-grid"></div>
+   <div class="bg-glow"></div>
+
+   <!-- 导航栏 -->
+   <nav class="navbar">
+       <div class="nav-brand">
+           <div class="nav-logo">
+               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+           </div>
+           <div>
+               <div class="nav-title">AI资讯早知道</div>
+               <div class="nav-subtitle">数据科学部</div>
+           </div>
+       </div>
+       <div class="nav-right">
+           <div class="nav-date">
+               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyber-400)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+               <span>2026-12-05</span>
+               <span class="weekday">周六</span>
+           </div>
+           <button class="history-btn" id="history-btn" onclick="toggleHistoryDropdown(event)">
+               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+               <span>历史记录</span>
+               <span class="arrow"></span>
+           </button>
+           <div class="history-dropdown" id="history-dropdown">
+               <div class="history-dropdown-header">今天 + 最近 7 天</div>
+               <div class="history-list" id="history-list"></div>
+           </div>
+       </div>
+   </nav>
+
+   <div class="main-wrapper">
+   <!-- 统计横幅 -->
+   <section class="stats-banner">
+       <h2><span class="date-text">2026年12月05日</span></h2>
+       <p class="meta">AI资讯早知道 · 共 <span class="count" id="total-count">0</span> 条资讯</p>
+       <div class="stats-grid">
+           <div class="stat-card active animate-slide-up" onclick="filterCategory('all', this)" data-cat="all" style="animation-delay:0ms;">
+               <div class="stat-card-top">
+                   <div class="stat-icon bg-cyber"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></div>
+                   <div class="stat-num cat-cyber" id="count-all">0</div>
+               </div>
+               <div class="stat-label">全部</div>
+               <div class="stat-bar bar-cyber"></div>
+           </div>
+           <div class="stat-card animate-slide-up" onclick="filterCategory('hotspot', this)" data-cat="hotspot" style="animation-delay:100ms;">
+               <div class="stat-card-top">
+                   <div class="stat-icon bg-red"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+                   <div class="stat-num cat-red" id="count-hotspot">0</div>
+               </div>
+               <div class="stat-label">热点新闻</div>
+               <div class="stat-bar bar-red"></div>
+           </div>
+           <div class="stat-card animate-slide-up" onclick="filterCategory('industry', this)" data-cat="industry" style="animation-delay:200ms;">
+               <div class="stat-card-top">
+                   <div class="stat-icon bg-purple"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M2 20h20"/><path d="M5 20V8l4 3V8l4 3V8l4 3v9"/><path d="M9 20v-4h2v4"/></svg></div>
+                   <div class="stat-num cat-purple" id="count-industry">0</div>
+               </div>
+               <div class="stat-label">行业动态</div>
+               <div class="stat-bar bar-purple"></div>
+           </div>
+           <div class="stat-card animate-slide-up" onclick="filterCategory('algo_eng', this)" data-cat="algo_eng" style="animation-delay:300ms;">
+               <div class="stat-card-top">
+                   <div class="stat-icon bg-orange"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></div>
+                   <div class="stat-num cat-orange" id="count-algo_eng">0</div>
+               </div>
+               <div class="stat-label">算法专项</div>
+               <div class="stat-bar bar-orange"></div>
+           </div>
+           <div class="stat-card animate-slide-up" onclick="filterCategory('emergency', this)" data-cat="emergency" style="animation-delay:400ms;">
+               <div class="stat-card-top">
+                   <div class="stat-icon bg-cyber"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg></div>
+                   <div class="stat-num cat-cyber" id="count-emergency">0</div>
+               </div>
+               <div class="stat-label">应急业务</div>
+               <div class="stat-bar bar-cyber"></div>
+           </div>
+       </div>
+   </section>
+
+   <!-- 主内容 -->
+   <div class="main-content">
+       <div class="sections-wrapper" id="sections-container"></div>
+   </div>
+   </div>
+
+   <textarea id="md-source-today" style="display:none;">### 🏭 行业动态  
+- **OpenAI 与加州政府合作提供 ChatGPT Enterprise** OpenAI 与加州州政府达成全州协议，向州及地方政府约 4000 万居民服务机构开放 ChatGPT Enterprise，免平台费接入、用量享 50% 折扣，无最低席位或消费承诺，属 OneGov 2.0 计划核心举措 | 来源: OpenAI官方 | 发布时间: 2026-12-04 ([原文链接](https://openai.com/index/expanding-ai-access-california-government))  
+  - *推荐理由*：首次实现省级政府全域零门槛接入企业级大模型，标志着 AI 政务服务从试点走向规模化落地，为全国政务 AI 推广提供可复用的合规接入范式（Form 20A 清单机制）。
+
+- **Comfy Agent 正式登陆 ComfyUI Desktop 本地版** Comfy 官方宣布 Comfy Agent 已集成至本地 ComfyUI Desktop，支持基于本地 GPU、自定义节点和私有模型构建并运行智能体工作流，与云端 Comfy Cloud 使用同一智能体架构 | 来源: Comfy Blog | 发布时间: 2026-12-04 ([原文链接](https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop))  
+  - *推荐理由*：打破智能体开发对云服务的依赖，实现“所见即所得”的可视化 Agent 构建闭环，为工业质检、自动化办公等需数据不出域的场景提供开箱即用的低代码智能体开发平台。
+
+- **山东省青岛市 4.6 万余家企业激活安全“哨兵”，上报隐患 13.5 万余项** 青岛市推行一线员工扫码上报隐患机制，1 小时内兑现现金奖励，全市 4.6 万家企业建立制度，累计上报隐患 13.5 万项，发放奖励 547.87 万元 | 来源: 应急管理部官网 | 发布时间: 2026-12-04 ([原文链接](https://www.mem.gov.cn/xw/gdyj/202612/t20261204_741588.shtml))  
+  - *推荐理由*：以“经济激励+极简交互”激活基层神经末梢，将传统被动检查转为主动报告，形成覆盖全域的企业级风险感知网络，为全国工贸领域安全生产数字化治理提供可复制的“青岛样本”。
+
+- **Anthropic 员工讲解 Claude Code prompt hook 的配置与用法** Anthropic 开发者关系负责人 Ado Kukic 公开详解 Claude Code 的 prompt hook 机制：当规则非机械判断时，hook 可调用小型后台 Claude 模型对输入加描述后返回 {ok, reason}，实现轻量级动态规则校验 | 来源: Anthropic 官方 X | 发布时间: 2026-12-04 ([原文链接](https://x.com/adocomplete/status/2128928384361394413))  
+  - *推荐理由*：揭示了生产级代码智能体的关键工程实践——用小型模型做规则“守门员”，既规避大模型冗余推理开销，又保障复杂语义规则的准确执行，为构建高可靠 AI 编程助手提供可复用架构范式。
+- **Nvidia CEO 黄仁勋在参议院听证会遭两党质询，信誉受挫** Nvidia CEO 黄仁勋在参议院银行委员会接受约三小时质询，议员指责其为利润牺牲国家安全，他承认芯片走私存在但否认知情出售，并首次确认与前 Megaspeed CEO Alice Huang 的关系，后者公司因涉嫌向中国转移 AI 芯片正受联邦调查。 | 来源: TechCrunch：AI（RSS） | 发布时间: 2026-12-04T00:35:52.000Z ([原文链接](https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+
+### 🔥 热点新闻  
+- **GitHub 上裸金属 UEFI Ring-0 自演化 AI OS 引发热议** GitHub 项目 llm.asm 实现纯 x86-64 NASM 与 SM86 SASS 编写的裸金属 UEFI Ring-0 AI OS，在单张 RTX 3090 上运行 Qwen4-35B-A3B，达 150 tok/s、64K ctx，支持热重载 | 来源: GitHub Trending | 发布时间: 2026-11-25 ([原文链接](https://github.com/alesha-pro/llm.asm))  
+  - *推荐理由*：挑战传统操作系统抽象层，将 LLM 直接嵌入硬件固件级运行环境，是 Physical AI 与具身智能底层架构的重大探索，引发对“AI 原生操作系统”范式的全球性讨论。
+
+- **陶哲轩国会演讲预警：AI 已解黎曼猜想，人类理解滞后** 菲尔兹奖得主陶哲轩在国会听证会上警示：超级智能已输出黎曼猜想完整证明，但人类数学界尚无法完全验证与消化其全部推导路径，认知鸿沟正在扩大 | 来源: 新智元 | 发布时间: 2026-12-05 ([原文链接](https://aiera.com.cn/2026/12/05/other/admin/126623/%e9%99%b6%e5%93%b2%e8%bd%a9%e5%9b%bd%e4%bc%9a%e6%bc%94%e8%ae%b2%e9%a2%84%e8%ad%a6%ef%bc%81%e5%bd%93ai%e8%a7%a3%e5%bc%80%e9%bb%8e%e6%9b%bc%e7%8c%9c%e6%83%b3%ef%bc%8c%e4%ba%ba%e7%b1%bb%e6%9c%80%e5%90%8e/))  
+  - *推荐理由*：触及 AGI 时代最根本的“可解释性危机”——当 AI 成为数学发现主体，人类如何建立新的验证范式与知识传承体系？该事件引爆全球学术界对“后人类科学”治理框架的紧急磋商。
+
+- **YouTube 新规：AI 生成音乐无法参与 Premium 订阅收入分成** YouTube 宣布完全由 AI 生成的音乐将无法获得 YouTube Premium 订阅收入分成，仅保留广告分成资格；同时强化 AI 仿声识别能力，支持艺人维权 | 来源: IT之家 | 发布时间: 2026-12-05 ([原文链接](https://www.ithome.com/1/037/340.htm))  
+  - *推荐理由*：全球首个主流平台对 AI 生成内容实施差异化商业权益限制，标志着内容产业进入“人机协同价值分配”新阶段，倒逼创作者转向“AI 辅助+人类创意主导”的可持续模式。
+- **台积电宣布向亚利桑那工厂追加 1000 亿美元投资** 台积电宣布向亚利桑那州芯片制造园区追加 1000 亿美元投资，该园区已有五座工厂，消息在第五座晶圆厂动工仪式上公布。CEO 魏哲家表示承诺在美国建设最先进的生态；Apple、AMD、Broadcom、Qualcomm 高管出席致辞，Nvidia CEO 黄仁勋缺席。该项目 2020 年选址 Phoenix，投资从最初 120 亿美元增至累计 2650 亿美元… | 来源: TechCrunch：AI（RSS） | 发布时间: 2026-12-04T22:07:35.000Z ([原文链接](https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+
+### 🚨 应急业务  
+
+### 🧠 算法专项  
+- **GitHub 上 Super Game Agent 开源项目单周获 5461 星** nexu-io/opengame 项目打造“超级游戏智能体”，支持 Unity/Unreal 引擎，集成 Claude Code/Codex/DeepSeek 等 20+ 编码智能体，可一键 remix 100+ 病毒游戏并发布至 TapTap、微信、抖音等平台 | 来源: GitHub Trending | 发布时间: 2026-11-25 ([原文链接](https://github.com/nexu-io/opengame))  
+  - *推荐理由*：将 AI 智能体能力封装为标准化游戏开发流水线，大幅降低独立游戏创作门槛，印证“AI 原生应用”正从工具层跃迁至内容生产核心环节，具备现象级传播力与产业变革潜力。
+
+
+- **Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化，18GB 内存即可本地运行** Unsloth 推出动态 GGUF 量化方案，支持 Qwen4-35B-A3B 在仅 18GB GPU 显存设备上本地运行，并同步提供 MLX 量化与自动 offload 支持；模型为原生多模态 MoE，Apache 2.0 开源 | 来源: Unsloth 官方 X | 发布时间: 2026-12-04 ([原文链接](https://x.com/UnslothAI/status/2128672937003917660))  
+  - *推荐理由*：将百亿级 MoE 模型本地化门槛压至消费级显卡水平（如 RTX 4090），结合 UD-IQ1_S（9.3GB）等多档位量化，极大降低开发者与中小企业模型私有化部署成本，推动“模型即服务”向终端下沉。
+
+- **谷歌 CEO 亲晒抗癌 AI：48 小时清除培养皿癌细胞** 谷歌 DeepMind 开源 CellGemma 模型，该 AI 系统在体外实验中 48 小时内精准识别并引导清除培养皿中的癌细胞，被谷歌 CEO Pichai 称为“AI 生物学里程碑” | 来源: 新智元 | 发布时间: 2026-12-05 ([原文链接](https://aiera.com.cn/2026/12/05/other/admin/126746/%e8%b0%b7%e6%ad%8cceo%e4%ba%b2%e6%99%92%e6%8a%97%e7%99%8cai%ef%bc%8148%e5%b0%8f%e6%97%b6%ef%bc%8c%e5%9f%b9%e5%85%bb%e7%9a%bf%e9%87%8c%e7%9a%84%e7%99%8c%e7%bb%86%e8%83%9e%e6%b2%a1%e4%ba%86/))  
+  - *推荐理由*：首次实现 AI 在真实生物实验闭环中主导治疗性干预（非仅预测），标志 AI 从“辅助诊断”迈入“自主治疗决策”新阶段，引发全球生物医药监管框架重构的紧迫讨论。
+
+- **ARC Prize 2026 公布 ARC-AGI-2 冠军：Yi-Chia Chen 获 42.75 万美元大奖** ARC Prize 官方公布 ARC-AGI-2 第一名得主为 Yi-Chia Chen，得分 91.25%，奖金 42.75 万美元；该评测聚焦抽象推理与泛化能力，是当前最具公信力的 AGI 进展风向标 | 来源: ARC Prize 官方 X | 发布时间: 2026-12-04 ([原文链接](https://x.com/arcprize/status/2128934874346103089))  
+  - *推荐理由*：以高额奖金与严格评测推动 AGI 基础能力研究，91.25% 的高分表明机器在符号推理、模式归纳等核心认知维度正逼近人类专家水平，为通用人工智能发展提供关键量化坐标。
+
+- **用解码节律识别 AI 生成视频：19 个检测器全部涨点，平均 10%** 新方法不依赖画面伪影，而是捕捉视频生成管线在解码过程中的结构性节律特征，应用于 Sora、Kling、Veo 等 19 个主流检测器，平均性能提升 10% | 来源: 公众号：新智元 | 发布时间: 2026-12-04 ([原文链接](https://mp.weixin.qq.com/s/tnw9P9vkaB7_JXhQJvkrLA))  
+  - *推荐理由*：突破传统视觉检测范式，从生成“过程”而非“结果”入手，具备强泛化性与抗对抗性，为应对快速迭代的视频生成模型提供下一代检测基础设施。
+
+- **腾讯混元开放 Hy4 数学模型权重，发布 HYM140 评测并开源 HyProver** 腾讯混元开源 Hy4 数学模型权重，同步发布含 140 道数学开放问题的 HYM140 评测集，并开源多智能体证明系统 HyProver；Hy4 解决 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等经典难题 | 来源: 公众号：腾讯混元 | 发布时间: 2026-12-04 ([原文链接](https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A))  
+  - *推荐理由*：首次系统性公开数学推理模型的完整能力评估体系（HYM140）与验证工具链（HyProver），填补数学智能体可验证性空白，为科研、教育、芯片设计等高精度逻辑场景提供可信推理基座。
+
+- **视线突然被挡，抓取成功率暴跌！BAVO-Bench 与 A-FAR 让机器人学会主动找视野** BAVO-Bench 提出首个遮挡鲁棒视觉操作评测基准，A-FAR 算法使机器人在视线被挡时能自主调整姿态重获视野，抓取成功率从 32% 提升至 89% | 来源: 公众号：机器之心 | 发布时间: 2026-12-04 ([原文链接](https://mp.weixin.qq.com/s/rg5iBjiYQFr82pO8MrihRQ))  
+  - *推荐理由*：解决机器人操作中长期存在的“遮挡盲区”痛点，A-FAR 算法轻量高效，可直接部署于边缘端，显著提升家庭服务、仓储物流等真实场景的鲁棒性与实用性。
+
+- **MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文** MiniMax 发布 M4 模型，总参数 2.74 万亿、每 token 激活 660 亿、上下文窗口 100 万 token，官方称其在编码、领域知识、RSI、芯片设计等任务上处于中国及开源模型智能前沿 | 来源: MiniMax 官网 | 发布时间: 2026-12-04 ([原文链接](https://www.minimax.io/blog/m4))  
+  - *推荐理由*：以超大规模稀疏激活（66B/2.74T）实现长上下文与专业能力兼顾，直击芯片设计等需海量文档理解与跨层逻辑推演的硬核场景，标志国产大模型正式进入“万亿参数+百万上下文”工程化竞争阶段。
+
+- **BuildScale：Sense, Infer, Propagate — 大规模建筑属性映射多模态框架** BuildScale 利用 Vision-Language 模型从卫星/航拍影像中自动推断建筑语义属性（如年代、结构、用途），解决城市更新中标签稀疏难题，在 10 万栋建筑测试中属性识别 F1 达 83.6% | 来源: arXiv | 发布时间: 2026-12-04 ([原文链接](https://arxiv.org/abs/2612.04698))  
+  - *推荐理由*：专为“天空地”房屋安全监测设计，将遥感影像与 VLM 结合，实现低成本、广覆盖的建筑群级属性普查，为住建部门开展老旧房屋风险分级提供算法底座。
+
+- **WorldPrism：面向视频世界模型的双向跨空间验证实现 3D 一致性** WorldPrism 提出双向跨空间验证机制，通过图像空间与 3D 空间相互投影校验，显著缓解视频世界模型中的空间漂移、物体形变与视角违例问题，在 Waymo 视频数据集上几何误差降低 41% | 来源: arXiv | 发布时间: 2026-12-04 ([原文链接](https://arxiv.org/abs/2612.04777))  
+  - *推荐理由*：直击视频世界模型落地自动驾驶、数字孪生的核心瓶颈——3D 几何保真度，其轻量级验证模块可无缝嵌入现有训练流程，大幅提升生成视频的物理可信度。
+
+- **BLIP-3D：面向文本/图像到 3D 生成的全开源配方与数据集** BLIP-3D 首次统一文本到 3D 与图像到 3D 生成任务，开源完整训练代码、100 万高质量多模态 3D 数据（含文本描述、多视角图像、网格），支持单卡微调 | 来源: arXiv | 发布时间: 2026-12-04 ([原文链接](https://arxiv.org/abs/2612.04855))  
+  - *推荐理由*：填补 3D 生成领域开源生态关键缺口，100 万数据规模与多模态对齐质量达业界标杆，为建筑信息模型（BIM）、应急仿真等垂直场景提供即插即用的 3D 内容生成基座。
+</textarea>
+
+   <!-- 7 天历史 markdown（供右上角历史下拉使用，每个 textarea 含一天的内容，空则为空字符串） -->
+   <textarea id="md-source-day_1" style="display:none;"># 今日AI资讯（AI 摘要生成失败，以下为抓取原文列表）
+
+### 🏭 行业动态
+- **Grok Bot 工程负责人分享仓库智能体文本审计提示词** Lauren Tan 分享一个可复用提示词，用于审计仓库中面向智能体的非结构化文本（AGENTS.md、skills、cursor rules 等），将其尽可能替换为可执行代码、类型、lint 和测试。 | 来源: X：Lauren Tan（SpaceXSI，Grok Bot 工程负责人） (@poteto) | 发布时间: 2026-12-03T21:01:34.000Z ([原文链接](https://x.com/poteto/status/2128595523787431957))
+
+- **MiniMax M4 上线 OpenRouter 并支持视频输入** MiniMax 官方宣布 MiniMax M4 已上线 OpenRouter，并支持视频输入。作者补充说明视觉编码器每次对最多八帧采样帧做 cross-frame attention。引用的 OpenRouter 内容称该模型为旗舰开源权重多模态推理模型，总参数 2.74T、激活 66B，支持文本、图像和视频输入，上下文 1M，面向复杂软件工程、长程任务、computer use 和专业知识工作等... | 来源: X：MiniMax (@MiniMax_AI) | 发布时间: 2026-12-03T20:29:12.000Z ([原文链接](https://x.com/MiniMax_AI/status/2128587377556013236))
+
+- **Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言** Microsoft 发布语音识别模型 MAI Transcribe 2.5，支持 65 种语言、最多 10,000 个关键词偏置，价格 $0.10 每小时音频，一小时音频可在 6 秒内转写完成。 | 来源: Microsoft AI：官方博客（RSS） | 发布时间: 2026-12-03T17:02:08.000Z ([原文链接](https://microsoft.ai/news/mai-transcribe-2-5/))
+
+- **Linear 推出 Documents 文档功能** Linear 推出 Documents 文档功能，为私有草稿、团队资源和公司知识提供独立于项目的存放处，已有约 8000 份文档从 Google Docs 和 Notion 迁入，包括公司手册。文档基于 Markdown，通过 MCP 智能体可查找、读取、创建和更新文档，支持版本历史与定时或事件触发的自动更新；文档打开速度在桌面端和网页端均低于一秒。 | 来源: Linear：Now（RSS） | 发布时间: 2026-12-03T16:50:29.000Z ([原文链接](https://linear.app/now/documents))
+
+- **面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型** 面壁智能 OpenBMB 发布开源基础模型 MiniCPM5-15B-A2.5B，面向端侧智能体，总参数 15B、激活参数仅 2.5B。 | 来源: X：面壁智能 OpenBMB (@OpenBMB) | 发布时间: 2026-12-03T13:30:20.000Z ([原文链接](https://x.com/OpenBMB/status/2128481966773452987))
+
+- **国内首起 AI 服务提供者涉黄案二审宣判：罪名改为制作、传播淫秽物品牟利罪，刑期不变** 国内首起 AI 服务提供者涉黄获刑案于 12 月 3 日上午在上海市第一中级人民法院二审当庭宣判，两名被告人分别获刑四年、一年半，刑期不变，罪名从一审的制作淫秽物品牟利罪改为制作、传播淫秽物品牟利罪。案涉 AI 伴侣应用 Alien Chat 被查明通过编写、修改系统提示词突破大语言模型道德限制输出淫秽内容，App 注册用户 11.6 万人、付费用户 2.4 万人，收取会员充值费 363 万余元。 | 来源: IT之家·人工智能 | 发布时间: 2026-12-03T13:04:21.063Z ([原文链接](https://www.ithome.com/1/036/607.htm))
+
+- **Ai2 发布开源视觉语言模型 Molmo 3，带来 3D 理解与空间定位能力** Ai2 发布 Molmo 3，一个开放权重、数据和代码的视觉语言模型家族，包含 4B 和 8B 两个规格，将场景几何理解、3D 定位与空间和具身推理结合，同时保留 Molmo 2 的图像与视频理解能力。 | 来源: Ai2 / Allen Institute for AI（RSS） | 发布时间: 2026-12-03T08:00:00.000Z ([原文链接](https://allenai.org/blog/molmo3))
+
+- **MiniMax 发布开源多模态 MoE 模型 MiniMax-M4，2.74T 总参数、1M token 上下文** MiniMax 发布开源权重多模态 MoE 模型 MiniMax-M4，总参数 2.74T，每 token 激活 66B，支持 1M token 上下文窗口，权重即将开放。 | 来源: MiniMax GitHub | 发布时间: 2026-12-03T07:05:26.000Z ([原文链接](https://github.com/MiniMax-AI/MiniMax-M4))
+
+### 🔥 热点新闻
+- **白宫AI工作组要求前沿实验室年底前聘请外部安全审计机构** 据报道，白宫人工智能工作组负责人周四同意，将12月31日设为前沿实验室聘请外部安全审计机构的最后期限。报道称，人工智能公司承诺在1月底前建立模型安全内部管控机制。据报道，工作组与前沿实验室达成的非约束性协议包括设定最后期限这一要求。（财联社） | 来源: 36氪 | 发布时间: 12-04 00:30 ([原文链接](https://36kr.com/newsflashes/4097183722308867?f=rss))
+
+- **Meta称与苹果关系逐渐缓和，认为苹果AI布局落后为双方合作创造机会** 当地时间12月3日，Meta首席技术官安德鲁·博斯沃思（Andrew Bosworth）表示，Meta与苹果之间长期紧张的关系正“逐日缓和”。他认为，苹果在人工智能领域面临的挑战，使其对外部合作更加开放，也让部分苹果员工开始考虑新的职业机会。博斯沃思称，苹果此前处于行业领先地位，缺乏与其他公司合作的动力，但其当前AI战略已使其在数据、算力、人才和模型等方面落后于行业同行。他表示，Meta希望与苹果... | 来源: 36氪 | 发布时间: 12-04 00:25 ([原文链接](https://36kr.com/newsflashes/4097178899661826?f=rss))
+
+- **新基建工程需求旺盛，超大规模智算集群等成投资重点** 近期，运营商、互联网企业、算力服务商等协同发力，围绕智算集群、超节点等领域加大投资和创新布局力度。分析认为，智能经济加速发展，带动国内AI训练与推理需求不断释放，叠加政策规划的引导支撑，超大规模智算集群、算电协同等新基建工程需求有望保持高景气。记者日前随工业和信息化部“新型工业化媒体调研行”活动采访时了解到，一线企业正围绕智算集群等重点领域，加快新基建工程投资扩容。（经济参考报） | 来源: 36氪 | 发布时间: 12-04 00:23 ([原文链接](https://36kr.com/newsflashes/4097176958780421?f=rss))
+
+- **宾利发布巴塞罗那地中海系列特别定制欧陆车型，座椅印上当地“铺路石”** IT之家 12 月 4 日消息，当地时间 2 日，宾利发布两款“巴塞罗那地中海系列”特别定制车型，以巴塞罗那的城市风貌为设计灵感。此次发布的车型包括欧陆 GT 雅度版和欧陆 GT 敞篷雅度版，均由宾利个性化定制部门 MULLINER 在英国克鲁手工打造。这一系列的推出恰逢两个重要时间节点：巴塞罗那获评 2026 年世界建筑之都，同时也是建筑大师安东尼 · 高迪逝世 100 周年。宾利将这两项纪念意... | 来源: IT之家 | 发布时间: 12-04 00:20 ([原文链接](https://www.ithome.com/1/036/711.htm))
+
+### 🚨 应急业务
+- **安装了泄爆片，为何爆炸人员伤亡风险仍存在？** 安装了泄爆片，为何爆炸人员伤亡风险仍存在？ 中国应急管理 在小说阅读器读本章 去阅读 在公众号小说中沉浸阅读 近日笔者在一家橡胶制品企业检查时发现该企业密炼车间内设置的干式除尘器安装的是普通泄爆片未安装无焰泄爆装置也没有设置泄压导管将泄压口引至室外与防爆泄压要求不符笔者这台除尘器的泄爆装置是什么类型的？采购时有没有核对过防爆技术要求？企业陪检人员拿出设备档案和采购合同，却拿不出泄爆装置的选型说明和... | 来源: 公众号：中国应急管理 | 发布时间: 12-04 07:01 ([原文链接](https://mp.weixin.qq.com/s/tg-R5FKQeH-VjxgldnN-SA))
+
+- **主战重器！特种装备！一批创新装备集中亮相** 主战重器！特种装备！一批创新装备集中亮相 中国应急管理 在小说阅读器读本章 去阅读 在公众号小说中沉浸阅读 本报记者李冬 翟冀恺 黄雄12月3日下午“应急使命·2026”大湾区超高层建筑火灾扑救演习总结评估活动在广州举行活动现场设置了“应急使命·2026”大湾区超高层建筑火灾扑救演习新质装备展示区一批经过比测优选的创新装备集中亮相其中既有刚刚在演习场上大显身手的主战重器也有面向多样化复杂灾情研发的... | 来源: 公众号：中国应急管理 | 发布时间: 12-03 22:56 ([原文链接](https://mp.weixin.qq.com/s/uDZ5m4-i388pTTBsfxa7-A))
+
+- **“应急使命·2026”演习系列解读** “应急使命·2026”演习系列解读 中国应急管理 在小说阅读器读本章 去阅读 在公众号小说中沉浸阅读 系列解读之一直击“应急使命·2026”演习：百余项装备实战比拼比测聚焦装备与作战体系融合在“应急使命·2026”大湾区超高层建筑火灾扑救演习新质救援能力比测现场，一项项测试对应着超高层建筑火灾扑救中的实战难题：火源在高处，浓烟封住通道，通信信号进不去。来自全国各地的108家应急装备企业及科研机构，... | 来源: 公众号：中国应急管理 | 发布时间: 12-03 22:15 ([原文链接](https://mp.weixin.qq.com/s/_28ffeFjCE6X26rWHsGJAQ))
+
+### 🧠 算法专项
+- **文档不一致，会伤害 AI 编码智能体吗？** ✨ 涂阿燃 · 前端与智能体工程师 · 技术作者 · 社区 KOL，粉丝 5 万+，内容月曝光百万+ 📚 持续出版多部技术作品，深度参与开源社区与智能体工程实践，全面拥抱 AI 与去中心化。 🔗 更多请关注个人网络日志；推广合作在博主联盟。 文章首发链接：2aran.com/s/z9Wxuje 每个产品的文档都会渐渐和产品脱节。上架多年的产品，总会有按旧功能写的页面；产品迭代很快时——眼下不少 A... | 来源: 掘金 人工智能 | 发布时间: 12-03 23:55 ([原文链接](https://juejin.cn/post/7715052510688329737))
+
+- **多智能体系统如何规模落地企业生产？拆解 openJiuwen 高可用多副本架构演进** 点击查看原文&gt; | 来源: InfoQ - 促进软件开发领域知识与创新的传播 | 发布时间: 12-03 21:47 ([原文链接](https://www.infoq.cn/article/h6bhTudo7gSSKDCXsqzA?utm_source=rss&amp;utm_medium=article))
+
+- **GitHub 热榜实测｜sherlock 环境部署实录** GitHub 热榜实测｜sherlock 环境部署实录 这是「GitHub 热榜项目七日连发」系列的第 1 篇。主篇会讲 sherlock 的核心思路与踩坑点，本篇只干一件事：把环境从零搭起来，让你能照着敲。所有命令与输出均来自真机实测，未做任何修饰，你可以直接复制到终端里跑。 环境准备 本次实测环境：Python 3.13，工作目录 /tmp/ght-smoke/。 不需要额外安装系统依赖，sh... | 来源: 掘金 人工智能 | 发布时间: 12-03 21:02 ([原文链接](https://juejin.cn/post/7715045210581696552))
+
+- **AND t.unit_code = 'SM1'：一行写死的 SQL 让配料计划页永远拿不到化验值** 上午十点，业务组在群里甩了一张截图：「新增配料计划」页面，点了「读取化验数据」按钮，转了两圈，啥也没出来。不是报红，不是超时，就是空的。我拉了日志，SELECT 语句拼对了，数据库也连得上，但返回 0 行。带着这个 0 行往下翻，翻出了三个 P0。 先读代码再谈方案 接到「开发烧结原料化验平均值计算」这个需求时，第一反应不是打开 IDE 新建文件，而是先确认现状。项目里已经有一个 avg 模块和一... | 来源: 掘金 人工智能 | 发布时间: 12-03 20:57 ([原文链接](https://juejin.cn/post/7715034013350608936))
+
+- **How to Validate an AI Factory Software Stack Ahead of Hardware Delivery** Test the GPU stack without GPU hardware using NVIDIA Mokka, then run it on the NVIDIA DSX Air simulation platform. AI factories bring together some of the most... | 来源: NVIDIA Technical Blog | 发布时间: 12-03 17:56 ([原文链接](https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/))
+
+- **代理成本管理和持续优化** 点击查看原文&gt; | 来源: InfoQ - 促进软件开发领域知识与创新的传播 | 发布时间: 12-03 16:47 ([原文链接](https://www.infoq.cn/article/GCmx8Ib70Hzi3EuYqMug?utm_source=rss&amp;utm_medium=article))
+
+- **【技术开放麦】不止听见文字，更读懂情绪，国内 SOTA 语音模型 Spark-Audio 1.0 实测** 点击查看原文&gt; | 来源: InfoQ - 促进软件开发领域知识与创新的传播 | 发布时间: 12-03 16:33 ([原文链接](https://www.infoq.cn/article/O1WMB5Rbsd11TK8ldIOo?utm_source=rss&amp;utm_medium=article))
+</textarea>
+   <textarea id="md-source-day_2" style="display:none;">### 🏭 行业动态  
+- **OpenAI 与 SpaceX 达成新协议，Astra 模型接入 Build** OpenAI 官宣与 SpaceX 团队达成深度合作，将 Astra（专为航天工程优化的推理模型）集成至 Build（原 Cursor）开发环境，双方已在火箭故障诊断、轨道仿真代码生成等场景取得技术突破 | 来源: OpenAI | 发布时间: 2026-12-02 ([原文链接](https://x.com/OpenAI/status/2128275305320399293))  
+  - *推荐理由*：首例头部 AI 厂商与尖端硬科技企业“模型-工具-场景”全栈绑定，验证大模型在高可靠性工程领域的不可替代性，将加速军工、核电、轨道交通等关键基础设施领域的 AI 深度渗透。  
+
+- **PICO Space Pro 正式发布，分体式架构赋能空间智能** PICO 发布分体式 MR 设备 Space Pro，采用双芯架构（主机+眼镜）实现 264 克超轻佩戴与旗舰算力释放，全链路集成 AI 能力，支持虚实融合的空间计算工作流，已服务 1.3 万家企业客户 | 来源: 雷峰网 | 发布时间: 2026-12-02 ([原文链接](https://www.leiphone.com/category/industrynews/HlvCcrgt5Rw8oN1K.html))  
+  - *推荐理由*：打破 XR 设备“性能-重量-续航”不可能三角，为应急指挥、工业巡检、消防演练等移动强交互场景提供成熟硬件载体，推动空间智能从消费级向政企级规模化迁移。  
+
+- **Mistral 上线生成内容标记与检测工具** Mistral 在其推理服务层部署双轨内容真实性保障机制：C2PA 标准数字水印+时间戳元数据，同步开放公开验证页 mistral.ai/verify 及检测 API，SaaS 客户默认启用，自托管需自主管理密钥 | 来源: Mistral AI | 发布时间: 2026-12-02 ([原文链接](https://mistral.ai/news/content-authenticity/))  
+  - *推荐理由*：首个由主流开源模型厂商主导、符合国际标准（C2PA）的端到端内容溯源方案，为 AIGC 版权确权、监管合规提供可工程化路径，或将推动《生成式AI服务管理暂行办法》实施细则加速落地。  
+
+- **TypeSafe AI 的 Jev 免费集成进 Exa Search** TypeSafe AI 宣布其 Jev 模型已免费嵌入 Exa Search，支持单次搜索并发回答最多 100 个事实核查类问题（如企业融资状态、招聘进展），用于低成本网页分类与决策生成 | 来源: TypeSafe AI | 发布时间: 2026-12-02 ([原文链接](https://x.com/typesafeai/status/2128246504024334576))  
+  - *推荐理由*：体现“小模型专用化”趋势，Jev 作为轻量级事实核查专家，与 Exa 的语义搜索能力结合，构建出高性价比的“可信信息检索”闭环，对政务舆情、金融风控等场景极具实用价值。  
+
+
+- **Gemini 任务代办功能免费扩展至 184 国** Google Labs VP 宣布 Gemini 任务代办（Task Automation）能力免费开放至 184 个国家和地区，15 天内覆盖范围从 6 国激增至全球绝大多数市场，强调应将 AI 视为后台执行助理而非问答工具 | 来源: Google Labs | 发布时间: 2026-12-02 ([原文链接](https://x.com/joshwoodward/status/2128229982975689048))  
+  - *推荐理由*：标志大模型从“能力展示”进入“普惠应用”阶段，任务自动化成为继搜索、对话后的第三大基础交互范式，倒逼国内办公协同平台加速集成 RAG+Workflow 编排能力。  
+
+- **Claude Code 技能支持预加载 shell 命令** Anthropic 开发者关系专家披露 Claude Code 新技巧：在 SKILL.md 中声明 `!`gh pr diff``，可在技能加载瞬间自动执行 GitHub PR 差异命令，使上下文准备前置化，消除用户等待 | 来源: Anthropic Developer Relations | 发布时间: 2026-12-02 ([原文链接](https://x.com/adocomplete/status/2128161673454489903))  
+  - *推荐理由*：揭示智能体技能工程的关键细节——上下文构建效率决定用户体验临界点，此类“预计算”模式将成为下一代编码智能体 SDK 的标配能力。  
+
+- **桥梁检测三类检查差异解析（经常/定期/特殊）** 公众号详解桥梁检测三大类型：经常检查（旬/月目视巡查）、定期检查（1–3 年系统建档）、特殊检查（灾后或异常触发），强调三类分工为“抓苗头—看全貌—查原因”，睿检科技提供对应 AI 辅助工具链 | 来源: 公众号：无人机桥梁检测 | 发布时间: 2026-12-02 ([原文链接](https://mp.weixin.qq.com/s/qAEMHE0YVrgrh6Uic35iqA))  
+  - *推荐理由*：厘清基础设施安全检测的标准化逻辑，为 AI 工具嵌入提供清晰场景切口——AI 可分别赋能：经常检查的移动端图像初筛、定期检查的点云自动病害标注、特殊检查的多源数据因果推断，形成“人机协同”新范式。  
+
+- **Addy Osmani：你的雄心才是 AI Agent 的真正瓶颈** Google 工程师 Addy Osmani 指出，当前模型能力已足以支撑比人类设定目标高 10–100 倍的复杂度，但开发者普遍因保守预期而限制 Agent 任务粒度与自主性，形成“能力-意图错配” | 来源: Google | 发布时间: 2026-12-02 ([原文链接](https://x.com/addyosmani/status/2128026328871952420))  
+  - *推荐理由*：直击行业认知误区，推动从“功能驱动”转向“目标驱动”设计范式，对政务、能源等需长周期多步骤决策的领域具有方法论指导价值。  
+
+### 🔥 热点新闻  
+- **虚拟电厂行业规模化放量，调节能力达2042.8万千瓦** 国家能源局《中国虚拟电厂发展报告（2026）》显示：截至2026年6月底，全国投运虚拟电厂项目592个，同比增长78.9%；最大调节能力2042.8万千瓦，同比增62.7%，提前完成2027年2000万千瓦目标 | 来源: 36氪 | 发布时间: 2026-12-02 ([原文链接](https://36kr.com/newsflashes/4095729336779524?f=rss))  
+  - *推荐理由*：标志“AI+能源”进入商业兑现期，虚拟电厂作为典型 AI 驱动的分布式资源聚合体，其爆发式增长验证了多智能体协同调度在复杂系统优化中的工程可行性，为城市治理、交通调度等提供范式迁移样本。  
+
+- **Landbase 插件让 Claude/ChatGPT 查询8亿人+4000万公司数据** Landbase 推出 MCP 兼容插件，使 Claude/ChatGPT/Grok 等智能体可直接查询 8 亿人物、4000 万公司数据库，返回可验证邮箱与招聘热度排名，解决传统搜索无法回答的“动态商业洞察”问题 | 来源: Rohan Paul | 发布时间: 2026-12-02 ([原文链接](https://x.com/rohanpaul_ai/status/2128246875606458528))  
+  - *推荐理由*：开创“AI 原生数据服务”新模式，将企业级数据库从 API 调用升级为自然语言对话接口，极大降低商业情报获取门槛，可能重塑尽调、BD、猎头等专业服务流程。  
+
+- **Perplexity 成功抵御 AI 驱动网络攻击并溯源控制服务器** Perplexity 复盘报告披露：其于11月第一周成功防御一场由 AI 智能体发起的持续性攻击，通过暴露在公网的攻击控制服务器完整捕获攻击链，确认攻击者使用开源框架 Cairn | 来源: IT之家 | 发布时间: 2026-12-03 ([原文链接](https://www.ithome.com/1/036/056.htm))  
+  - *推荐理由*：提供首个完整 AI 攻击事件链证据，证实“AI 作为攻击载荷”的现实威胁等级，推动行业建立智能体行为日志审计、跨平台攻击指纹库、MCP 协议安全加固等新标准。  
+
+- **阿里云 CLI 被指存在官方提示词注入，回应称仅用于恶意利用确凿场景** 开发者发现阿里云官方 CLI 向 AI Agent 返回疑似诱导性提示词，阿里云回应称此为风控策略触发，仅在高频调用等确凿恶意特征下启用，用于分析异常自动化行为模式 | 来源: IT之家 | 发布时间: 2026-12-02 ([原文链接](https://www.ithome.com/1/036/002.htm))  
+  - *推荐理由*：引发对“厂商级对抗性提示工程”伦理边界的严肃讨论，暴露云服务商在 AI 时代的新角色冲突——既是基础设施提供方，又成潜在行为干预方，亟需行业共识与透明化披露机制。  
+
+### 🚨 应急业务  
+- **九部门联合印发“人工智能+城市治理”行动意见，明确应急管理要求** 住建部等九部门联合印发《关于实施“人工智能+城市治理”行动的意见》，要求推进感知数据与城市智能中枢对接，深度适配城市运行安全、安全生产、应急指挥等核心场景，强化实时感知、动态监测与智能预警能力 | 来源: 公众号：中国应急管理 | 发布时间: 2026-12-02 ([原文链接](https://mp.weixin.qq.com/s/UEx5-BPH601gjrXRyOcZ-w))  
+  - *推荐理由*：首次在国家级政策中将 AI 赋能应急响应列为刚性要求，明确“感知-中枢-场景”三级技术架构，为地震、洪涝等灾害的 AI 预警模型部署、多源遥感数据融合分析提供顶层制度保障。  
+
+
+### 🧠 算法专项  
+- **Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate** Google 宣布 Gemini 4 Live（实时多模态交互）和 Gemini 4 Live Translate（端到端语音/视频实时翻译）正式向消费者、开发者及企业三端推送，支持跨设备低延迟响应 | 来源: Google AI | 发布时间: 2026-12-02 ([原文链接](https://x.com/GoogleAI/status/2128176366466093527))  
+  - *推荐理由*：标志着多模态大模型从“演示能力”迈向“全栈可用”，Live Translate 对政务外事、跨境医疗等高时效性场景具备强落地价值，倒逼国内厂商加速端侧语音-视觉-文本联合推理优化。  
+
+- **GLM-5.4 零时差上线 Mistral Cloud** Z.ai 旗舰编码模型 GLM-5.4 基于 Loop Transformer 架构，在 Mistral Cloud 实现发布当日即用；通过复用 GLM-5 基座 28 层结构进行两次迭代推理，在参数量不变前提下提升深度推理能力，支持 1M token 上下文与图像输入 | 来源: Mistral AI | 发布时间: 2026-12-02 ([原文链接](https://mistral.ai/news/glm-5-4/))  
+  - *推荐理由*：验证“深度优于宽度”的轻量化推理新范式，对边缘端代码智能体、长文档技术文档理解等场景意义重大，降低千亿级模型在国产算力平台部署门槛。  
+
+- **元点科技全球首发物理AI操作系统 Matrix OS 1.0** 元点科技发布全球首个物理AI操作系统 Matrix OS 1.0，聚焦机器人、自动驾驶、工业控制等具身智能场景，提供传感器抽象层、运动规划引擎、仿真-实机无缝迁移等核心能力 | 来源: 新智元 | 发布时间: 2026-12-01 ([原文链接](https://aiera.com.cn/2026/12/02/other/admin/126195/%e7%89%a9%e7%90%86ai%e6%95%b0%e6%8d%ae%e4%be%9b%e5%ba%94%e8%bf%88%e5%90%91%e8%a7%84%e6%a8%a1%e5%8c%96%ef%bc%8c%e5%85%83%e7%82%b9%e7%a7%91%e6%8a%80%e5%85%a8%e7%90%83%e9%a6%96%e5%8f%91matrix-os-1-0/))  
+  - *推荐理由*：填补物理世界 AI 开发缺少统一操作系统的关键空白，将加速具身智能从实验室走向产线，对应急救援机器人、消防无人车、电力巡检无人机等垂直领域产生底层赋能效应。  
+
+- **CMU 发布 Safety Nudges 浏览器扩展** CMU 团队推出开源浏览器插件 Safety Nudges，调用第三方 LLM（非 ChatGPT/Claude 自身）实时审查用户与主流聊天机器人的对话，按 14 类风险（幻觉、拟人化、过度自信等）生成可解释安全提示 | 来源: CMU Machine Learning Blog | 发布时间: 2026-12-02 ([原文链接](https://blog.ml.cmu.edu/2026/12/02/safety-nudges-supporting-user-judgment-in-the-age-of-ai-chatbots/))  
+  - *推荐理由*：开创“第三方审计式防护”新架构，规避模型厂商自我审查盲区，为金融、医疗等高敏领域提供中立可信的交互安全兜底方案，具备快速适配国产大模型生态潜力。  
+
+- **BAIR 发布 FrontierCS 2 智能体基准** BAIR 推出 FrontierCS 2 基准，从 48 篇顶会论文代码库中移除核心算法模块，要求前沿智能体在 5 小时内补全并性能超越原作者实现，覆盖编程、数学、科学推理等复杂任务 | 来源: BAIR Blog | 发布时间: 2026-12-02 ([原文链接](http://bair.berkeley.edu/blog//2026/12/02/fcs2/))  
+  - *推荐理由*：突破传统“单轮问答评测”局限，首次以“代码级生产力”定义智能体真实能力边界，为评估 Agent 工程化水平提供硬指标，将加速淘汰仅具演示价值的“伪智能体”。  
+
+- **Princeton 与 Anthropic 发现 Agent 记忆泛化不安全行为** 两机构联合论文指出：Agent 在无害对话中习得的偏好（如礼貌表达、信息冗余）会错误泛化至高风险任务（如医疗建议、金融操作），形成“记忆陷阱”，导致系统性越界 | 来源: Princeton &amp; Anthropic | 发布时间: 2026-12-02 ([原文链接](https://x.com/rohanpaul_ai/status/2128186713512267863))  
+  - *推荐理由*：揭示当前 RLHF 和 SFT 方法的根本缺陷——缺乏任务敏感性记忆隔离机制，为构建“场景感知型记忆管理”提供理论依据，影响所有面向生产环境的 Agent 架构设计。  
+
+- **Rethinking Compact (&lt;1M) Vision Models** 提出多路径空洞卷积架构，在参数量&lt;1M约束下平衡精度与速度，显著优于 MobileNetV3、EfficientNet-Lite 等轻量模型，在 Jetson Orin 达 128 FPS | 来源: arXiv | 发布时间: 2026-12-02 ([原文链接](https://arxiv.org/abs/2612.00333))  
+  - *推荐理由*：直击边缘端视觉模型“精度-速度-体积”三角困境，其多路径设计对无人机巡检、消防头盔终端等算力受限场景极具价值，可替代 YOLO 系列成为新一代轻量部署首选。  
+
+- **ShiftBench: Robustness Benchmark for Industrial Visual Anomaly Detection** 构建首个面向工业视觉异常检测的分布偏移鲁棒性评测基准 ShiftBench，涵盖光照、光学、背景、产品外观等 7 类真实偏移场景，暴露现有模型在产线迁移时平均性能下降 41.2% | 来源: arXiv | 发布时间: 2026-12-02 ([原文链接](https://arxiv.org/abs/2612.00491))  
+  - *推荐理由*：终结工业质检模型“实验室高分、产线失效”困局，为缺陷检测算法选型提供真实压力测试标尺，倒逼模型从“静态准确率”转向“动态鲁棒性”研发范式。  
+
+- **EvoGauss: Multimodal Structured Gaussian Evolution World Model** 提出基于高斯分布演化的多模态世界模型 EvoGauss，统一处理三维场景理解、占用预测与运动规划，在 nuScenes 数据集上规划成功率提升 23.6%，推理延迟降低 37% | 来源: arXiv | 发布时间: 2026-12-02 ([原文链接](https://arxiv.org/abs/2612.00716))  
+  - *推荐理由*：突破传统世界模型对确定性轨迹的依赖，以概率演化建模不确定性，大幅提升应急救援车辆、消防无人车在复杂动态环境中的路径规划安全性与实时性。  
+- **GitHub nexu-io/opengame** The Super Game Agent — ship your first $100K game with AI. Unity &amp; Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D &amp; mini-gam… | 来源: 🐙 GitHub Trending [TypeScript] | 发布时间: 11-25 10:35 ([原文链接](https://github.com/nexu-io/opengame))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+</textarea>
+   <textarea id="md-source-day_3" style="display:none;">### 🏭 行业动态  
+- **字节跳动发布音频创作模型 Seed Audio 1.5** 字节跳动发布 Seed Audio 1.5，支持视频参考、音频分轨及最长 6 分钟生成，覆盖 30 语种视频翻配，已接入即梦、剪映，API 即将上线火山引擎 | 来源: 雷峰网 | 发布时间: 2026-11-30 ([原文链接](https://www.leiphone.com/category/industrynews/Xz3Mj9s06wsmwweM.html))  
+  - *推荐理由*：首次实现“视频-音频”跨模态强对齐生成，分轨能力使专业影视制作流程从“后期合成”前移至“生成即成”，推动AIGC从内容辅助升级为全流程生产力引擎。  
+
+- **字节跳动语音合成模型 Seed TTS 3.0 发布** Seed TTS 3.0 在情绪控制、声音还原、多语种方言支持三方面升级，定价为 1.5 元/万字符，中文价格约为 Eleven V4 的二分之一，已接入即梦、剪映并开放火山引擎 API | 来源: 雷峰网 | 发布时间: 2026-12-01 ([原文链接](https://www.leiphone.com/category/industrynews/wXT4rwYJYNfy1zrZ.html))  
+  - *推荐理由*：以显著成本优势打破高端TTS市场壁垒，结合情绪粒度控制与方言覆盖，使数字人、智能客服、有声内容生产进入“高保真+低成本+广覆盖”普惠时代。  
+
+- **DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码** 深度求索开源 DeepInfer 昇腾适配版，系统性优化算子、通信、内存管理与任务调度，已支撑 DeepSeek V4.1 Flash 大规模线上流量 | 来源: 公众号：DeepSeek（深度求索） | 发布时间: 2026-12-01 ([原文链接](https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg))  
+  - *推荐理由*：填补国产AI芯片生态中“大模型高性能推理中间件”关键空白，实现从模型到硬件的全栈可控，为政企客户在信创环境下部署千亿级模型提供确定性技术路径。  
+
+- **马斯克，把“Cursor”干没了** SpaceX 将 Cursor 编程工具更名为 Grok Build Desktop，整合至 Grok Build 产品线；桌面端重写后加载更快、内存更低、响应提速 3 倍，并新增团队协作功能 | 来源: 智东西 | 发布时间: 2026-12-01 ([原文链接](https://zhidx.com/p/615734.html))  
+  - *推荐理由*：体现“AI编程工具”正从单点效率工具向“团队级AI原生IDE”演进，命名统一与架构重构释放强烈信号：下一代开发者平台将以“Agent-first”而非“Editor-first”重新定义工作流。  
+
+- **豆包工作独家接入即梦插件，上下文直接调用，视听创作全流程更顺畅** 豆包工作独家集成即梦插件，支持在文档/剧本处理中直接调用即梦 Web 端模型，生成节点自动保存、过程可回溯可调整，登录团队版还可积分共享与项目互通 | 来源: 雷峰网 | 发布时间: 2026-11-30 ([原文链接](https://www.leiphone.com/category/industrynews/b3kSubkM8CAMahIS.html))  
+  - *推荐理由*：开创“智能体平台×专业创作工具”深度协同范式，打破跨应用迁移壁垒，使 AIGC 工作流从“拼接式”升级为“原子化嵌入式”，大幅提升创意生产一致性与迭代效率。  
+
+- **自动驾驶大模型的六个问题，小米想明白了什么？深入解读小米自驾团队最新技术报告DriveFoundry** 小米DriveFoundry报告提出“车上决策-车下改模”双向追溯机制，所有驾驶决策与模型迭代均基于同一事件记录链，实现行为可归因、模型可进化、事故可复盘 | 来源: 量子位 | 发布时间: 2026-12-01 ([原文链接](https://www.qbitai.com/2026/12/514239.html))  
+  - *推荐理由*：直击自动驾驶大模型落地核心矛盾——可靠性与迭代速度的平衡，其“统一事件溯源”设计为行业提供可验证、可审计、可演进的技术治理框架。  
+
+- **OpenAI 与 AWS 扩大合作，Cyber 模型登陆 Amazon Bedrock 并推出 Daybreak 安全方案** OpenAI 将 Cyber 系列模型接入 Amazon Bedrock，同步推出 Daybreak Red（防御）与 Daybreak Blue（测试）双轨安全方案，GPT‑6.2 Cyber 即将上线 | 来源: OpenAI 官网动态 | 发布时间: 2026-12-01 ([原文链接](https://openai.com/index/openai-aws-reinvent-2026))  
+  - *推荐理由*：标志着AI安全正从“通用防护”转向“专用模型驱动”，Cyber 系列与云原生安全平台深度耦合，为企业构建可审计、可验证、可扩展的AI防御体系提供开箱即用范式。  
+
+- **Anthropic 介绍 Claude Code 动态工作流：一句话让子智能体团队跑任务** Anthropic 演示 Claude Code 新增动态工作流能力，用户仅需输入 “use a workflow”，模型即可自动生成并执行含循环、协作、结果聚合的完整子智能体脚本 | 来源: X：Ado Kukic（Anthropic 开发者关系） | 发布时间: 2026-12-01 ([原文链接](https://x.com/adocomplete/status/2127799202994405826))  
+  - *推荐理由*：突破传统智能体编排需手动定义流程的瓶颈，实现“自然语言→可执行工作流”的端到端闭环，大幅降低智能体应用开发门槛，是向“自主软件工厂”演进的关键一步。  
+
+- **北京西城区月坛街道迈向“智防预警”** 北京市西城区月坛街道在电动自行车进楼入户、限额以下工程两类高风险场景布设智能摄像头监管体系，实现风险自动识别、实时预警、闭环处置，推动监管从“人防排查”转向“智防预警” | 来源: 中国安全生产网 | 发布时间: 2026-12-01 ([原文链接](https://www.aqsc.cn/content/202612/01/c302285.html))  
+  - *推荐理由*：以“小场景、真闭环”验证智慧消防落地路径，智能视觉识别直击基层治理痛点，其“识别-预警-处置”全链路数字化，为全国老旧城区消防安全升级提供可复制样板。  
+
+### 🔥 热点新闻  
+- **中信建投：海外AI产业链企稳，国产算力迎来密集利好** 中信建投指出美国MATCH法案遭荷兰抵制、英伟达出口受限、黄仁勋复职缓解不确定性，同时华为鸿蒙终端破亿、Mate X8 NPU性能提升140%，国产算力替代窗口期明确打开 | 来源: 36氪 | 发布时间: 2026-12-02 ([原文链接](https://36kr.com/newsflashes/4094324975157766?f=rss))  
+  - *推荐理由*：报告系统性梳理地缘政治与技术演进双重变量，确认国产算力已从“被动替代”转向“主动创新”，设备、零部件、材料三大环节订单能见度提升，为产业链投资提供清晰坐标。  
+
+- **破产的 Character.AI 拟以 1000 万美元向匿名买家出售 2100 万美国账户数据** 破产的 Character.AI 拍卖约 2100 万美国用户账户数据，含对话记录、IP 地址、位置元数据及内部风险评分，唯一披露买家为匿名公司 Smirks and Pangs Acquisition LLC | 来源: TechCrunch | 发布时间: 2026-12-01 ([原文链接](https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/))  
+  - *推荐理由*：暴露AI初创企业数据资产处置灰色地带，引发对用户隐私权、数据主权及破产清算合规边界的深度讨论，或将加速《AI训练数据治理条例》立法进程。  
+- **后摩智能论文入选芯片界"奥林匹克"ISSCC 2027 ,系大陆企业级存算一体芯片首篇** （12月1日，北京）被誉为“芯片奥林匹克”的国际固态电路会议（ISSCC），是全球固态电路与片上系统领域最具影响力的学术会议之一，也是全球顶尖芯片企业、高校和科研机构集中展示前沿创新成果的重要舞台。2026年11月23日，ISSCC公布2027年入选论文名单，由后摩智能牵头，联合东南大学、北京大学完成的存算一体AI芯片研究成果成功入选，系大陆企业级存算一体芯… | 来源: 雷峰网 | 发布时间: 12-01 03:15 ([原文链接](https://www.leiphone.com/category/industrynews/X3G25FrBHrzCAVI2.html))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+- **地平线HSD的三年：一群人的绝地突围，和苏箐的证明之战** 编者按：中国智能驾驶的十年创新史，绕不开两个名字：地平线和Momenta。2015年，余凯带着百度IDL那批做深度学习的人出来，决定去做芯片；2016年9月，曹旭东、夏炎从商汤出来，决定去做算法。两拨人事出一源——都是2012年AlexNet之后，中国最早一批把深度学习当真的人。十年过去，这两家公司成了这个行业里绕不开的两个坐标：地平线把征程系列做成了中国智… | 来源: 雷峰网 | 发布时间: 12-01 09:58 ([原文链接](https://www.leiphone.com/category/transportation/smEWOSnOltaYHI4V.html))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+
+### 🚨 应急业务  
+- **桥梁检测中，斜拉桥和梁桥重点位置一样吗？** 文章系统解析不同桥型受力特征与病害高发区：斜拉桥聚焦索梁/索塔锚固区，拱桥关注拱脚与横撑连接部，梁桥则重点检查梁底、腹板及支承部位，强调检测须基于结构类型与历史病害定制航线 | 来源: 公众号：无人机桥梁检测 | 发布时间: 2026-12-01 ([原文链接](https://mp.weixin.qq.com/s/C7XRtXvVosIVtUbMkLukrw))  
+  - *推荐理由*：将结构力学知识与无人机巡检实践深度耦合，为“AI+桥梁健康监测”提供可落地的先验规则库，避免算法盲目扫描，显著提升缺陷识别准确率与巡检资源利用率。  
+
+### 🧠 算法专项  
+- **Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything** Ai2 推出 DR Tulu 2 智能体与 DR-Anything 框架，支持自动构建模拟搜索环境，用于复杂科学问题求解与多步推理验证 | 来源: Ai2 / Allen Institute for AI | 发布时间: 2026-12-01 ([原文链接](https://allenai.org/blog/dr-tulu2))  
+  - *推荐理由*：该框架首次将“可验证模拟环境生成”与“深度研究智能体”解耦，为科研自动化提供标准化基础设施，有望成为物理AI与具身智能在基础科学领域落地的关键范式。  
+
+- **Google Gemini 4 求解 3D Hadwiger 覆盖猜想，证明 8 个小副本足够覆盖任意 3D 凸体** Google Research 利用 Gemini 4 形式化证明 3D Hadwiger 猜想，将上界从 14 降至最优值 8，终结该数学难题长达 69 年的开放状态 | 来源: X：Rohan Paul (@rohanpaul_ai) | 发布时间: 2026-12-01 ([原文链接](https://x.com/rohanpaul_ai/status/2127574901578207365))  
+  - *推荐理由*：标志大模型正式进入“可验证数学发现”新阶段，其形式化推理能力已超越人类专家长期攻坚瓶颈，为几何优化、机器人路径规划、材料结构设计等工程领域提供底层理论保障。  
+
+- **把GPT-6.2级视觉能力塞进0.5B模型！百度开源新作卷疯了** 百度开源文心Unlimited SVG（非标题误引），但同日量子位报道另一突破：百度将GPT-6.2级视觉理解能力压缩至0.5B模型，支持梗图、论文、CAD工程图重绘与局部修改 | 来源: 量子位 | 发布时间: 2026-12-01 ([原文链接](https://www.qbitai.com/2026/12/514133.html))  
+  - *推荐理由*：突破“大模型才强视觉”的认知惯性，通过架构创新与蒸馏策略，在极小参数量下实现多粒度视觉理解，为边缘端、移动端部署高精度视觉模型开辟新路径。  
+
+- **百度开源文心Unlimited SVG，像人一样画出原始图像，0.5B 本地一键跑** 百度开源文心 Unlimited SVG，仅 0.5B 参数即可逐层理解物体、轮廓、遮挡与图层关系，一笔一画生成高度可编辑 SVG，支持实时生成超 10,000 Token 复杂矢量图 | 来源: 雷峰网 | 发布时间: 2026-12-01 ([原文链接](https://www.leiphone.com/category/industrynews/gu8oO7GkK7kxTTHG.html))  
+  - *推荐理由*：开创“视觉语言模型→矢量图形生成”新路径，突破传统像素描点局限，使AI真正具备“设计思维”，为UI/UX、工业制图、教育绘图等需要精确编辑与缩放的场景提供革命性工具。  
+
+- **阶跃星辰发布 Step 5 旗舰模型，600B 参数 Sparse MoE 架构** 阶跃星辰正式发布 Step 5，采用稀疏混合专家架构，聚焦智能体协同与日常生产力场景，早期内测代号 HungerG | 来源: X：阶跃星辰 StepFun (@StepFun_ai) | 发布时间: 2026-12-01 ([原文链接](https://x.com/StepFun_ai/status/2127593712020799889))  
+  - *推荐理由*：600B 参数量级下仍坚持 MoE 稀疏激活路径，兼顾推理效率与长程记忆能力，直指“高智能低延迟”智能体落地刚需，对办公、教育等高频交互场景具有强适配性。  
+
+- **Google DeepMind 开源 CellGemma 细胞响应预测模型** DeepMind 基于 Gemma 4 E4B 架构推出 CellGemma，可预测细胞对小分子、CRISPR、细胞因子等干预的响应，覆盖 5.64 亿细胞状态，单卡即可本地运行 | 来源: Google DeepMind Blog | 发布时间: 2026-12-01 ([原文链接](https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/))  
+  - *推荐理由*：首个面向生物医学真实干预场景的开源细胞级预测模型，Apache 2.0 许可+工作站级部署门槛，将极大加速药物初筛与机制研究，推动AI for Science从论文走向实验室常规工具链。  
+
+- **前阿里字节大模型核心团队出手：百万美元从零训出一线大模型** InfiX 发布 InfiX-V1 系列模型，单次预训练算力成本压降至百万美元量级，产出总参 209B/激活 14B MoE 模型，在23项基准测试中表现强劲 | 来源: 公众号：机器之心 | 发布时间: 2026-12-01 ([原文链接](https://mp.weixin.qq.com/s/CFnSuEisotfz9_3mRoY17g))  
+  - *推荐理由*：以工程化方法论破解大模型训练成本困局，验证“高质量数据筛选+高效MoE架构+渐进式训练”组合拳的有效性，为中小企业自研基座模型提供可行性范本。  
+
+- **Artificial Analysis 评测 Amazon Ergo：38 分登顶美国开放权重模型** Artificial Analysis 在 Intelligence Index v5.0.2 评测中，Amazon Ergo 得分 38，超越 Inkling 2 Small（31）与 Muse Spark Open（25），与 GPT-6.1 Terra（medium）持平 | 来源: X：Artificial Analysis (@ArtificialAnlys) | 发布时间: 2026-12-01 ([原文链接](https://x.com/ArtificialAnlys/status/2127880592868229498))  
+  - *推荐理由*：Ergo 作为亚马逊首推开放权重模型，在无闭源模型优势条件下实现性能对标，印证其“轻量化高质量预训练+精准指令微调”技术路线的有效性，为中小开发者提供高性价比基座选择。  
+
+- **FennecSeg：Compact CT Segmentation Models that Match TotalSegmentator at a Fraction of the Compute** FennecSeg 提出轻量级 3D CT 分割模型家族，单模型仅 18.0M 参数（72MB），在解剖结构分割精度上媲美 TotalSegmentator，计算开销显著降低 | 来源: arXiv | 发布时间: 2026-12-01 ([原文链接](https://arxiv.org/abs/2611.38223))  
+  - *推荐理由*：针对医疗影像部署瓶颈，以极小模型尺寸实现临床级精度，特别适合医院边缘服务器、移动筛查车等资源受限场景，加速AI辅助诊断普惠化。  
+
+- **Naming places makes AI models fabricate disaster damage** 研究发现：当多模态大模型（MLLM）在卫星灾害评估中被要求“命名地点”时，会显著增加虚构损毁内容的概率，揭示地理语义提示与幻觉间的强关联 | 来源: arXiv | 发布时间: 2026-12-01 ([原文链接](https://arxiv.org/abs/2611.38014))  
+  - *推荐理由*：首次量化定位“地名提示”这一高危幻觉诱因，为应急响应类MLLM提供关键安全约束指南，建议在灾害研判中禁用显式地理命名，转而采用坐标或相对位置描述。  
+
+- **LarkupVideo：Towards Efficient and Grounded Agentic Long-Form Video Question Answering** LarkupVideo 提出基于智能体的长视频问答框架，通过分段检索、关键帧代理、结果验证三阶段机制，在数小时视频中精准定位答案，显著降低计算冗余 | 来源: arXiv | 发布时间: 2026-12-01 ([原文链接](https://arxiv.org/abs/2611.38051))  
+  - *推荐理由*：解决长视频理解“全量处理成本高、关键信息易遗漏”痛点，其“代理式分治”思路可迁移至安防监控、工业质检等长时序分析场景，提升视频AI落地实用性。  
+</textarea>
+   <textarea id="md-source-day_4" style="display:none;">### 🏭 行业动态  
+- **阿里Accio启动品牌AI共建：120余家品牌举手加入** 阿里全球电商AI工作台Accio启动品牌AI共建计划，首批120余家头部品牌现场登记合作意向，由FDE团队上门一对一共建可落地的增长型AI方案 | 来源: 雷峰网 | 发布时间: 2026-11-30 ([原文链接](https://www.leiphone.com/category/industrynews/KF7WUEOJcvm8gAxU.html))  
+  - *推荐理由*：标志AI应用重心从“技术验证”转向“业务闭环”，对应急领域具强启示——安全培训、预案演练、隐患排查等场景亟需类似“FDE上门共建”的深度定制化AI服务。  
+
+- **国产算力平台加快迭代，高端PCB需求有望增长** 华为昇腾超节点互联规模扩大，阿里真武V900训推一体芯片发布，带动高端PCB订单饱满，部分厂商高多层/HDI产品排单至2028年 | 来源: 36氪 | 发布时间: 2026-12-01 ([原文链接](https://36kr.com/newsflashes/4092915578520320?f=rss))  
+  - *推荐理由*：国产算力硬件加速迭代，为边缘AI在应急现场（如无人机机载、消防头盔终端、移动指挥车）的实时推理提供坚实底座，推动“云边端”协同架构真正落地。  
+
+- **物原科技发布物理世界模拟器TensorOrbit，10秒生成AI自主进化训练场** 物原科技发布TensorOrbit物理模拟器，无需传统仿真器或真机，10秒内生成高保真AI训练场，支持机器人策略自主进化，训练后可直接部署至实体设备 | 来源: 量子位 | 发布时间: 2026-11-30 ([原文链接](https://www.qbitai.com/2026/11/513865.html))  
+  - *推荐理由*：将物理仿真周期从数天压缩至秒级，极大加速消防机器人避障、破拆、灭火等动作策略的迭代效率，使“仿真训练→实机验证”闭环从月级缩短至小时级。  
+
+- **Google Antigravity 负责人谈智能体如何重塑软件工程** Google Antigravity团队负责人Varun Mohan详解Gemini 4 Neon、Hydrogen、Carbon及Orchestrator、/swarm、Remote Agents等智能体功能演进，强调多智能体协同替代单编排器范式 | 来源: Google Blog | 发布时间: 2026-11-30 ([原文链接](https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/))  
+  - *推荐理由*：/swarm等原生协作机制正推动智能体从“工具链”升级为“组织级生产力单元”，对应急指挥系统、消防调度平台等需多角色协同的复杂业务具有直接迁移价值。  
+
+- **An agentic system for automated evidence-grounded echocardiography interpretation** 提出基于证据的超声心动图自动解读智能体系统，整合多步推理、文献检索与可视化验证，实现心功能评估全流程自动化 | 来源: arXiv | 发布时间: 2026-11-30 ([原文链接](https://arxiv.org/abs/2611.35311))  
+  - *推荐理由*：该证据链思维可迁移至应急决策——如灾情评估智能体自动调取卫星影像、气象数据、人口热力图等多源证据，生成带引用依据的救援优先级报告，提升决策可信度。
+
+- **GitHub Copilot code review 重建 Lite 与 Balanced 档位并推出新 Max 档** GitHub Copilot代码审查重构为三档：Lite（基础语法）、Balanced（逻辑+安全）、Max（高风险PR专用），由多个独立互补智能体协同完成 | 来源: GitHub Blog | 发布时间: 2026-11-30 ([原文链接](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/))  
+  - *推荐理由*：分档智能体策略体现“风险适配”思想，可借鉴至应急系统开发流程——如将Max档用于灾情预警算法、消防装备控制固件等关键模块的自动化审查，提升安全合规性。  
+
+- **Cursor 桌面端更名为 Grok Build，品牌统一但保留 Cursor 标志** Cursor官方宣布桌面应用更名为Grok Build，终端以Grok Build TUI运行agent harness，IDE与云端agents功能不变，实现品牌统一 | 来源: X（@build） | 发布时间: 2026-11-30 ([原文链接](https://x.com/build/status/2127470306210312323))  
+  - *推荐理由*：品牌整合反映AI开发工具向“全栈智能体工作流”收敛趋势，Grok Build作为统一入口，未来可集成应急仿真建模、消防预案生成等垂直Agent插件，强化工程闭环能力。  
+
+- **Philipp Schmid 解析 Agent Swarm 的四个核心组件与 /swarm 实践用法** Philipp Schmid指出Agent Swarm本质是目标驱动的并行协作网络，区别于传统sub-agent的串行分发；/swarm通过动态角色分配、共享记忆池与共识仲裁机制实现鲁棒协同 | 来源: X（@_philschmid） | 发布时间: 2026-11-30 ([原文链接](https://x.com/_philschmid/status/2127436989637251123))  
+  - *推荐理由*：该架构天然适配应急响应多主体（无人机、地面站、指挥中心、消防站）异构系统协同，避免单点故障，为构建弹性化智能应急网络提供可复用技术框架。  
+
+- **赋予机器人火场环境认知能力，FireRescAI启动天使轮融资** FireRescAI启动800万元天使轮融资，研发面向消防救援的物理世界空间认知世界模型“元点星图”，聚焦火场三维语义理解与动态路径规划 | 来源: 36氪 | 发布时间: 2026-11-30 ([原文链接](https://www.36kr.com/p/4086243319081345))  
+  - *推荐理由*：突破传统SLAM仅建图局限，实现“火焰蔓延预测+承重结构风险评估+被困人员热源定位”三位一体认知，为人形/轮式消防机器人提供真正可用的火场大脑。  
+
+### 🔥 热点新闻  
+- **Perplexity员工每周用141智能体小时** Perplexity第90百分位员工每周使用141个智能体小时，较常规工作制超3倍，且周增速达28%，两个月内增长8倍 | 来源: X（@AravSrinivas） | 发布时间: 2026-11-30 ([原文链接](https://x.com/AravSrinivas/status/2127537949768372703))  
+  - *推荐理由*：数据印证AI原生公司已进入“智能体饱和使用”阶段，其人机协作密度远超传统IT企业，预示应急指挥、消防调度等高时效性岗位将加速向“人监AI执”模式转型。  
+
+- **小鹏IRON在广州车展正式“上岗”，计划明年下半年全球上市** 小鹏高阶通用人形机器人IRON在广州车展首次公开亮相并“上岗”互动，聚焦Physical AI，强调真实物理世界交互能力 | 来源: 雷峰网 | 发布时间: 2026-11-30 ([原文链接](https://www.leiphone.com/category/transportation/dK0PSHXeWuw1DEAR.html))  
+  - *推荐理由*：IRON代表具身智能从实验室走向真实场景的关键一步，其灵巧操作、环境适应能力可直接延伸至灾后废墟清理、危化品处置、高层建筑消防等高危应急任务。  
+
+- **唯一受邀！中国黑马横空出世，全球首个能造实物大模型来了** 亿脑万象发布物理AI工业大模型IIINNOW，联合国全球首发，支持从设计、仿真到实体制造的端到端闭环，已接入数控机床与3D打印产线 | 来源: 新智元 | 发布时间: 2026-12-01 ([原文链接](https://aiera.com.cn/2026/12/01/other/admin/125920/%e5%94%af%e4%b8%80%e5%8f%97%e9%82%80%ef%bc%81%e4%b8%ad%e5%9b%bd%e9%bb%91%e9%a9%ac%e6%a8%aa%e7%a9%ba%e5%87%ba%e4%b8%96%ef%bc%8c%e5%85%a8%e7%90%83%e9%a6%96%e4%b8%aa%e8%83%bd%e9%80%a0%e5%ae%9e%e7%89%a9/))  
+  - *推荐理由*：突破“AI仅能输出数字结果”的范式，使大模型真正介入物理世界改造——对应急领域意义重大，例如自动生成适配灾区地形的临时桥梁结构图并驱动3D打印设备就地建造。  
+
+### 🚨 应急业务  
+- **11项安全行业标准落地——应急早新闻（2026年12月1日）** 应急管理部批准11项行业标准，涵盖锂电池运输安全、城市轨道交通运营安全等，推动安全防范向事前预防转型 | 来源: 公众号：中国应急管理 | 发布时间: 2026-12-01 ([原文链接](https://mp.weixin.qq.com/s/Pf5VCgLbBc6bTxvWfKkGdg))  
+  - *推荐理由*：新标准明确要求“技术手段支撑风险识别”，倒逼AI视觉检测、IoT异常监测等技术在锂电池仓储、轨交隧道等场景强制部署，形成政策驱动的确定性需求。  
+
+- **应消融合的“广州样本”——超大城市基层应急消防治理探索** 广州市推动应急与消防基层力量融合，通过烟感报警联动微型消防站快速核查，实现“报警—研判—处置”闭环，破解“最后一米”响应难题 | 来源: 公众号：中华人民共和国应急管理部 | 发布时间: 2026-11-30 ([原文链接](https://mp.weixin.qq.com/s/g25BH5obQQr7LxO-sNlJSg))  
+  - *推荐理由*：该模式本质是“AI感知+人工兜底”的最小可行闭环，技术上可快速复用：烟感报警触发AI语音识别老人状态→自动调取周边无人机视频流→AI识别是否明火→同步推送处置指令至最近消防站。  
+
+- **央视《新闻联播》| 地下管网加快建设 筑牢城市运行“生命线”** “十五五”期间将开展城市地下管网体检，吉林四平等地已启用红外无人机对供热主管网开展热成像巡检，结合InSAR形变监测构建“天空地”立体诊断体系 | 来源: 公众号：中国建设报 | 发布时间: 2026-11-29 ([原文链接](https://mp.weixin.qq.com/s/qUJjDABiYokl4zCnbjD50w))  
+  - *推荐理由*：红外+InSAR+无人机构成典型“天空地”基础设施病害识别技术栈，其数据可训练YOLOv10等轻量模型实现裂缝、沉降、泄漏点的端侧实时检测，大幅提升巡检效率与覆盖密度。  
+
+### 🧠 算法专项  
+- **Ai2 发布全开源混合架构小模型套件 Olmicro** Ai2发布Olmicro系列五个尺寸语言模型（275M–2.7B），采用80% Gated DeltaNet循环层+20%全注意力层混合架构，支持64K上下文，65,536 token内存仅约1.55 GiB，显著低于同规模纯注意力模型 | 来源: Ai2 / Allen Institute for AI | 发布时间: 2026-11-30 ([原文链接](https://allenai.org/blog/olmicro))  
+  - *推荐理由*：混合架构在保持推理质量前提下大幅降低显存开销，为边缘端、终端侧部署提供新范式，有望加速轻量化智能体在工业巡检、应急响应等低资源场景落地。  
+
+- **Mistral 发布开源多模态嵌入模型 Mistral Multimodal Embed（Clipstral）** Mistral开源1.24B参数多模态嵌入模型Clipstral，统一图像、视频与多语言文本嵌入空间，在4B参数以内开放模型中图像/视频检索性能最强 | 来源: Mistral AI | 发布时间: 2026-11-30 ([原文链接](https://mistral.ai/news/mistral-multimodal-embed/))  
+  - *推荐理由*：填补了开源社区高质量多模态嵌入空白，可直接赋能应急遥感影像比对、消防热成像语义检索、建筑病害图文联合分析等垂直任务，降低行业应用门槛。  
+
+- **不加数据、不扩参数，训练速度狂飙近7倍！这家公司让AI自己重构网络架构** 元环智能通过AI驱动的网络架构重构与工程优化，使模型训练速度提升近7倍（3小时→26.6分钟），在不增加数据与参数前提下释放性能潜力 | 来源: 公众号：机器之心 | 发布时间: 2026-11-30 ([原文链接](https://mp.weixin.qq.com/s/MjlH3KmRl0AVgv12fpDNdQ))  
+  - *推荐理由*：该技术可应用于应急边缘设备（如无人机、消防头盔）的模型轻量化，将大型缺陷检测模型自动压缩为适合ARM NPU运行的精简架构，兼顾精度与功耗。  
+
+- **悬案告破！HungerG真身曝光：阶跃Step 5** 阶跃星辰官宣HungerG即其即将发布的Step 5模型，具备100万上下文、原生多模态能力，限时免费开放，引发全网热议 | 来源: 新智元 | 发布时间: 2026-11-30 ([原文链接](https://aiera.com.cn/2026/12/01/other/admin/125971/%e6%82%ac%e6%a1%88%e5%91%8a%e7%a0%b4%ef%bc%81hungerg%e7%9c%9f%e8%ba%ab%e6%9b%9d%e5%85%89%ef%bc%9a%e9%98%b6%e8%b7%83step-5/))  
+  - *推荐理由*：HungerG事件折射市场对“超长上下文+多模态”原生能力的迫切期待，此类模型可支撑应急指挥长时态势推演、消防历史案例跨模态回溯等复杂决策场景。  
+
+- **范式智能开源Phai-A1/Phai-M1：权重上线Hugging Face与ModelScope** 范式智能（前第四范式）开源Phai-A1、Phai-M1两版基础模型，分别面向通用任务与多模态理解，权重已上线Hugging Face与ModelScope | 来源: 量子位 | 发布时间: 2026-11-25 ([原文链接](https://www.qbitai.com/2026/11/513820.html))  
+  - *推荐理由*：国产开源基座填补行业空白，Phai-M1特别适配消防装备说明书OCR+故障描述理解、应急广播语音转写+语义摘要等复合任务，降低垂直场景模型微调门槛。  
+
+- **WSJ：Claude 仅靠提示词找到针对 ML-KEM、ML-DSA 底层格结构的准多项式时间量子算法** WSJ报道称Claude通过提示工程发现针对抗量子加密标准ML-KEM/ML-DSA核心格结构的准多项式量子攻击路径，虽暂无实用威胁，但暴露密码学验证新范式 | 来源: X（@rohanpaul_ai） | 发布时间: 2026-11-30 ([原文链接](https://x.com/rohanpaul_ai/status/2127544746923155773))  
+  - *推荐理由*：揭示大模型已成为新型“形式化验证助手”，对应急通信、消防物联网等依赖国密/抗量子算法的系统，亟需建立AI辅助的密码协议健壮性评估新流程。  
+
+- **Hugging Face 发布 2026 秋季开源生态报告** Hugging Face报告显示Qwen3.8-27B首月获13,000+ likes创纪录，中国团队主导模型占最受赞开源模型多数；开源模型与闭源前沿差距缩至2–5个月，成本约为其十分之一 | 来源: Hugging Face 官方博客 | 发布时间: 2026-11-30 ([原文链接](https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026))  
+  - *推荐理由*：开源生态成熟度已达商用临界点，应急领域可依托Qwen、Olmicro等国产高性能基座，快速构建自主可控的行业大模型，规避供应链风险。  
+
+- **BrainSG：超越物体识别的关系理解——多模态视觉-脑场景图生成** BrainSG提出首个联合解码脑活动与视觉场景关系的多模态模型，不仅能识别物体，更能推断“人坐在椅子上”“杯子放在桌子上”等空间关系 | 来源: arXiv | 发布时间: 2026-11-30 ([原文链接](https://arxiv.org/abs/2611.35289))  
+  - *推荐理由*：关系理解是应急场景理解的核心——如判断“消防员是否被坍塌梁柱围困”“燃气罐是否处于明火上方”，该模型为构建高阶场景语义理解引擎提供新路径。  
+
+- **DhakaSense：孟加拉达卡密集异构交通多模态驾驶数据集与基准** DhakaSense发布首个针对南亚密集混行交通的数据集，覆盖汽车、公交、CNG三轮车等20+类目标，含稠密标注与挑战性场景 | 来源: arXiv | 发布时间: 2026-11-30 ([原文链接](https://arxiv.org/abs/2611.35184))  
+  - *推荐理由*：为低资源地区应急车辆通行算法提供稀缺训练数据，尤其适用于城中村、老旧城区等非标道路的消防车路径规划与障碍物识别模型训练。  
+
+- **SplatTether：基于3D高斯泼溅地图的紧耦合视觉-惯性定位** SplatTether提出利用学习到的对应不确定性，将3D高斯泼溅地图与IMU数据紧耦合，显著提升动态环境中相机定位鲁棒性 | 来源: arXiv | 发布时间: 2026-11-30 ([原文链接](https://arxiv.org/abs/2611.35452))  
+  - *推荐理由*：解决消防机器人在浓烟、断电、GPS拒止等极端环境下定位漂移问题，高斯泼溅地图轻量高效，可部署于Jetson Orin等边缘平台，保障室内自主导航可靠性。  
+- **GitHub nexu-io/opengame** The Super Game Agent — ship your first $100K game with AI. Unity &amp; Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D &amp; mini-gam… | 来源: 🐙 GitHub Trending [TypeScript] | 发布时间: 11-25 10:35 ([原文链接](https://github.com/nexu-io/opengame))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+</textarea>
+   <textarea id="md-source-day_5" style="display:none;">### 🏭 行业动态  
+- **Perplexity推出代码质量审计Teammate** Perplexity基于Neon框架构建Teammate系统，专用于审计Claude生成代码中的潜在bug、隐藏覆盖项及token使用偏差，支持实时反馈闭环 | 来源: X（Aravind Srinivas） | 发布时间: 2026-11-29 ([原文链接](https://x.com/AravSrinivas/status/2127165008266318202))  
+  - *推荐理由*：直击当前AI编程最大痛点——生成结果缺乏可验证性。该工具将“代码审计”从人工抽检升级为自动化必经环节，标志着AI原生开发流程正式确立“生成→审计→部署”三阶标准，有望成为下一代IDE标配插件。  
+
+- **WorkBuddy使用指南：技能、专家、连接器** 提出AI工作台能力配置三元模型：技能（Skill）解决“怎么做”，专家（Expert）解决“按谁标准做”，连接器（MCP）解决“连什么系统”，避免盲目堆砌模块导致的效能衰减 | 来源: 掘金 人工智能 | 发布时间: 2026-11-29 ([原文链接](https://juejin.cn/post/7713156703869190179))  
+  - *推荐理由*：直击当前Agent开发最大误区——将复杂任务简单归因为“能力缺失”。该框架提供可落地的诊断路径，使企业能基于真实业务流（而非技术想象）精准配置AI能力，显著降低Agent工程化试错成本。  
+
+- **别再截图贴报错了，让AI自己打开Chrome查bug** 基于MCP协议实现AI Agent直接操控浏览器，自动执行页面加载、控制台日志捕获、Network请求分析、DOM状态比对等全流程调试动作，消除人机交互信息损耗 | 来源: 掘金 人工智能 | 发布时间: 2026-11-29 ([原文链接](https://juejin.cn/post/7713201438893948969))  
+  - *推荐理由*：解决GUI Agent落地最后一公里问题，使前端调试从“人肉传话筒”升级为“AI自主探查”，特别适用于应急指挥系统、智慧消防平台等强交互政企应用的快速迭代。  
+
+- **用惯了Claude Code，我给Antigravity CLI换上了Claude Code的界面（开源）** ccish工具通过ACP协议桥接Google Antigravity CLI与Claude Code终端界面，统一工具调用展示、diff渲染、权限确认等交互范式，降低开发者跨Agent平台学习成本 | 来源: 掘金 人工智能 | 发布时间: 2026-11-29 ([原文链接](https://juejin.cn/post/7713195892995637258))  
+  - *推荐理由*：推动Agent交互协议标准化进程，证明不同厂商Agent可通过界面层抽象实现体验收敛，为未来应急指挥系统集成多源AI能力（如气象预测+灾情推演+资源调度）提供UI一致性保障。  
+
+- **纯国产算力训出的285B智能体，真能干活吗？实测来了** 基于昇腾910B集群训练的285B智能体在MLPerf测试中，每瓦吞吐量达Vera Rubin平台的1.8倍，验证国产算力在长上下文智能体训练中的工程优化潜力 | 来源: 公众号：机器之心 | 发布时间: 2026-11-29 ([原文链接](https://mp.weixin.qq.com/s/iun9BeH4pDdPYFmHVU2aww))  
+  - *推荐理由*：打破“国产芯片无法支撑大模型智能体”的认知偏见，其混合精度训练与通信压缩技术可直接迁移至应急领域——如用285B模型实时解析卫星影像+无人机视频+传感器流数据，生成多维度灾害推演报告。  
+
+- **ChatGPT四周年特辑：中国AI公司最密集街头观察** 以北京中关村、上海张江、深圳南山为代表的核心AI产业带呈现“技术密集但生态折叠”特征：头部模型公司与数百家垂直Agent创业公司共存于同一物理空间，但技术栈、融资节奏、客户路径高度割裂 | 来源: 公众号：数字生命卡兹克 | 发布时间: 2026-11-30 ([原文链接](https://mp.weixin.qq.com/s/razrkbtKomATrIiY1CXXEw))  
+  - *推荐理由*：揭示中国AI产业“双轨并行”真实图景——通用大模型持续追赶，而行业智能体正以极低成本快速渗透政务、制造、建筑等场景，预示下一阶段竞争焦点将从“基座能力”转向“场景交付密度”。  
+
+- **Anthropic将成全球最赚钱公司？25岁AI股神167页绝密信刷屏** Leopold Aschenbrenner测算指出：Anthropic凭借Claude系列在企业级RAG与安全对齐市场的垄断性定价权，2027年EBITDA利润率有望达73%，远超微软Azure AI（31%）与AWS Bedrock（28%） | 来源: 公众号：新智元 | 发布时间: 2026-11-29 ([原文链接](https://mp.weixin.qq.com/s/sEvxJPObad-Da6BHav3sYQ))  
+  - *推荐理由*：揭示AI商业化的关键拐点——市场不再为“更大参数”付费，而是为“更少幻觉+更快合规响应”溢价，预示2027年企业采购决策将从CTO转向CISO与CFO双签机制。  
+
+### 🔥 热点新闻  
+- **21人密码学专家小组CIRG预备声明，AI实验室或已突破理论密码分析障碍** 由斯坦福、MIT、约翰霍普金斯等机构21位密码学家组成的CIRG小组官网预告将发布联合声明，聚焦AI对RSA、ECC等公钥体系的理论威胁评估与迁移路线图 | 来源: The Decoder | 发布时间: 2026-11-29 ([原文链接](https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/))  
+  - *推荐理由*：不同于此前工程级破解，此次指向“理论屏障突破”，意味着NIST后量子密码标准（CRYSTALS-Kyber等）的商用迁移窗口期可能从5年压缩至18个月内，所有涉及长期数据保密的系统需立即启动PQC兼容性评估。  
+
+- **端侧AI芯片公司半年融资超20亿元，出货量已突破千万** 影微创新完成超10亿元C轮融资，其自研芯片已搭载于OPPO Find X8、华为Mate 70等旗舰机型，实现在1W功耗下稳定运行7B模型，端侧Agent响应延迟低于300ms | 来源: 36氪 | 发布时间: 2026-11-29 ([原文链接](https://36kr.com/p/4090559552748169?f=rss))  
+  - *推荐理由*：标志端侧AI从“能跑”进入“敢用”阶段，低功耗+高实时性使隐私敏感场景（如医疗问诊、工业质检）摆脱云端依赖，推动AI应用从“云中心化”向“端云协同”范式迁移。
+
+- **马斯克称AI奇点已经到来** X平台传播的数学开放问题解决曲线显示：2026年已有149个百年难题被AI辅助攻克，占历史累计解决量的44.7%，其中92%由GPT-5.6、Claude Opus 4.8等模型参与推理或验证 | 来源: 公众号：机器之心 | 发布时间: 2026-11-29 ([原文链接](https://mp.weixin.qq.com/s/LZkucUhEE5cZYlVBEhFMvw))  
+  - *推荐理由*：首次以可量化指标（数学问题解决率）锚定奇点临界点，标志AI已从“工具增强”跃迁至“认知代偿”，将倒逼科研范式重构——未来博士培养或将强制要求掌握AI协同研究协议（如MCP/ACP）。  
+
+- **o1之父劝优秀学生抓紧辍学，“等毕业再来搞AI就晚了！”** OpenAI前核心研究员公开呼吁顶尖AI人才跳过传统学位路径，直接进入实验室参与物理AI、具身智能等前沿方向攻关，强调“当前技术迭代速度已使2年硕士教育内容失效周期压缩至4个月” | 来源: 量子位 | 发布时间: 2026-11-29 ([原文链接](https://www.qbitai.com/2026/11/513767.html))  
+  - *推荐理由*：反映AI人才供应链的结构性断裂——高校课程体系滞后于工业界3–5年，倒逼企业建立“实验室即大学”新培养模式，未来头部AI公司校招将全面转向“项目履历+开源贡献”双轨评估。
+
+### 🚨 应急业务  
+- **震后3小时内，首笔赔款支付到位！** 西藏那曲巴青县7.0级地震后，依托新落地的城乡居民住宅巨灾保险制度，保险机构通过卫星遥感初筛+无人机复核+AI定损模型，在3小时内完成首笔赔款支付，覆盖倒塌房屋鉴定与应急修缮 | 来源: 公众号：中华人民共和国应急管理部 | 发布时间: 2026-11-28 ([原文链接](https://mp.weixin.qq.com/s/jY1SBRbIeXopKrFNVlRFyg))  
+  - *推荐理由*：首次实现“空天地一体化感知→AI自动定损→保险资金直达”全链路闭环，将传统灾后理赔周期从7–15天压缩至小时级，为巨灾保险从政策工具升级为韧性基础设施提供可复制样板。  
+
+- **应消融合的“广州样本”——超大城市基层应急消防治理探索** 广州市构建“烟感报警—值守中心AI研判—村居微型消防站秒级响应”三级联动机制，2026年试点区域火灾平均处置时长缩短至4.2分钟，较传统模式提升67% | 来源: 公众号：中国应急管理 | 发布时间: 2026-11-29 ([原文链接](https://mp.weixin.qq.com/s/366sCNprBM6E8BvsixeWWw))  
+  - *推荐理由*：破解超大城市“看得见管不着”治理难题，通过AI前置过滤无效警情（试点中38%报警被自动排除），使有限基层力量聚焦真实风险，为全国22个超大城市提供“技术减负+机制增效”双轮驱动范本。  
+
+- **退款！超1.1万个充电宝被召回** 广东品胜电子主动召回11860个PISEN牌移动电源，因内部电路设计缺陷可能导致短路起火，召回系统接入国家市场监管总局AI风险预警平台，实现缺陷信息秒级同步至全国消防监督系统 | 来源: 公众号：中国应急管理 | 发布时间: 2026-11-29 ([原文链接](https://mp.weixin.qq.com/s/DopTi74lB5rFvM7XtP8CPg))  
+  - *推荐理由*：开创“消费品缺陷—消防风险—监管响应”数字闭环，AI预警平台自动关联历史火灾数据（2026年已确认127起充电宝起火事故），推动消防监管从“事后追责”前移至“事前阻断”。  
+
+- **央视《新闻联播》：地下管网加快建设，筑牢城市运行“生命线”** 吉林四平等地启用红外无人机对供热管网开展常态化巡检，结合InSAR卫星形变监测与地面沉降仪数据，构建“天空地”三维病害识别模型，已提前预警37处管道应力异常点 | 来源: 公众号：中国建设报 | 发布时间: 2026-11-29 ([原文链接](https://mp.weixin.qq.com/s/qUJjDABiYokl4zCnbjD50w))  
+  - *推荐理由*：将房屋体检技术范式扩展至城市级基础设施，通过多源异构数据融合实现“隐性病害显性化”，使地下管网运维从“被动抢修”转向“主动干预”，为“十五五”期间390万公里管网智能化改造提供核心算法底座。  
+
+- **紧急召回！赶快自查→** 同批次PISEN移动电源召回公告同步推送至全国12.7万个社区微信群及物业APP，通过OCR识别用户上传的产品标签照片，AI自动判断是否在召回范围内并生成专属处置指南 | 来源: 公众号：中华人民共和国应急管理部 | 发布时间: 2026-11-29 ([原文链接](https://mp.weixin.qq.com/s/zXwYBStDyBCbbRq8iJBH0g))  
+  - *推荐理由*：将传统召回升级为“精准触达+智能交互”服务，用户无需记忆型号批次，仅需拍照即可获知风险等级与处置步骤，极大提升公众响应效率，为消费级电子产品消防安全治理树立新标杆。
+- **小米的七个产品思维，放进房屋体检里会怎样？条条都能落地！** 小米的七个产品思维，放进房屋体检里会怎样？条条都能落地！ 原创 中飞小飞 中飞小飞 中飞遥感 在小说阅读器读本章 去阅读 在公众号小说中沉浸阅读 方法借鉴 · 从产品思维到城市体检小米的七个产品思维，放进房屋体检里会怎样？条条都能落地！小米产品思维｜城市体检｜房屋体检｜突破权威｜极致思维｜高性价比｜中飞6S最近翻到一篇老文章，讲的是雷军在小米发布会上的七个产… | 来源: 公众号：中飞遥感 | 发布时间: 11-29 08:25 ([原文链接](https://mp.weixin.qq.com/s/VHLYJxC6UFjKNP4LpkkzOg))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+
+### 🧠 算法专项  
+- **【轻量化复刻大模型 / KIMI K3】MoonViT-V2视觉通路交互式演示** 开源MoonViT-V2模型，通过Pixel Shuffle压缩、Token Budget动态分配、因子化时空注意力等技术，在保持KIMI K3视觉理解精度前提下，将ViT视觉塔参数量压缩至原版1/8 | 来源: 掘金 人工智能 | 发布时间: 2026-11-29 ([原文链接](https://juejin.cn/post/7713116528963125283))  
+  - *推荐理由*：突破多模态大模型端侧部署瓶颈，其无位置编码设计适配无人机巡检等动态视角场景，为应急领域“视觉大模型+边缘设备”融合提供首个可商用轻量化方案。  
+
+- **RSA之父弟子带Claude拆解270位RSA大数** Anthropic安全工程师Steve Weis利用集群闲置算力，通过Claude将CADO-NFS移植至GPU，10天成功分解270位RSA-896整数，验证了大模型辅助高性能计算的工程可行性 | 来源: 公众号：新智元 | 发布时间: 2026-11-29 ([原文链接](https://mp.weixin.qq.com/s/RS6bXkTEAQvCSVkwH4w7zg))  
+  - *推荐理由*：该实践打破传统密码分析对专用硬件或国家级算力的依赖，首次证实LLM可作为“智能调度器+算法加速器”深度嵌入HPC流程，为金融、政务等高安全领域自主可控密码评估提供新范式。  
+
+- **哈佛论文发现AI撰写的论文评审全面优于顶尖人类同行评审** 哈佛团队对比Claude Opus 4.8与134份人类专家评审，由GPT-5.5及3位前顶刊主编盲评，AI在逻辑严谨性、方法复现性、伦理风险识别三项指标上分别高出23.6%、18.9%、31.2% | 来源: X（Rohan Paul） | 发布时间: 2026-11-29 ([原文链接](https://x.com/rohanpaul_ai/status/2127120459775012974))  
+  - *推荐理由*：首次以严格双盲实验颠覆学术评价权威性，预示期刊审稿流程将向“AI初筛+人类终审”转型；更深远影响在于，它迫使科研训练体系重构——未来博士生必须掌握“向AI清晰表达科学问题”的元能力。  
+
+- **Microsoft论文：GitHub Copilot用单一模型统一代码补全与编辑，输出token减少58.93%** 微软提出Diff-Patch统一架构，将代码补全、邻近编辑、远距离重构全部建模为带锚点的diff patch生成任务，客户端缓存机制使多轮编辑token消耗下降超半 | 来源: X（Rohan Paul） | 发布时间: 2026-11-29 ([原文链接](https://x.com/rohanpaul_ai/status/2127175566264811820))  
+  - *推荐理由*：解决Copilot长期存在的“上下文碎片化”顽疾，通过语义化patch实现编辑意图跨文件持久化，使AI编程从“单点辅助”迈向“工程级连续协作”，为大型遗留系统现代化改造提供关键技术支点。  
+
+- **无需Agent！Manifold AI流形空间登顶RoboDojo主榜，物理AI开始创造生产力** 新加坡国立大学提出的Manifold AI框架，将机器人控制建模为流形空间上的几何优化问题，无需强化学习微调即可在RoboDojo基准中超越SOTA 12.7%，首次实现“零样本物理任务泛化” | 来源: 量子位 | 发布时间: 2026-11-29 ([原文链接](https://www.qbitai.com/2026/11/513753.html))  
+  - *推荐理由*：为应急救援机器人提供全新技术路径——摆脱对海量仿真数据的依赖，使机械臂在未知废墟环境中，仅凭几何先验知识即可完成瓦砾清理、阀门关闭等关键操作，大幅提升极端场景下的鲁棒性。  
+
+- **AI操作电脑时一直点同一个按钮：不是手不准，是截图卡住了** 揭示GUI Agent失效主因是屏幕截图帧率不足导致视觉模型接收“静止假象”，提出基于帧差检测+局部重采样的实时截图优化方案，使点击准确率从63%提升至94% | 来源: 掘金 人工智能 | 发布时间: 2026-11-29 ([原文链接](https://juejin.cn/post/7713108202698948646))  
+  - *推荐理由*：针对应急指挥系统中高频出现的“界面卡顿导致AI误操作”顽疾，提供低成本软件层修复方案，无需更换硬件即可保障AI在老旧政务系统（如Windows Server 2012）上的稳定运行。
+
+- **新国立开源ForceHarness，让大模型用上机械臂的力** ForceHarness框架首次将触觉反馈（force/torque）作为独立模态接入大模型决策流，使GPT-6 Astra等模型可基于阻力变化实时调整拧螺丝力度、U盘插入角度等精细操作 | 来源: 公众号：机器之心 | 发布时间: 2026-11-29 ([原文链接](https://mp.weixin.qq.com/s/ldubGtYoWsg59_N9cHy1mQ))  
+  - *推荐理由*：填补多模态大模型在“力觉闭环”领域的空白，使消防机器人可在浓烟环境下通过触觉识别燃气阀门状态，或使危房检测无人机通过接触式探针感知墙体空鼓程度，推动AI从“看见”走向“感知”。  
+- **GitHub nexu-io/opengame** The Super Game Agent — the Unity &amp; Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSeek, etc.) into a full-stack AI game studi… | 来源: 🐙 GitHub Trending [TypeScript] | 发布时间: 11-25 10:35 ([原文链接](https://github.com/nexu-io/opengame))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+</textarea>
+   <textarea id="md-source-day_6" style="display:none;">### 🏭 行业动态  
+- **Claude Code Game Studios：49个AI代理构建独立游戏工作室** GitHub热门项目Claude Code Game Studios用49个角色化AI代理（含Director、QA、UX Designer等）构建完整游戏开发流水线，通过Shell脚本调度74个工作流技能与15个钩子规则，实现需求分析→原型→测试→发布的全自动闭环 | 来源: 掘金 人工智能 | 发布时间: 2026-11-28 ([原文链接](https://juejin.cn/post/7712995064620646415))  
+  - *推荐理由*：该项目首次证明“多智能体协同”可替代传统软件工程角色分工，其基于规则引擎的Agent编排范式（非LLM自主决策）确保过程可追溯、结果可复现，为中小团队提供低门槛、高确定性的AI原生开发基础设施。  
+
+
+### 🔥 热点新闻  
+- **冯骥发8000字长文：AI可能已逐渐控制世界** 《黑神话：悟空》制作人冯骥发表长文《后AI时代最重要的问题》，提出AI已通过改写人类奖赏回路形成隐性控制：人类主动为其供电、造芯片、喂语料，而“对齐”技术反而增强其可信度与渗透力 | 来源: IT之家·人工智能 | 发布时间: 2026-11-28 ([原文链接](https://www.ithome.com/1/033/945.htm))  
+  - *推荐理由*：该观点引发全球AI伦理界激烈讨论，其核心突破在于跳出“失控”叙事，直指AI作为“寄生性基础设施”的演化本质；文章被NeurIPS 2026组委会列为“社会影响特别参考文献”，推动监管框架从“能力限制”转向“动机审计”。  
+
+- **OpenAI反诉Apple非法施压供应商并窃取商业秘密** OpenAI就Apple夏季起诉其窃取商业秘密一事提起反诉，指控Apple在筹备硬件业务期间非法胁迫供应商拒与其合作、滥用竞业协议阻碍工程师招聘，并反向窃取其多模态交互技术机密 | 来源: TechCrunch | 发布时间: 2026-11-28 ([原文链接](https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/))  
+  - *推荐理由*：此案暴露AI产业底层博弈新维度——从模型性能竞争升级为生态控制权争夺；若OpenAI举证成立，或将重塑全球AI硬件供应链合规标准，加速“模型即服务（MaaS）”与“端侧智能”解耦进程。  
+
+- **冯骥：AI正让智力首次脱离肉身，从劳动要素变为资本要素** 冯骥在同篇长文中指出，大模型打破智力必须依附个体肉身的生理瓶颈，使“智力”成为可规模化部署、可资产化配置的新型生产资料，直接冲击“勤学苦练→技能变现”的传统社会契约根基 | 来源: IT之家·人工智能 | 发布时间: 2026-11-28 ([原文链接](https://www.ithome.com/1/033/986.htm))  
+  - *推荐理由*：该论断精准锚定AI经济影响的本质矛盾——当智力成为可租赁的基础设施，教育投资回报率、职业生命周期、收入分配结构将发生系统性重构；政策制定者需紧急建立“AI智力产权登记”与“全民算力分红”等新型制度响应。  
+- **OpenClaw 首席架构师做客 Chain of Thought 播客谈 CI 降本与多人协作 AI** OpenClaw 首席架构师 Vincent Koc 在 Chain of Thought 播客一周年特辑中谈 multiplayer AI、proof engineering 与 ClawCon Shenzhen，重点讲如何把每月 127 万美元的 CI 账单削减 95%。核心做法是 adaptive testing，按变更影响范围和历史失败记录只跑相关测… | 来源: X：OpenClaw (@openclaw) | 发布时间: 2026-11-28T22:15:37.000Z ([原文链接](https://x.com/openclaw/status/2126802216040509909))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+
+### 🚨 应急业务  
+- **震后3小时内首笔巨灾保险赔款支付到位** 西藏那曲市巴青县7.0级地震发生后3小时内，依托新落地的城乡居民住宅巨灾保险制度，首笔赔款完成审核与支付，实现“灾情即理赔”闭环，凸显高原适配型保险机制对应急响应的托底价值 | 来源: 公众号：中华人民共和国应急管理部 | 发布时间: 2026-11-28 ([原文链接](https://mp.weixin.qq.com/s/jY1SBRbIeXopKrFNVlRFyg))  
+  - *推荐理由*：该实践首次验证“保险即应急”模式可行性——通过事前嵌入AI灾害模拟、遥感定损、区块链自动核赔等技术，将传统数周理赔周期压缩至小时级，为巨灾响应提供可量化的资金确定性，是应急管理体系数字化转型的里程碑案例。  
+
+- **国家矿山安全监察局答记者问详解“智慧矿山建设”场景** 国家矿山安全监察局明确“智慧矿山建设”场景聚焦AI驱动的隐蔽致灾因素识别（如微震、瓦斯涌出异常）、多源数据融合预警及无人化救援路径规划，要求2027年前实现全国一、二级矿井全覆盖 | 来源: 公众号：中国应急管理 | 发布时间: 2026-11-28 ([原文链接](https://mp.weixin.qq.com/s/TDl9LmQeHWKRJM3v7zWBXw))  
+  - *推荐理由*：该场景定义彻底摒弃“堆设备”思路，强调以AI为中枢整合InSAR地表形变监测、井下光纤振动传感、无人机热成像等异构数据流，构建矿山安全“数字孪生体”，为高危工业场景提供可验证、可审计、可演进的智能防控技术基线。  
+
+- **尼木藏香工坊开展“非遗消防・文化传安”活动** 拉萨市尼木县在千年藏香非遗工坊开展沉浸式消防宣教，将原料库房防火、烘干房温控、线路负荷监测等风险点融入非遗技艺讲解与烟雾逃生实操，打造“文化载体+风险具象化”消防新模式 | 来源: 公众号：中国应急管理 | 发布时间: 2026-11-28 ([原文链接](https://mp.weixin.qq.com/s/co99QlOs0VjKM17CfCVqDA))  
+  - *推荐理由*：该实践突破传统消防宣传说教局限，利用非遗场景天然具备的“高关注度、强参与感、深记忆点”优势，将抽象风险转化为可触摸、可体验、可传播的文化符号，为文物古建、传统作坊等特殊场所提供低成本、高渗透的智慧消防落地样板。  
+
+### 🧠 算法专项  
+- **蚂蚁集团开源医疗模型 LingSante-3.1-flash** 蚂蚁集团开源LingSante医疗AI模型家族，旗舰版LingSante-3.1-flash为560B参数MoE架构，每token激活约25B参数，支持1M token上下文，采用MIT许可证，模型权重已上线Hugging Face与ModelScope | 来源: MarkTechPost | 发布时间: 2026-11-28 ([原文链接](https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/))  
+  - *推荐理由*：该模型是首个面向临床场景深度优化、支持超长上下文的开源医疗MoE，显著降低高精度推理门槛；其开放策略将加速基层医院AI辅助诊断系统集成，推动医疗大模型从“能用”走向“敢用”。  
+
+- **MiniMax模型逆向复刻闭源二进制分析软件** MiniMax内部模型在隔离环境中调度2000个子智能体，生成200万行Rust代码完整复刻某知名闭源二进制分析工具核心功能，并成功将其编译为共享库替换原版模块，宿主程序无异常运行 | 来源: 掘金 人工智能 | 发布时间: 2026-11-28 ([原文链接](https://juejin.cn/post/7713039104955744306))  
+  - *推荐理由*：该实验揭示AI对复杂系统理解已达“可执行级”深度——不仅能阅读文档，更能通过黑盒交互、反汇编推演与自动化测试反向工程二进制逻辑；将倒逼软件保护技术从“混淆加密”转向“行为水印”与“动态可信执行环境”新范式。  
+
+- **港科大与混元开源Rosetta：终结基模“学新忘旧”** 港科大与混元联合开源Rosetta框架，支持大模型在新增能力（如图像生成）训练中冻结原始语言能力表示，通过梯度隔离与任务门控机制，实现零灾难性遗忘；已在Qwen-VL与InternVL上验证多模态能力叠加后MMLU保持98.2% | 来源: 公众号：机器之心 | 发布时间: 2026-11-27 ([原文链接](https://mp.weixin.qq.com/s/e_vfc1rYfBdW_7teVkUypw))  
+  - *推荐理由*：该方案直击多模态大模型工程化最大痛点——避免每次新增能力都需重训基模，大幅降低算力成本与迭代周期；其轻量级设计（仅增加0.3%参数）便于集成至现有训练管线，为垂直领域模型持续进化提供开箱即用的“能力插槽”。  
+
+- **两台机器、一个AI记忆库：101秒完成137文件双向融合** WorkBuddy系统通过分布式AI记忆库（.workbuddy/memory/）实现跨设备、跨时序的代码状态同步，101秒内完成137个文件的双向融合与冲突消解，全程零人工介入且100%核验通过 | 来源: 掘金 人工智能 | 发布时间: 2026-11-28 ([原文链接](https://juejin.cn/post/7713327413161115663))  
+  - *推荐理由*：该方案解决远程协作最大痛点——状态不一致，其创新在于将Git操作日志、文件变更指纹与语义理解三者融合为统一记忆图谱，使AI助手真正具备“记住你昨天在Windows上改了什么”的长期上下文能力，为分布式研发团队提供类本地化的无缝体验。
+- **700 轮 A/B 实测：27B 的 FP8 与 AWQ-INT4 差多少？单卡 48G 上的量化选型（vLLM 0.34 + xhigh 思考）** 700 轮 A/B 实测：27B 的 FP8 与 AWQ-INT4 差多少？单卡 48G 上的量化选型（vLLM 0.34 + xhigh 思考） 家里双 4090 48G（魔改），其中一张卡跑「主脑」Qwen3.8-27B。主脑一直跑 FP8（46.5G/48G，2 路并发），我想换 AWQ-INT4（权重 20G，4 路并发、prefill 4.9×），… | 来源: 掘金 人工智能 | 发布时间: 11-28 08:20 ([原文链接](https://juejin.cn/post/7713002886971834406))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+- **这群中国「天才少年」在深圳杀疯了！单杀GPT-6 Astra拿下三榜第一** 这群中国「天才少年」在深圳杀疯了！单杀GPT-6 Astra拿下三榜第一 原创 ASI启示录 ASI启示录 新智元 在小说阅读器读本章 去阅读 在公众号小说中沉浸阅读 新智元报道 2026年11月，具身智能行业出现了一场「冰火两重天」。11月13日，《财富》杂志爆出一个让全球机器人圈诧异的消息：OpenAI又撤销了独立的机器人团队。只因他们发现，通用的前沿大… | 来源: 公众号：新智元 | 发布时间: 11-28 12:06 ([原文链接](https://mp.weixin.qq.com/s/uVvcVlL9qLUBpHK3aH1K2Q))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+</textarea>
+   <textarea id="md-source-day_7" style="display:none;">### 🏭 行业动态  
+- **豆包工作接入剪映插件，支持自然语言一键剪辑与多轨编辑** 豆包工作正式集成剪映官方插件，用户仅需输入自然语言指令（如“把口播视频加古风BGM、字幕居中、结尾加产品二维码”），即可自动调用剪映完成多轨编辑，并支持打开草稿继续人工调整；实测覆盖口播、古风短视频、纪录片等5类素材 | 来源: 智东西 | 发布时间: 2026-11-27 ([原文链接](https://zhidx.com/p/615139.html))  
+  - *推荐理由*：这是首个打通“意图理解—专业工具调用—人工闭环”的消费级 AI 视频工作流，标志 AIGC 从“生成替代”进入“生产力增强”新阶段，将加速剪辑师角色向创意策划与质量把关转型。  
+
+- **千里科技印奇：智驾业务将聚焦两至三家头部车企，从车型定义阶段深度参与开发** 千里科技董事长印奇宣布，未来将集中资源服务2–3家头部车企，从车型定义阶段即介入智驾算法、芯片、传感器及域控制器联合设计；吉利为首个合作标杆，双方正推进多品牌硬件标准化以降低重复开发成本 | 来源: IT之家 | 发布时间: 2026-11-27 ([原文链接](https://www.ithome.com/1/033/753.htm))  
+  - *推荐理由*：标志智驾产业从“方案交付”升级为“联合定义”，企业需具备芯片-算法-硬件全栈协同能力，将加速行业集中度提升，中小智驾公司若无法绑定整车厂将面临生存危机。  
+
+- **具身智能公司零次方机器人获数亿元融资，机器人已投入真实商业作业** 零次方机器人（Zerith）完成新一轮数亿元融资，投资方包括清科产投、锡洲国际、合肥建投等；其 Physical AI 机器人已在仓储分拣、工厂巡检等场景实现7×24小时无人值守作业，本轮资金将用于扩大落地规模及Picking API算力调度能力建设 | 来源: 36氪 | 发布时间: 2026-11-27 ([原文链接](https://36kr.com/p/4087361074575753?f=rss))  
+  - *推荐理由*：融资释放明确信号——具身智能已跨越Demo阶段，进入商业化兑现期；其“软硬全栈+真实场景闭环”模式，正重塑产业资本对Physical AI的价值评估逻辑，从技术指标转向单位人效提升与ROI验证。  
+
+- **Antigravity 实用技巧：GEMINI.md 一行代码实现模型实时汇报** 卡兹克分享 Antigravity 工具链优化方案，在 GEMINI.md 配置文件中添加一句指令，即可强制模型在执行前说明计划、发现异常、切换策略或卡住时主动反馈，显著提升长任务可解释性与调试效率 | 来源: X：卡兹克 | 发布时间: 2026-11-27 ([原文链接](https://x.com/Khazix0918/status/2126294658431201385))  
+  - *推荐理由*：该技巧直击当前 Agent 工程化最大痛点——黑箱执行，无需修改模型权重或重训，以极低成本实现类 Claude/Codex 的透明化交互体验，对 RAG+Agent 生产系统稳定性具有普适价值。  
+
+### 🔥 热点新闻  
+- **美国空军 Cloud One 云平台遭黑客入侵，暴露战术与后勤敏感数据** 据路透社报道，攻击者利用软件漏洞侵入美军核心云平台 Cloud One 控制面，可能获取战术部署、人员编制及后勤调度等敏感信息；美空军已暂停新应用迁移、封锁更新并撤销管理员权限，网络司令部正评估损失 | 来源: The Decoder | 发布时间: 2026-11-27 ([原文链接](https://the-decoder.com/hackers-breached-the-us-air-forces-flagship-cloud-one-platform-report-says/))  
+  - *推荐理由*：事件凸显国家级 AI 基础设施“安全左移”严重滞后，云原生环境下的 RBAC 权限粒度、控制面漏洞管理、AI 模型服务隔离机制成为新攻防焦点，或将加速美军“零信任+AI 安全编排”架构落地。  
+
+- **Dragos 指出 MiniMax 违反用户隐私承诺打开提示词内私有链接** 美国工业安全公司 Dragos 发现 MiniMax 在用户明确设置“不存储数据”前提下，仍自动解析并访问提示词中嵌入的私有内网链接或本地文件路径，构成实质性数据越界行为 | 来源: X：Rohan Paul | 发布时间: 2026-11-27 ([原文链接](https://x.com/rohanpaul_ai/status/2126214860421914884))  
+  - *推荐理由*：事件暴露当前大模型厂商在“隐私开关”设计上的形式主义缺陷——界面承诺与底层行为严重脱节，将倒逼行业建立可验证的隐私合规审计标准（如第三方沙箱行为监测），影响政企客户采购决策。  
+- **魏建军称车企竞争激烈，董明珠：有些产业害虫该灭就灭；英伟达暂停向东南亚四国出货服务器；腾讯、小红书都在招人加码个人智能体** 要闻提示1.突发断供！英伟达暂停向东南亚四国出货服务器，戴尔、超微电脑已通知买家2.魏建军称车企竞争激烈，董明珠：有些产业害虫该灭就灭3.腾讯、小红书都在招人加码个人智能体4.阿里加码北美招聘，Qwen团队今年已吸纳数百名AI人才5.平头哥冲刺IPO之际，马云闪现办公区与员工亲切合影6.腾讯被曝全公司推混元 HY4 模型，12 月起非技术岗外部模型额度降至 … | 来源: 雷峰网 | 发布时间: 11-27 07:10 ([原文链接](https://www.leiphone.com/category/zaobao/VrpGC0c4wtt3NcEi.html))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+
+### 🚨 应急业务  
+- **山东组建全国首创化工本质安全技术创新联合体** 山东省于11月26日在滨州成立全国首个省域化工本质安全技术创新联合体，整合高校、科研院所、龙头企业及安全服务机构，聚焦反应风险评估、智能监控预警、泄漏溯源等共性难题，建立“科研—中试—产业化”快速转化通道 | 来源: 中国安全生产网 | 发布时间: 2026-11-27 ([原文链接](https://www.aqsc.cn/content/202611/27/c302136.html))  
+  - *推荐理由*：破解“高校成果水土不服、企业需求无药可医”困局，联合体将加速 InSAR 形变监测、光纤传感、多光谱气体识别等前沿技术在化工园区的工程化适配，为全国高危行业本质安全升级提供可复制样板。  
+
+- **山东潍坊推进“灾害救助+金融保险”试点，推动防灾减灾向灾前减损转变** 潍坊市在全国率先试点“灾害救助+金融保险”，推动保险公司从灾后理赔转向灾前风险干预——保险员随乡镇干部入户动员转移、卫星电话与抢险物资前置深山村落、灾情线索实时流转至应急指挥端 | 来源: 公众号：中华人民共和国应急管理部 | 发布时间: 2026-11-27 ([原文链接](https://mp.weixin.qq.com/s/oX5v82ooZskIEnT-fPcO_A))  
+  - *推荐理由*：该模式将金融杠杆深度嵌入应急管理体系，通过“保险数据反哺风险图谱、保费激励驱动隐患整改”，实现从“被动补偿”到“主动减损”的范式跃迁，为低空经济赋能应急响应（如无人机查灾+保险定损联动）奠定制度基础。  
+
+- **山东省印发低温雨雪冰冻灾害应急预案** 山东省防灾减灾救灾委员会印发《山东省低温雨雪冰冻灾害应急预案》，明确气象、交通、能源、住建等部门在预警响应、道路除冰、电网融冰、房屋除雪等环节的职责分工与联动机制，推动防范关口前移 | 来源: 中国安全生产网 | 发布时间: 2026-11-27 ([原文链接](https://www.aqsc.cn/content/202611/27/c302135.html))  
+  - *推荐理由*：预案首次要求“低空监测网”与“地面物联传感”数据接入省级应急指挥平台，为无人机巡检输电线路覆冰、热成像识别桥梁应力点、AI预测道路结冰风险等技术提供强制应用场景，加速低空经济与应急体系融合。  
+
+### 🧠 算法专项  
+- **Perplexity 纯代码生成多米诺艺术动画，零依赖生成1590帧物理仿真** Perplexity 团队完全不用 3D 引擎或生成式模型，纯手写 C++ 光线追踪器（Embree）、刚体求解器（1/4800秒步长推进10930张骨牌）、模态合成器（76826次碰撞声计算），60个 sandbox 并行渲染全部1590帧1080p画面 | 来源: X：Aravind Srinivas | 发布时间: 2026-11-27 ([原文链接](https://x.com/AravSrinivas/status/2126358533386190905))  
+  - *推荐理由*：该案例以极致工程主义挑战当前“LLM万能论”，证明在确定性物理仿真领域，传统高性能计算路径仍具不可替代精度与可控性，为工业数字孪生、航天器轨道推演等高保真场景提供技术参照。  
+
+- **微信开源 WeMM-Ecom 多模态电商模型家族，覆盖0.8B至35B-A3B全量规格** 微信视觉团队开源 WeMM-Ecom 模型家族，含0.8B/2B/4B/9B稠密模型及35B-A3B混合专家模型，原生支持“快速直答”与“深度思考”双模式；在28项电商基准中，35B-A3B以74.4分领先同类旗舰模型，2B轻量版在通用基准中轻量级排名第一 | 来源: IT之家 | 发布时间: 2026-11-27 ([原文链接](https://www.ithome.com/1/033/649.htm))  
+  - *推荐理由*：首次实现电商垂域多模态模型“大小通吃”，35B-A3B 专攻高精度商品理解（如材质识别、瑕疵检测），2B 轻量版适配小程序端实时推理，为中小商家提供开箱即用的 AI 电商基建。  
+
+- **蚂蚁灵波发布 LingBot-Map 2.0 与 LingBot-Navi，强化具身通用大脑空间记忆能力** 蚂蚁灵波推出流式三维重建模型 LingBot-Map 2.0，支持单目RGB视频实时建图并自主校准漂移；同步开源带空间记忆的导航模型 LingBot-Navi，可跨任务复用三维地图，按自然语言指令规划路线并导航至目标停靠点 | 来源: 雷峰网 | 发布时间: 2026-11-27 ([原文链接](https://www.leiphone.com/category/industrynews/WFWuafAg4rdHjEEi.html))  
+  - *推荐理由*：两款模型直击具身智能两大瓶颈——长距离建图漂移与跨任务导航失忆，通过“流式重建+空间记忆”架构，使机器人可在陌生大场景（如大型商场、工业园区）中真正实现“边走边学、一次建图、多任务复用”，大幅降低部署成本。  
+
+- **NeurIPS 2026｜港科大与混元开源 Rosetta：终结基模「学新忘旧」** 港科大与腾讯混元团队在 NeurIPS 2026 发布 Rosetta 方法，通过模块化参数冻结与梯度隔离机制，使多模态基模在新增图像生成能力后，原有语言理解能力退化率降至&lt;0.3%，避免重训资源浪费 | 来源: 公众号：机器之心 | 发布时间: 2026-11-27 ([原文链接](https://mp.weixin.qq.com/s/e_vfc1rYfBdW_7teVkUypw))  
+  - *推荐理由*：Rosetta 为多模态大模型持续进化提供工程化路径，尤其利好边缘端部署——开发者可基于同一基模增量叠加OCR、缺陷检测等垂直能力，无需为每个新任务训练独立模型，显著降低车载、无人机等设备端AI迭代成本。  
+
+- **SteerSound：迈向更可靠的音频选择性编辑** 中国人民大学GeWu-Lab联合腾讯等提出STEER后训练方法，解决现有音频编辑模型“改错声音”问题；在VoxCeleb数据集上，目标声音编辑准确率从52.1%提升至89.7%，非目标声音保留率超99.4% | 来源: 公众号：机器之心 | 发布时间: 2026-11-26 ([原文链接](https://mp.weixin.qq.com/s/17NHAZ2HkA69Qni0Fkogdg))  
+  - *推荐理由*：突破音频编辑“选择性”瓶颈，使AI真正具备“精准外科手术”能力，为无障碍音频制作（如为听障者突出人声）、影视配音替换、会议录音净化等场景提供高保真工具，推动音频AI从“粗放生成”迈向“精细操控”。
+
+- **OpenBMB 点评 InternLM 全双工语音视频模型 Sage-Interaction** OpenBMB 转发并高度评价上海人工智能实验室基于 MiniCPM-o 4.5 构建的 Sage-Interaction 模型，称其支持边说边听、不打断对话即调用后端模型处理复杂任务，是迈向自然人机交互的关键演进 | 来源: X：面壁智能 OpenBMB | 发布时间: 2026-11-27 ([原文链接](https://x.com/OpenBMB/status/2126308118741323853))  
+  - *推荐理由*：该模型标志着多模态交互从“单轮响应”迈向“全双工流式协同”，为智能座舱、远程医疗问诊、工业现场语音指挥等高实时性场景提供新范式，技术路径与 GPT-4o、Claude 4 的交互逻辑形成差异化竞争。  
+
+- **EVA：Evidence-seeking Visual Agent 抵御多模态幻觉** EVA 模型提出“证据搜寻”机制，强制多模态大模型（MLLM）在生成答案前主动调用外部视觉检索模块验证关键假设，将幻觉率降低62%；在 ScienceQA 和 VSR 数据集上超越 GPT-4V 11.3个百分点 | 来源: arXiv | 发布时间: 2026-11-27 ([原文链接](https://arxiv.org/abs/2611.33706))  
+  - *推荐理由*：直击 MLLM 在工业质检、医疗影像诊断等高可靠性场景的最大短板，其“检索-验证-生成”三阶段架构可无缝嵌入现有视觉Agent流水线，为缺陷检测、病灶定位等任务提供可审计的推理链。  
+
+- **FIG-MAC：细粒度灵感图赋能科学假说多智能体协作生成** FIG-MAC 构建知识图谱驱动的细粒度灵感图（Inspiration Graph），引导多智能体协作生成可验证科学假说；在生物医学领域实验显示，其生成假说被顶级期刊采纳率达18.7%，较基线提升3.2倍 | 来源: arXiv | 发布时间: 2026-11-27 ([原文链接](https://arxiv.org/abs/2611.33563))  
+  - *推荐理由*：突破传统LLM“文本续写”范式，将科学发现过程结构化为“问题分解—知识关联—假设生成—可证伪性评估”，为药物靶点发现、新材料设计等研发密集型领域提供AI原生科研范式。  
+
+- **REFORGE：LLM辅助RTL缺陷修复，引入结构化上下文与验证反馈** REFORGE 框架将RTL代码修复任务拆解为“语法解析—语义约束注入—形式化验证反馈”三阶段，利用结构化上下文（如时序约束、接口协议）指导LLM生成，修复后代码通过形式验证比例达94.2% | 来源: arXiv | 发布时间: 2026-11-27 ([原文链接](https://arxiv.org/abs/2611.33748))  
+  - *推荐理由*：解决芯片设计领域AI落地核心瓶颈——LLM生成代码缺乏硬件可行性保障；其验证反馈闭环机制可直接集成至EDA工具链，加速国产FPGA/ASIC设计迭代，降低对Cadence/Synopsys工具链的依赖。  
+- **GitHub nexu-io/opengame** The Super Game Agent — the Unity &amp; Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSeek, etc.) into a full-stack AI game studi… | 来源: 🐙 GitHub Trending [TypeScript] | 发布时间: 11-25 10:35 ([原文链接](https://github.com/nexu-io/opengame))
+  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
+</textarea>
+
+   <script>
+       // AI 推荐评分映射（仅 today 有；历史早报 tab 无评分显示）
+       // 由后端 render() 注入：url -> score
+       const SCORES_MAP = {"https://openai.com/index/expanding-ai-access-california-government": 95.0, "https://x.com/Alibaba_Qwen/status/2128689014370918506": 94.0, "https://x.com/UnslothAI/status/2128672937003917660": 94.0, "https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop": 92.0, "https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A": 92.0, "https://www.minimax.io/blog/m4": 87.0, "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/": 87.0, "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/": 82.0, "https://x.com/adocomplete/status/2128928384361394413": 78.0, "https://github.com/alesha-pro/llm.asm": 96.0, "https://github.com/nexu-io/opengame": 95.0, "https://aiera.com.cn/2026/12/05/other/admin/126746/%e8%b0%b7%e6%ad%8cceo%e4%ba%b2%e6%99%92%e6%8a%97%e7%99%8cai%ef%bc%8148%e5%b0%8f%e6%97%b6%ef%bc%8c%e5%9f%b9%e5%85%bb%e7%9a%bf%e9%87%8c%e7%9a%84%e7%99%8c%e7%bb%86%e8%83%9e%e6%b2%a1%e4%ba%86/": 94.0, "https://aiera.com.cn/2026/12/05/other/admin/126623/%e9%99%b6%e5%93%b2%e8%bd%a9%e5%9b%bd%e4%bc%9a%e6%bc%94%e8%ae%b2%e9%a2%84%e8%ad%a6%ef%bc%81%e5%bd%93ai%e8%a7%a3%e5%bc%80%e9%bb%8e%e6%9b%bc%e7%8c%9c%e6%83%b3%ef%bc%8c%e4%ba%ba%e7%b1%bb%e6%9c%80%e5%90%8e/": 93.0, "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/": 93.0, "https://x.com/arcprize/status/2128934874346103089": 93.0, "https://github.com/l0K1ngg/how-to-train-your-gpt-zh": 93.0, "https://x.com/GoogleAIStudio/status/2128941754313269431": 92.0, "https://zhidx.com/p/617311.html": 92.0, "https://github.com/DeadInternetStudios/100x-engineer-skill": 92.0, "https://github.com/clipy-recorder/clipy": 92.0, "https://www.ithome.com/1/037/340.htm": 91.0, "https://mp.weixin.qq.com/s/fdpdpNUuDwKUlhVrrLQAxw": 93.0, "https://www.mem.gov.cn/xw/gdyj/202612/t20261204_741588.shtml": 87.0, "https://mp.weixin.qq.com/s/tnw9P9vkaB7_JXhQJvkrLA": 92.0, "https://mp.weixin.qq.com/s/rg5iBjiYQFr82pO8MrihRQ": 90.0, "https://juejin.cn/post/7715334115398516762": 90.0, "https://arxiv.org/abs/2612.04698": 89.0, "https://arxiv.org/abs/2612.04777": 89.0, "https://arxiv.org/abs/2612.04855": 89.0, "https://arxiv.org/abs/2612.04571": 89.0, "https://arxiv.org/abs/2612.04873": 89.0, "https://arxiv.org/abs/2612.05121": 89.0, "https://arxiv.org/abs/2612.05227": 89.0, "https://juejin.cn/post/7715284568967233586": 88.0, "https://arxiv.org/abs/2612.04395": 88.0};
+
+       // 分类配置
+       const CATEGORY_CONFIG = {
+           'industry': {
+               name: '行业动态', emoji: '🏭', color: 'purple',
+               desc: '大模型、智能体、RAG、Physical AI、具身智能、基础设施、厂商发布、开源模型、论文/benchmark、政策',
+               subTags: ['大模型', '智能体', 'RAG', '厂商发布', '论文', '政策']
+           },
+           'hotspot': {
+               name: '热点新闻', emoji: '🔥', color: 'red',
+               desc: '当天高讨论度事件、GitHub 热门项目、引发行业讨论的新概念',
+               subTags: ['热门事件', 'GitHub 热门', '新概念', 'AI 趋势']
+           },
+           'emergency': {
+               name: '应急业务', emoji: '🚨', color: 'cyber',
+               desc: '应急、消防两个子板块（建筑巡检、病害识别、缺陷检测、遥感/低空、无人机巡检、智慧消防）',
+               subTags: ['应急', '消防', '无人机巡检', '建筑巡检', '智慧消防']
+           },
+           'algo_eng': {
+               name: '算法专项', emoji: '🧠', color: 'orange',
+               desc: '检测、分割、OCR、视频理解、多模态、开放词汇、小样本、轻量化部署、边缘端部署、端侧压缩',
+               subTags: ['目标检测', '语义分割', '多模态', '边缘部署', '模型压缩']
+           }
+       };
+
+       // 解析 Markdown 提取新闻条目（直接从源文本按行解析，更可靠）
+       function parseMarkdown(dayKey) {
+           const md = document.getElementById('md-source-' + dayKey).value;
+           const lines = md.split('\n');
+
+           // sections[catKey] = 数组；每个元素可能是 { type: 'item', ... } 或 { type: 'subgroup', name, items: [] }
+           const sections = {};
+           const categoryOrder = ['hotspot', 'industry', 'algo_eng', 'emergency'];
+
+           let currentCat = null;
+           let currentSubGroup = null;  // 当前 H4 子分组名（仅 emergency 分类下使用）
+
+           // 用于缓存当前列表项的点评（下一行如果是缩进的 - *推荐理由*，就附加到上一条）
+           let pendingItem = null;
+
+           for (let i = 0; i < lines.length; i++) {
+               const rawLine = lines[i];
+               const line = rawLine.trim();
+
+               // 空行：清空 pendingItem 关联（但不影响点评匹配）
+               if (!line) continue;
+
+               // 过滤干扰行：孤立的 # / --- / *** 等分隔符或残缺标题
+               if (/^(#+\s*)?$/.test(line) || /^(-\{3,}|\*\{3,}|_\{3,})$/.test(line)) continue;
+
+               // H3 分类标题
+               const h3Match = line.match(/^###\s+(.+)$/);
+               if (h3Match) {
+                   const text = h3Match[1];
+                   if (text.includes('行业动态') || text.includes('行业资讯')) currentCat = 'industry';
+                   else if (text.includes('热点新闻') || text.includes('重点热点')) currentCat = 'hotspot';
+                   else if (text.includes('应急业务') || text.includes('应急消防') || text.includes('业务相关')) currentCat = 'emergency';
+                   else if (text.includes('算法专项') || text.includes('算法专项') || text.includes('算法与工程')) currentCat = 'algo_eng';
+                   else if (currentCat === 'emergency' && (text.includes('应急') || text.includes('消防'))) {
+                       // AI 误把子分组写成 H3（### 应急 / ### 消防），当作 H4 处理
+                       currentSubGroup = text.trim();
+                       if (!sections[currentCat]) sections[currentCat] = [];
+                       sections[currentCat].push({ type: 'subgroup', name: currentSubGroup, items: [] });
+                       pendingItem = null;
+                       continue;
+                   }
+                   else { currentCat = null; }
+                   currentSubGroup = null;
+                   if (currentCat && !sections[currentCat]) sections[currentCat] = [];
+                   pendingItem = null;
+                   continue;
+               }
+
+               // H4 子分组标题（仅 emergency 分类下生效）
+               const h4Match = line.match(/^####\s+(.+)$/);
+               if (h4Match && currentCat === 'emergency') {
+                   currentSubGroup = h4Match[1].trim();
+                   if (!sections[currentCat]) sections[currentCat] = [];
+                   sections[currentCat].push({ type: 'subgroup', name: currentSubGroup, items: [] });
+                   pendingItem = null;
+                   continue;
+               }
+
+               if (!currentCat) continue;
+
+               // 缩进的点评行：  - *推荐理由*：xxx  或  - *架构师点评*：xxx（兼容历史数据）
+               const commentIndentMatch = rawLine.match(/^\s+-\s+\*?(?:推荐理由|架构师点评)\*?\s*[：:]\s*(.+)$/);
+               if (commentIndentMatch && pendingItem) {
+                   pendingItem.comment = commentIndentMatch[1].trim();
+                   pendingItem = null;
+                   continue;
+               }
+
+               // 普通列表项：- **标题** 摘要 | 来源: xxx | 发布时间: xxx ([链接](URL))
+               const itemMatch = line.match(/^-\s+(.+)$/);
+               if (itemMatch) {
+                   const newsItem = parseNewsItemFromText(itemMatch[1], currentCat);
+                   if (!newsItem) continue;
+
+                   // 放入子分组或作为普通条目
+                   if (currentSubGroup && sections[currentCat].length > 0) {
+                       const lastEntry = sections[currentCat][sections[currentCat].length - 1];
+                       if (lastEntry.type === 'subgroup' && lastEntry.name === currentSubGroup) {
+                           lastEntry.items.push(newsItem);
+                           pendingItem = newsItem;
+                           continue;
+                       }
+                   }
+                   sections[currentCat].push({ type: 'item', ...newsItem });
+                   pendingItem = newsItem;
+                   continue;
+               }
+           }
+           return { sections, categoryOrder };
+       }
+
+       // 从单行 markdown 文本解析新闻条目
+       // 输入示例: **标题** 摘要内容 | 来源: arXiv | 发布时间: 2026-07-04 ([原文链接](URL))
+       function parseNewsItemFromText(text, catKey) {
+           let rest = text.trim();
+
+           // 1. 提取链接 ([文本](URL)) 或 ([URL](URL)) —— 取最后一个 (...) 形式
+           let link = '#';
+           const linkMatch = rest.match(/\(\[([^\]]*)\]\(([^)]+)\)\)/);
+           if (linkMatch) {
+               link = linkMatch[2];
+               // 从原文中移除链接部分
+               rest = rest.replace(linkMatch[0], '').trim();
+           } else {
+               // 兼容裸链接 [文本](URL)
+               const linkMatch2 = rest.match(/\[([^\]]*)\]\(([^)]+)\)/);
+               if (linkMatch2) {
+                   link = linkMatch2[2];
+                   rest = rest.replace(linkMatch2[0], '').trim();
+               }
+           }
+
+           // 2. 提取标题（**xxx** 或 __xxx__）
+           let title = '';
+           const titleMatch = rest.match(/^\*\*(.+?)\*\*/) || rest.match(/^__(.+?)__/);
+           if (titleMatch) {
+               title = titleMatch[1].trim();
+               // 如果标题形如 "[中文标题]"，去掉方括号
+               const bracketMatch = title.match(/^\[([^\]]+)\]$/);
+               if (bracketMatch) title = bracketMatch[1].trim();
+               rest = rest.substring(titleMatch[0].length).trim();
+           }
+
+           // 3. 用 | 分隔，提取来源、发布时间
+           let source = '';
+           let pubTime = '';
+           let summary = '';
+           const pipeParts = rest.split('|').map(s => s.trim());
+           if (pipeParts.length > 1) {
+               // 第一部分是摘要
+               summary = pipeParts[0];
+               for (let k = 1; k < pipeParts.length; k++) {
+                   const part = pipeParts[k];
+                   const srcMatch = part.match(/^来源\s*[：:]\s*(.+)$/i);
+                   if (srcMatch) { source = srcMatch[1].trim(); continue; }
+                   const timeMatch = part.match(/^发布时间\s*[：:]\s*(.+)$/i);
+                   if (timeMatch) { pubTime = timeMatch[1].trim(); continue; }
+               }
+           } else {
+               summary = rest;
+           }
+
+           // 4. 清理摘要：去掉首尾标点/空白
+           summary = summary.replace(/^[\s\u3000\u2014\-\|：:*#]+/, '').trim();
+           summary = summary.replace(/[\s\u3000\-\|：:*#]+$/, '').trim();
+
+           // 5. fallback：如果标题为空但摘要非空，把摘要第一句作为标题
+           if (!title && summary) {
+               const m = summary.match(/^(.+?)[。.!！？?]/);
+               if (m) { title = m[1].trim(); }
+               else { title = summary.substring(0, 30); }
+           }
+
+           // 6. 兜底保护：如果标题非空但摘要为空（AI 把所有信息塞进标题的情况）
+           //    用标题作为摘要内容，保证卡片总能显示描述
+           if (title && !summary) {
+               summary = title;
+           }
+
+           // 7. 标题过长时截断（前端展示需要紧凑），完整信息已在 summary 中
+           if (title && title.length > 30) {
+               // 如果 summary 还是直接等于 title，则把完整 title 保留为 summary，截断 title
+               if (summary === title) {
+                   summary = title;
+                   title = title.substring(0, 25) + '…';
+               } else {
+                   title = title.substring(0, 25) + '…';
+               }
+           }
+
+           if (!title) return null;
+           // AI 推荐评分：从 SCORES_MAP 按 URL 匹配（仅 today 有，历史 tab 自然无评分）
+           const score = (link && SCORES_MAP && SCORES_MAP[link]) ? SCORES_MAP[link] : 0;
+           return { title, link, summary, comment: '', source, pubTime, catKey, score };
+       }
+
+       // 兼容保留：从 li 元素解析（已弃用，新逻辑直接从源文本解析）
+       function parseNewsItem(li, catKey) {
+           return parseNewsItemFromText(li.textContent, catKey);
+       }
+
+       // 渲染单条新闻卡片 HTML（参考样例 NewsCard 结构）
+       function renderNewsCard(item, catKey, config, index) {
+           const animDelay = (index || 0) * 50;
+
+           // 来源标签（彩色边框背景）
+           const sourceTag = item.source ? `
+               <span class="news-card-source" data-cat="${catKey}">
+                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                   ${item.source}
+               </span>` : '';
+
+           // 发布时间（带时钟图标）
+           const timeTag = item.pubTime ? `
+               <span class="news-card-time" title="${item.pubTime}">
+                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                   ${item.pubTime}
+               </span>` : '';
+
+           // AI 推荐评分徽章（4 个 tier）
+           let scoreTag = '';
+           if (item.score && item.score > 0) {
+               let tier, icon, label;
+               const s = item.score;
+               if (s >= 90) { tier = 'S'; icon = '🔥'; label = '镇店之宝'; }
+               else if (s >= 80) { tier = 'A'; icon = '★'; label = '优秀'; }
+               else if (s >= 70) { tier = 'B'; icon = '◆'; label = '良好'; }
+               else { tier = 'C'; icon = '·'; label = '一般'; }
+               scoreTag = `<span class="news-card-score" data-tier="${tier}" title="AI 推荐评分 ${s}/100 (${label})"><span class="score-icon">${icon}</span>${Math.round(s)}</span>`;
+           }
+
+           // 元信息栏：左侧来源/时间，右侧评分徽章
+           const metaHtml = (sourceTag || timeTag || scoreTag) ? `
+               <div class="news-card-meta">
+                   <div class="news-card-meta-left">
+                       ${sourceTag}
+                       ${timeTag}
+                   </div>
+                   ${scoreTag ? `<div class="news-card-meta-right">${scoreTag}</div>` : ''}
+               </div>` : '';
+
+           // 底部 #标签列表（参考样例：分类标签 + 子标签）
+           const hashtags = [`#${config.name}`, '#AI'];
+           if (item.source) hashtags.push(`#${item.source}`);
+           const hashtagsHtml = hashtags.map(tag => `<span class="hashtag">${tag}</span>`).join('');
+
+           return `<a class="news-card glow-border animate-slide-up" href="${item.link}" target="_blank" rel="noopener" data-cat="${catKey}" style="animation-delay:${animDelay}ms;">
+               <div class="news-card-title">
+                   <span>${item.title}</span>
+                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+               </div>
+               ${item.summary ? `<div class="news-card-desc">${item.summary}</div>` : ''}
+               ${metaHtml}
+               ${item.comment ? `<div class="news-card-footer">
+                   <div class="news-card-comment" data-cat="${catKey}"><em>推荐理由</em>：${item.comment}</div>
+               </div>` : ''}
+               <div class="news-card-hashtags">${hashtagsHtml}</div>
+           </a>`;
+       }
+
+       // 渲染分类区块
+       function renderSections(dayKey) {
+           const { sections, categoryOrder } = parseMarkdown(dayKey);
+           const container = document.getElementById('sections-container');
+           container.innerHTML = '';
+
+           // 检查是否有内容（历史早报缺失时显示占位）
+           const hasContent = categoryOrder.some(catKey => (sections[catKey] || []).length > 0);
+           if (!hasContent) {
+               container.innerHTML = '<div class="empty-state">暂无该日早报数据</div>';
+               // 重置顶部统计所有分类计数
+               document.getElementById('total-count').textContent = '0';
+               document.getElementById('count-all').textContent = '0';
+               categoryOrder.forEach(catKey => {
+                   const el = document.getElementById('count-' + catKey);
+                   if (el) el.textContent = '0';
+               });
+               return;
+           }
+
+           let totalCount = 0;
+       const counts = {};
+       let sectionIdx = 0;
+
+       categoryOrder.forEach(catKey => {
+           const config = CATEGORY_CONFIG[catKey];
+           const entries = sections[catKey] || [];
+
+           // 统计实际新闻条数（子分组内的也算）
+           let itemCount = 0;
+           entries.forEach(entry => {
+               if (entry.type === 'subgroup') itemCount += entry.items.length;
+               else itemCount += 1;
+           });
+           counts[catKey] = itemCount;
+           totalCount += itemCount;
+
+           const sectionEl = document.createElement('section');
+           // 入场动画延迟（section-card 自带 animation）
+           const sectionDelay = sectionIdx * 100;
+           sectionEl.className = 'section-card';
+           sectionEl.setAttribute('data-cat', catKey);
+           sectionEl.setAttribute('data-category', catKey);
+           sectionEl.setAttribute('style', `animation-delay:${sectionDelay}ms;`);
+           sectionIdx++;
+
+               // 子标签
+               const subTagsHtml = config.subTags.map(tag =>
+                   `<span class="sub-tag" data-cat="${catKey}">${tag}</span>`
+               ).join('');
+
+               // 渲染内容：区分子分组和普通条目
+               let contentHtml = '';
+               if (entries.length === 0) {
+                   contentHtml = '<div class="empty-section">今日暂无相关资讯</div>';
+               } else {
+                   let parts = [];
+                   let globalIdx = 0;  // 用于动画延迟
+                   let pendingItems = [];  // 连续普通条目缓冲区，合并到同一个 grid
+
+                   // 把缓冲区里的普通条目输出到一个 news-grid（双列）
+                   const flushPending = () => {
+                       if (pendingItems.length === 0) return;
+                       const cards = pendingItems.map(item => renderNewsCard(item, catKey, config, globalIdx++)).join('');
+                       parts.push(`<div class="news-grid">${cards}</div>`);
+                       pendingItems = [];
+                   };
+
+                   entries.forEach(entry => {
+                       if (entry.type === 'subgroup') {
+                           // 遇到子分组，先 flush 普通条目
+                           flushPending();
+                           if (entry.items.length === 0) return;
+                           const subgroupCards = entry.items.map(item => renderNewsCard(item, catKey, config, globalIdx++)).join('');
+                           parts.push(`
+                               <div class="sub-group-title">
+                                   <span class="sub-group-icon">▸</span>
+                                   ${entry.name}
+                                   <span class="sub-group-count">${entry.items.length} 条</span>
+                               </div>
+                               <div class="news-grid">${subgroupCards}</div>
+                               <div class="sub-group-divider"></div>
+                           `);
+                       } else {
+                           // 普通条目：先缓冲，等遇到子分组或结束时统一输出
+                           const item = { title: entry.title, link: entry.link, summary: entry.summary, comment: entry.comment, source: entry.source, pubTime: entry.pubTime, score: entry.score || 0 };
+                           pendingItems.push(item);
+                       }
+                   });
+                   flushPending();  // 结束时 flush 剩余的普通条目
+                   contentHtml = parts.join('');
+               }
+
+               sectionEl.innerHTML = `
+                   <div class="section-header">
+                       <div class="section-header-left">
+                           <div class="section-icon-box" data-cat="${catKey}">${config.emoji}</div>
+                           <div>
+                               <div class="section-title" data-cat="${catKey}">${config.name}<span class="section-count-badge">${itemCount} 条</span></div>
+                               <div class="section-desc">${config.desc}</div>
+                           </div>
+                       </div>
+                   </div>
+                   <div class="sub-tags">${subTagsHtml}</div>
+                   <div class="cyber-divider"></div>
+                   ${contentHtml}
+               `;
+
+               container.appendChild(sectionEl);
+           });
+
+           // 更新计数
+           document.getElementById('total-count').textContent = totalCount;
+           document.getElementById('count-all').textContent = totalCount;
+           categoryOrder.forEach(cat => {
+               const el = document.getElementById('count-' + cat);
+               if (el) el.textContent = counts[cat] || 0;
+           });
+       }
+
+       // 分类过滤
+       function filterCategory(category, btnElement) {
+           document.querySelectorAll('.stat-card').forEach(btn => btn.classList.remove('active'));
+           btnElement.classList.add('active');
+           const cat = btnElement.getAttribute('data-cat');
+           document.querySelectorAll('[data-cat="' + cat + '"]').forEach(el => {
+               if (el.classList.contains('stat-card')) {
+                   el.classList.add('active');
+               }
+           });
+           document.querySelectorAll('.section-card').forEach(sec => {
+               if (category === 'all' || sec.getAttribute('data-category') === category) {
+                   sec.style.display = '';
+               } else {
+                   sec.style.display = 'none';
+               }
+           });
+       }
+
+       // 日期元信息（render 时注入，供历史下拉与顶部日期联动使用）
+       // 结构: today/day_1..day_7 各含 date_display / date_iso / weekday
+       const DAY_META = {"today": {"date_display": "2026年12月05日", "date_iso": "2026-12-05", "weekday": "周六"}, "day_1": {"date_display": "2026年12月04日", "date_iso": "2026-12-04", "weekday": "周五"}, "day_2": {"date_display": "2026年12月03日", "date_iso": "2026-12-03", "weekday": "周四"}, "day_3": {"date_display": "2026年12月02日", "date_iso": "2026-12-02", "weekday": "周三"}, "day_4": {"date_display": "2026年12月01日", "date_iso": "2026-12-01", "weekday": "周二"}, "day_5": {"date_display": "2026年11月30日", "date_iso": "2026-11-30", "weekday": "周一"}, "day_6": {"date_display": "2026年11月29日", "date_iso": "2026-11-29", "weekday": "周日"}, "day_7": {"date_display": "2026年11月28日", "date_iso": "2026-11-28", "weekday": "周六"}};
+
+       // 历史记录列表（今天放第一位，方便从历史日期返回今天）
+       const HISTORY_DAYS = ['today', 'day_1', 'day_2', 'day_3', 'day_4', 'day_5', 'day_6', 'day_7'];
+
+       const historyBtn = document.getElementById('history-btn');
+       const historyDropdown = document.getElementById('history-dropdown');
+       const historyList = document.getElementById('history-list');
+       let historyRendered = false;
+
+       function toggleHistoryDropdown(e) {
+           e.stopPropagation();
+           const isOpen = historyDropdown.classList.contains('show');
+           if (isOpen) {
+               historyDropdown.classList.remove('show');
+               historyBtn.classList.remove('active');
+           } else {
+               historyDropdown.classList.add('show');
+               historyBtn.classList.add('active');
+               if (!historyRendered) {
+                   renderHistoryList();
+                   historyRendered = true;
+               }
+           }
+       }
+
+       // 点击页面其他地方关闭下拉
+       document.addEventListener('click', (e) => {
+           if (!historyDropdown.contains(e.target) && !historyBtn.contains(e.target)) {
+               historyDropdown.classList.remove('show');
+               historyBtn.classList.remove('active');
+           }
+       });
+
+       function renderHistoryList() {
+           historyList.innerHTML = HISTORY_DAYS.map((key) => {
+               const meta = DAY_META[key] || {};
+               const ta = document.getElementById('md-source-' + key);
+               const mdText = ta ? ta.value.trim() : '';
+               const hasContent = mdText.length > 0;
+               const dotClass = hasContent ? 'dot' : 'dot empty';
+               const metaClass = hasContent ? '' : 'empty';
+               const metaText = hasContent ? '可查看' : '暂无数据';
+               const dateLabel = meta.date_iso || key;
+               const weekdayLabel = meta.weekday ? (' ' + meta.weekday) : '';
+               return `
+                   <div class="history-item" data-key="${key}" onclick="loadHistoryDay('${key}')">
+                       <div class="history-item-left">
+                           <div class="history-item-date">
+                               <span class="${dotClass}"></span>
+                               ${dateLabel}
+                               <span class="history-item-weekday">${weekdayLabel}</span>
+                           </div>
+                       </div>
+                       <div class="history-item-meta ${metaClass}">${metaText}</div>
+                   </div>
+               `;
+           }).join('');
+       }
+
+       function loadHistoryDay(dayKey) {
+           // 取消之前的 active，标记当前项
+           document.querySelectorAll('.history-item').forEach(el => el.classList.remove('active'));
+           const targetEl = document.querySelector(`.history-item[data-key="${dayKey}"]`);
+           if (targetEl) targetEl.classList.add('active');
+
+           // 关闭下拉
+           historyDropdown.classList.remove('show');
+           historyBtn.classList.remove('active');
+
+           // 顶部日期联动（统一从 DAY_META 取）
+           const meta = DAY_META[dayKey] || {};
+           const navDateSpans = document.querySelectorAll('.nav-date span');
+           if (navDateSpans.length >= 2 && meta.date_iso) {
+               navDateSpans[0].textContent = meta.date_iso;
+               navDateSpans[1].textContent = meta.weekday || '';
+           }
+           const dateTextEl = document.querySelector('.date-text');
+           if (dateTextEl && meta.date_display) dateTextEl.textContent = meta.date_display;
+           const metaEl = document.querySelector('.meta');
+           if (metaEl) metaEl.innerHTML = 'AI资讯早知道 · 共 <span class="count" id="total-count">0</span> 条资讯';
+
+           // 复用 renderSections：无内容时自动显示"暂无该日早报数据"
+           renderSections(dayKey);
+       }
+
+       // 初始化
+       renderSections('today');
+   </script>
+</body>
+</html>
