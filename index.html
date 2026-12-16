@@ -493,8 +493,8 @@
        <div class="nav-right">
            <div class="nav-date">
                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyber-400)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
-               <span>2026-12-15</span>
-               <span class="weekday">周二</span>
+               <span>2026-12-16</span>
+               <span class="weekday">周三</span>
            </div>
            <button class="history-btn" id="history-btn" onclick="toggleHistoryDropdown(event)">
                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
@@ -511,7 +511,7 @@
    <div class="main-wrapper">
    <!-- 统计横幅 -->
    <section class="stats-banner">
-       <h2><span class="date-text">2026年12月15日</span></h2>
+       <h2><span class="date-text">2026年12月16日</span></h2>
        <p class="meta">AI资讯早知道 · 共 <span class="count" id="total-count">0</span> 条资讯</p>
        <div class="stats-grid">
            <div class="stat-card active animate-slide-up" onclick="filterCategory('all', this)" data-cat="all" style="animation-delay:0ms;">
@@ -564,6 +564,91 @@
    </div>
 
    <textarea id="md-source-today" style="display:none;">### 🏭 行业动态  
+- **OpenAI 安全审计方 Goodfire 融资 2 亿美元，估值 21 亿美元** AI 安全初创公司 Goodfire 完成 2 亿美元 C 轮融资，估值达 21 亿美元；该公司成立于 2024 年 6 月，通过嵌入实验室审计模型行为与组合提升对齐性，11 月被 OpenAI 聘为其新安全流程审计方之一。| 来源: TechCrunch | 发布时间: 2026-12-15 ([原文链接](https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/))  
+  - *推荐理由*：21 亿美元估值反映市场对“AI 对齐审计”赛道的高度认可；Goodfire 获 OpenAI 直接背书，意味着“第三方独立审计”正从概念走向刚需，未来或催生类似“AI 模型的 FDA 审批”机制，深刻影响模型上市、保险承保与政府采购准入。  
+
+- **美团AI浏览器Tabbit 2.0上线，中文名“页问”同步启用** 美团上线 Tabbit 2.0（中文名“页问”），将 AI 执行环境延伸至本机，推出“本地任务模式”与“妙用”应用搭建功能；支持本地处理 GB 级音视频、一句话打造桌面小软件，并上线全功能 Linux 客户端。| 来源: 雷峰网 | 发布时间: 2026-12-15 ([原文链接](https://www.leiphone.com/category/industrynews/EwpDnOIcoez0YJwt.html))  
+  - *推荐理由*：“本地任务模式”直击用户数据隐私与带宽痛点，将 AI 浏览器从“云端问答终端”升级为“本地智能工作台”，Linux 客户端上线更释放开发者生产力；此举或将引发 Chrome/Firefox 等主流浏览器加速集成本地 AI 引擎（如 Ollama、LM Studio）。  
+
+- **OpenAI 企业 AI 报告：前沿企业人均用量达普通企业 8.1 倍** OpenAI 发布报告指出，2026 年前沿企业（前 10%）AI 人均用量已达典型企业的 8.1 倍，较 5 月的 4.9 倍显著扩大，反映 AI 应用正从工具层加速跃迁至组织流程重构层。| 来源: OpenAI官网 | 发布时间: 2026-12-15 ([原文链接](https://openai.com/index/enterprise-ai-in-2027))  
+  - *推荐理由*：8.1 倍差距非线性放大，说明领先企业已构建“AI-native 工作流”——如自动合同审查+合规推理+多模态会议纪要生成闭环，而不仅是单点问答；该鸿沟将驱动企业级 RAG、Agent 编排平台与垂直领域知识图谱成为新基建标配。  
+
+
+- **谷歌向全球免费用户开放 Gemini Live 高级 AI 智能体功能：支持多任务并行执行，结束对话后仍可后台工作** 谷歌向全球 Android/iOS 用户免费开放 Gemini Live 高级智能体功能，支持自然语音（70+语言）委派多项任务、后台持续执行、随时打断调整方向，并融合摄像头与屏幕共享能力。| 来源: IT之家 | 发布时间: 2026-12-15 ([原文链接](https://www.ithome.com/1/042/492.htm))  
+  - *推荐理由*：免费开放高级智能体功能，是谷歌对 OpenAI GPT-4o/GPT-6 的直接回应；其“多任务并行+后台持续+语音打断”三重能力，重新定义移动 AI 交互天花板，将推动智能体从“单次请求-响应”进化为“长期记忆-自主规划-环境感知”的持续协作者。
+
+- **ChatGPT dotmail 向 Plus 用户开放，dot 可收发邮件代你处理任务** ChatGPT 宣布 dotmail 向 Plus、Pro 和 Business 用户开放，支持用自有邮箱地址收发邮件、代发消息并回复任务；所有行动需用户许可或按预设规则执行，且默认保留用户在 cc。| 来源: ChatGPT X账号 | 发布时间: 2026-12-15 ([原文链接](https://x.com/ChatGPT/status/2132955232338424057))  
+  - *推荐理由*：首次将 LLM 深度嵌入电子邮件协议栈，实现“语义级邮件代理”，而非简单摘要或草稿；其 cc 默认机制体现隐私优先设计，为后续企业级邮件治理（如合规归档、敏感词拦截、自动审批流）提供可信落地入口。  
+
+- **千问随 Apple 智能在中国正式上线，用户可经 Siri 调用** 12月15日 Apple 智能在中国上线，支持 iPhone/iPad/Mac 用户通过 Siri 调用千问提问、视觉识别照片或眼前物品；写作工具支持起草文字与生成图片，系统发送数据前必征得用户同意。| 来源: 公众号：千问APP | 发布时间: 2026-12-15 ([原文链接](https://mp.weixin.qq.com/s/OcB7x2rW384MjDGtoHlwAw))  
+  - *推荐理由*：国内首个通过 iOS 系统级 AI 框架（Apple Intelligence）深度集成的第三方大模型，验证了“端云协同+隐私沙盒”架构的商业可行性；其“视觉智能+写作工具”组合，直击教育、电商、内容创作三大高频场景，加速 AI 成为手机默认能力。  
+
+- **开发者 Riley Walz 让 AI 智能体替他完成 22 门课和视频口试并拿到大学文凭** 软件开发者 Riley Walz 于 2025 年 5 月注册美国犹他州在线大学 Newlane University，由 AI 智能体完成全部 22 门课程与视频口试，2026 年 9 月获副学士学位，全程未被识别作弊。| 来源: The Decoder | 发布时间: 2026-12-15 ([原文链接](https://the-decoder.com/this-developer-got-a-real-college-diploma-while-an-ai-agent-handled-his-coursework-and-exams/))  
+  - *推荐理由*：该事件是教育评估体系失效的临界信号——当智能体可无缝模拟人类学习轨迹（含视频口试微表情、语音节奏、知识调用逻辑），传统考核必须转向“过程性证据链”（如代码提交记录、实验日志、协作讨论溯源），推动教育科技向可验证学习凭证（Verifiable Learning Credentials）演进。  
+
+- **Oracle 称其 AI 基建资金已落实至 2030 财年，单季负自由现金流达 $24.4 billion** Oracle 在 2027 财年二季报中确认，2027 至 2030 财年 AI 基建投资已全部落实资金，且得州 Abilene 千兆瓦级 AI 数据中心园区已提前建成。| 来源: TechCrunch | 发布时间: 2026-12-14 ([原文链接](https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/))  
+  - *推荐理由*：$24.4B 单季负现金流远超行业常规，凸显 Oracle 将 AI 视为“水电煤”级基础设施的战略定力；Abilene 园区千兆瓦级规模，配合其数据库+ERP+AI 垂直整合能力，或将定义企业级 AI 的“私有云-混合云-专属云”三级交付新范式。  
+
+### 🔥 热点新闻  
+- **OpenAI奥特曼呼吁美国出台联邦层面AI监管** OpenAI首席执行官奥特曼敦促华盛顿建立全国性人工智能安全标准，主张监管应覆盖模型开发阶段，提议设立新联邦AI监管机构并与国际协调；其认为统一联邦标准对日益强大的AI模型至关重要。| 来源: 36氪 | 发布时间: 2026-12-15 ([原文链接](https://36kr.com/newsflashes/4114126383662853?f=rss))  
+  - *推荐理由*：奥特曼此次发声并非泛泛而谈，而是明确指向“开发阶段监管”与“新联邦机构”，与 Anthropic 的七项原则形成政策合力，标志美国AI巨头从“自律倡议”转向“主动建制”，将极大加速《AI Foundation Model Safety Act》等法案落地进程。  
+
+- **谷歌分析 6000 万次 AI 交互：年轻人引领全球 AI 普及，AI 已渗透多数职业** 谷歌《AI 与经济图谱 2.0》分析 Gemini 应用、搜索 AI Mode 和 Gemini API 的 6000 万次去标识化交互，覆盖 151 国；数据显示 18–34 岁人群 AI 使用率是 45–64 岁人群的两倍，全球近 100 国进入“早期大众”阶段（≥16% 成年人使用）。| 来源: IT之家 | 发布时间: 2026-12-15 ([原文链接](https://www.ithome.com/1/042/513.htm))  
+  - *推荐理由*：6000 万样本量为迄今最大规模真实行为研究，证实 AI 普及已越过 S 曲线拐点；“年轻人双倍使用率”揭示代际认知鸿沟，预示未来 5 年招聘、培训、绩效评估体系将全面重构，企业若不匹配此趋势，将面临人才断层与组织僵化双重风险。  
+
+- **Anthropic 公布七项原则，呼吁各国明年立法强制 AI 安全评估** Anthropic 呼吁各国政府在 2027 年立法强制先进 AI 模型接受独立核查机构驻场评估，建议将训练计算量超 10²⁵ FLOPs 的模型纳入评估范围，评估报告须公开且开发商无权干预。| 来源: IT之家 | 发布时间: 2026-12-15 ([原文链接](https://www.ithome.com/1/042/539.htm))  
+  - *推荐理由*：10²⁵ FLOPs 成为事实性“监管红线”，对应约 Qwen3-14B 或 Llama-3-70B 级别模型，将覆盖当前主流商用大模型；“驻场评估+报告公开”机制，直指模型黑箱问题，有望终结“自我宣称安全”的行业乱象，推动全球 AI 治理进入可验证、可问责新阶段。  
+
+- **Allstate 承认大规模系统中断由 AI 驱动网络攻击所致** Allstate 在 SEC 文件中承认，其大规模系统中断源于 AI 驱动的网络攻击，导致应用下线及系统访问暂停；公司称仍在调查影响范围，但预计不会造成重大财务影响。| 来源: TechCrunch | 发布时间: 2026-12-15 ([原文链接](https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/))  
+  - *推荐理由*：Allstate 作为美国最大财险公司之一，首次公开承认遭 AI 驱动攻击，标志攻击者已规模化使用 LLM 进行钓鱼文案生成、漏洞模式挖掘、自动化渗透与社会工程，迫使企业将“AI 安全运营中心（AI-SOC）”列为网络安全基建核心模块。  
+
+- **Nvidia 据报道暂停向中国出口部分 AI 芯片** 据路透社援引匿名消息，Nvidia 暂停向中国出口 L20、RTX Pro 5000、RTX Pro 6000D 等四款芯片，并取消 12 月少量 RTX Pro 5500 出货计划。| 来源: TechCrunch | 发布时间: 2026-12-15 ([原文链接](https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/))  
+  - *推荐理由*：非禁令式精准卡位，聚焦训练/推理双用途中高端卡（L20 为 Hopper 架构主力训练卡），倒逼国产算力生态加速成熟；短期加剧算力焦虑，但长期将强化国产框架（如昇思、飞桨）与异构编译器（如TVM、ONE）的软硬协同优化需求。  
+
+### 🚨 应急业务  
+- **跨水的桥梁检测，为什么现在都交给无人机？** 睿检科技采用无人机从桥上或岸边起降，沿墩身环向绕飞，一次性采集水线以上整周墩身、承台顶面、墩梁连接处影像；一个架次可覆盖多个桥墩，位置与高度精确复现，实现免下水、免封航、远距离作业。| 来源: 公众号：无人机桥梁检测 | 发布时间: 2026-12-15 ([原文链接](https://mp.weixin.qq.com/s/THUfPtSv8Vm47NihGJiiFw))  
+  - *推荐理由*：该方案将桥梁水下病害检测的“不可见盲区”转化为“可量化影像资产”，通过高精度位姿复现与多期影像比对，支撑沉降、倾斜、裂缝扩展趋势分析；其免审批、免封航特性，使高频周期性巡检成为可能，为基础设施数字孪生提供高质量时空数据底座。
+
+### 🧠 算法专项  
+- **Google DeepMind 发布 Gemini Decision 2 决策模型** Gemini Decision 2 在 Artificial Analysis Decision Index 以 79 分并列第一，较上代提升 13 分，端到端 API 延迟降至 120–170 ms，标志决策类模型正式进入低延迟工业部署阶段。| 来源: Google DeepMind Blog | 发布时间: 2026-12-15 ([原文链接](https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/))  
+  - *推荐理由*：该模型首次将决策质量（AA-DI 79分）与实时性（&lt;200ms）同时推向实用阈值，为金融交易、自动驾驶策略层、工业控制等高时效场景提供开箱即用能力，或将加速“决策即服务”（DaaS）基础设施标准化。  
+
+- **OpenAI 提出动态怪机编程技术，GPT‑6 Cyber 在 NGINX 漏洞测试中每次都实现代码执行** OpenAI 描述“动态怪机编程”技术：模型在漏洞利用运行中实时读取目标堆内存状态，并动态定制 payload 与利用路径；在 NGINX HTTP/2 高负载测试中，GPT‑6 Cyber 智能体每次均成功执行代码，且可运行时识别 AVX-512 支持。| 来源: OpenAI官网 | 发布时间: 2026-12-15 ([原文链接](https://openai.com/index/dynamic-weird-machine-programming))  
+  - *推荐理由*：突破传统静态 exploit 的范式，将 LLM 推入底层系统安全攻防闭环，对红蓝对抗、自动化渗透测试、零日漏洞响应产生颠覆性影响；也警示“模型即攻击面”的新风险维度，倒逼硬件级内存隔离与运行时行为审计升级。  
+
+- **超燃45秒末世大片直出！LibTV全球联合首发Kling 4.5 Preview、PixVerse V7** LibTV 全球首发国产视频生成模型 Kling 4.5 Preview 与 PixVerse V7，支持大动态运镜、复杂角色动作与科幻电影质感画面；Kling 4.5 Preview 新增“样片模式”，支持最高 45 秒视频直出。| 来源: 智东西 | 发布时间: 2026-12-15 ([原文链接](https://zhidx.com/p/620590.html))  
+  - *推荐理由*：45 秒连续视频直出打破行业时长瓶颈，结合“样片模式”降低试错成本，标志着视频生成从“片段创作”迈向“工业化预演”；LibTV 联合首发策略，凸显国产模型生态正从单点突破转向“工具链+平台+社区”协同演进。  
+
+- **对话大晓机器人王晓刚：Kairos 3.2 是物理智能跨越的又一步，机器人要在真实岗位中长出智慧** 大晓机器人发布开源开悟世界模型 Kairos 3.2，为具身智能体原生设计：双脑协同架构中，System 1 在端侧实时闭环运行；真机少样本成功率从 46.4% 提升至 75%，One-Shot 新技能成功率从 0% 升至 70%，端侧单次推理仅 100 毫秒。| 来源: 雷峰网 | 发布时间: 2026-12-15 ([原文链接](https://www.leiphone.com/category/ai/FvCtnVDamMCHqo45.html))  
+  - *推荐理由*：Kairos 3.2 首次实现“端侧实时闭环+云端协同决策”的物理智能落地范式，75% 少样本成功率与 100ms 推理速度，使服务机器人、巡检机器人真正具备“现场学习、即时响应”能力，加速具身智能从实验室走向产线、仓库、医院等真实岗位。  
+
+- **英伟达推出首款开源决策模型 Nemotron 3.5 Decision** 英伟达推出 80 亿参数、权重开放的决策模型 Nemotron 3.5 Decision，对标闭源 Jev；模型针对英伟达硬件调优，可托管于亚马逊、谷歌、微软等云平台，并已上线 OpenRouter、Baseten、Lambda 等服务。| 来源: IT之家 | 发布时间: 2026-12-15 ([原文链接](https://www.ithome.com/1/042/532.htm))  
+  - *推荐理由*：Nemotron 3.5 Decision 是英伟达首次以“开源决策模型”身份切入 AI 核心栈，打破 OpenAI/DeepMind 在决策智能领域的垄断；其硬件亲和性与云平台兼容性，将加速决策模型在金融风控、物流调度、能源优化等垂直行业的快速部署与迭代。  
+
+- **谷歌发布 Lyria 4 音乐生成模型：可生成长达 5 分钟音频，支持定向编辑** 谷歌发布 Lyria 4，可生成最长 5 分钟音频，支持上传文件融合、结构化规划（节拍/主歌/编排）及指令遵循；DeepMind 团队将其与 Nano Banana 3 图像模型并列，强调其编辑能力突破。| 来源: IT之家 | 发布时间: 2026-12-16 ([原文链接](https://www.ithome.com/1/042/525.htm))  
+  - *推荐理由*：5 分钟连续生成+结构化规划能力，使 Lyria 4 首次具备“完整音乐作品创作”潜力；其与图像模型同代发布，暗示谷歌正构建跨模态创作基座，未来或支持“文生图+图生音+音画同步”一体化内容生产流水线。  
+
+- **数字对上≠真复现！Google提出ReproBridge重塑论文复现评测** Google 提出 ReproBridge-Bench 复现基准与 artifact 构建工作流，要求研究者发布可执行代码、数据集、模型 checkpoint 等 artifacts，并通过自动化 pipeline 验证是否真实跑通实验，杜绝“结果照抄”或“评测 hack”。| 来源: 公众号：机器之心 | 发布时间: 2026-12-15 ([原文链接](https://mp.weixin.qq.com/s/hp17PAkNVl9G6aFgheBuPw))  
+  - *推荐理由*：ReproBridge 直击当前 AI 研究“可复现危机”核心——数字对不上不等于失败，但数字对上也不等于成功；其强制 artifact 发布与 pipeline 验证，将推动算法研发从“结果导向”回归“过程可信”，为工业界选型提供坚实依据。  
+
+- **OpenAI 发布 Skydive 实时语音电脑操作模式，响应比旧方案快 17–26 倍** Skydive 是一种可在用户说话或打字时实时操作 Mac 的 ChatGPT/Codex 模式，定位为新输入范式，于 12 月 14 日发布。| 来源: Latent Space | 发布时间: 2026-12-15 ([原文链接](https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/))  
+  - *推荐理由*：17–26 倍响应提速本质是端侧轻量化指令解析+本地缓存上下文预加载的工程胜利，标志着“语音即操作系统”进入可用阶段；将重塑人机协作界面，尤其利好无障碍办公、远程运维、医疗查房等强实时交互场景。  
+
+- **WorkBuddy 现已支持体验 GPT-6.3 Astra** WorkBuddy 宣布用户可在其产品内体验 OpenAI 的 GPT-6.3 Astra，该版本在编码、视觉设计和专业工作方面设定前沿水平，同等套餐下用量为 GPT-6.2 Astra 的 3 倍。| 来源: WorkBuddy X账号 | 发布时间: 2026-12-15 ([原文链接](https://x.com/WorkBuddy_AI/status/2132880959481803040))  
+  - *推荐理由*：WorkBuddy 作为企业级 AI 协作平台，率先接入 GPT-6.3 Astra 并放大用量配额，表明头部厂商正将“模型性能红利”转化为“生产力密度红利”——3 倍用量支撑更长会话、更大文件处理、多任务并行，加速企业知识库与工作流的 Agent 化重构。
+
+- **ReCast: Error-Compensating Weight Shaping for Ultra-Low-Bit Quantization** ReCast 提出误差补偿型权重整形方法，解决 Transformer 模型在低于 4-bit 均匀权重量化时因预训练权重与粗粒度量化网格失配导致的误差累积问题，显著提升超低比特模型精度。| 来源: arXiv | 发布时间: 2026-12-15 ([原文链接](https://arxiv.org/abs/2612.19368))  
+  - *推荐理由*：4-bit 以下量化长期受限于误差传播，ReCast 从权重分布重塑入手，在不增加推理开销前提下提升精度，为边缘端（如无人机 onboard、手持巡检仪）部署百亿参数模型扫清关键障碍，加速物理世界 AI 感知节点小型化。  
+
+- **KRIOS: Knowledge Boundary-Grounded On-Policy Self-Distillation for Medical Vision-Language Models** KRIOS 提出知识边界引导的在线自蒸馏框架，缓解医学视觉语言模型（Med-LVLMs）过度依赖语言先验、视觉接地薄弱问题，在放射科影像诊断任务中提升临床推理一致性与解剖结构定位精度。| 来源: arXiv | 发布时间: 2026-12-15 ([原文链接](https://arxiv.org/abs/2612.19176))  
+  - *推荐理由*：KRIOS 将医学知识图谱边界作为蒸馏约束，确保模型输出严格锚定解剖实体与病理逻辑，避免“幻觉诊断”；其 on-policy 设计适配临床实时推理场景，为基层医院部署轻量 Med-LVLM 提供安全可信的技术路径。  
+
+- **Beyond the Reward Curve: Profiling and Predicting the Systems Cost of RL Post-Training** 该研究测量 243 次 Qwen3（0.6B）强化学习后训练中的系统开销，发现奖励曲线无法反映 rollout 调度、token 工作量等真实资源消耗；提出可预测系统成本的指标体系，揭示 RL 训练后期隐性成本激增现象。| 来源: arXiv | 发布时间: 2026-12-15 ([原文链接](https://arxiv.org/abs/2612.19411))  
+  - *推荐理由*：首次系统量化 RL 后训练的“隐性成本”，打破“奖励越高越优”的单一认知；其成本预测框架可指导企业规避“高奖励低效模型”，在有限算力预算下选择性价比最优的 RL 策略，对金融、物流等 RL 落地场景具强实操价值。  
+</textarea>
+
+   <!-- 7 天历史 markdown（供右上角历史下拉使用，每个 textarea 含一天的内容，空则为空字符串） -->
+   <textarea id="md-source-day_1" style="display:none;">### 🏭 行业动态  
 - **ChatGPT 合并 Chat 与 Work 为统一体验，Instant 支持自动启用更高推理** ChatGPT 官方宣布将 Chat 与 Work 合并为统一交互界面，支持从快速提问到建站、做幻灯片等复杂任务；Instant 模式可自动启用更高推理层级，调用内置浏览器及云端文件编辑能力，即日起向 Pro 用户开放，本周内覆盖 Plus 与 Business 用户 | 来源: ChatGPT 官方 X 账号 | 发布时间: 2026-12-14 ([原文链接](https://x.com/ChatGPT/status/2132537083780825269))  
   - *推荐理由*：标志着 LLM 产品形态从“对话工具”正式跃迁至“通用智能体操作系统”，Instant 的自适应推理机制为多步任务规划提供了工程化范式，将显著降低企业级 Agent 应用的集成门槛。  
 
@@ -642,9 +727,7 @@
 - **QuantEL：面向量化大模型幻觉缓解的激活编辑定位方法** QuantEL 提出一种量化感知的激活编辑技术，通过精准定位并编辑量化 LLM 中易致幻的神经元激活，显著缓解因量化导致的信息丢失与幻觉，且不损害原始性能 | 来源: arXiv | 发布时间: 2026-12-14 ([原文链接](https://arxiv.org/abs/2612.17917))  
   - *推荐理由*：量化模型是边缘端（如无人机、单兵终端）部署刚需，该方法在保持低功耗前提下提升输出可靠性，对灾害现场文本摘要、语音转写等关键任务的准确性保障具有直接意义。  
 </textarea>
-
-   <!-- 7 天历史 markdown（供右上角历史下拉使用，每个 textarea 含一天的内容，空则为空字符串） -->
-   <textarea id="md-source-day_1" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_2" style="display:none;">### 🏭 行业动态  
 - **数学教授评 OpenAI 扩展黎曼猜想证明：像超人类 AI 营造的迷幻梦境** OpenAI 发布 12 篇数学论文，其中约 150 页的扩展黎曼猜想证明被数学教授 Abhishek Saha 评价为依赖 AI 生成的另两篇论文、不同于人类数论传统的全新理论。 | 来源: The Decoder：AI News（RSS） | 发布时间: 2026-12-13T11:22:52.000Z ([原文链接](https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/))
   - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
 
@@ -701,7 +784,7 @@
 - **智能体组织是什么** 定义“智能体组织”为人类与 AI 智能体共同构成的新型协作网络：人类定目标、守底线、做终审；AI 智能体承担岗位职责、自主接单、跨智能体协同；以房贷业务为例，客服、风控、合规、合同等智能体形成闭环流水线 | 来源: 掘金 人工智能 | 发布时间: 2026-12-13 ([原文链接](https://juejin.cn/post/7718388631975165967))  
   - *推荐理由*：提出首个可落地的 AGI 组织架构范式，将抽象概念转化为岗位定义、协作协议、权责边界。该模型跳过“通用 AGI”争论，聚焦“专用智能体集群”的工程实现，为传统企业数字化转型提供清晰演进路线图。
 </textarea>
-   <textarea id="md-source-day_2" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_3" style="display:none;">### 🏭 行业动态  
 
 
 ### 🔥 热点新闻  
@@ -756,7 +839,7 @@
 - **华为张熙伟：明年国内大模型加速迈向10T级规模** 华为副总裁张熙伟宣布，2027年国内大模型参数规模将从T级加速迈入10T级；昇腾超节点已部署，Kimi K3.1 Pro等2.8万亿参数模型已完成训推适配 | 来源: IT之家 | 发布时间: 2026-12-12 ([原文链接](https://www.ithome.com/1/041/040.htm))  
   - *推荐理由*：10T级模型将彻底改变训练范式——稀疏激活、MoE路由、异构内存池成为标配，对国产AI芯片的带宽、互联、能效提出全新挑战，昇腾生态正从“可用”迈向“高阶可用”。  
 </textarea>
-   <textarea id="md-source-day_3" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_4" style="display:none;">### 🏭 行业动态  
 - **雷鸟创新发布第四代彩色光学系统，突破AR微型化瓶颈** 雷鸟创新发布萤火光引擎2.0（体积0.15 cm³，全球最小量产全彩MicroLED光引擎）与蓝湖光波导DUV（引入深紫外光刻工艺），首发搭载产品雷鸟iO+将于明年春季上市 | 来源: 雷峰网 | 发布时间: 2026-12-11 ([原文链接](https://www.leiphone.com/category/weiwu/0j46v22NxkZzkkN1.html))  
   - *推荐理由*：首次将半导体先进制程工艺系统性导入AR光学制造，解决行业长期存在的“体积-亮度-色域”三角矛盾，为消费级AR眼镜大规模普及扫除核心硬件障碍。  
 
@@ -825,7 +908,7 @@
 - **Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型** Thinking Machines Lab 发布 Inkling 2 Mini Base，即 Inkling 2 Mini 后训练之前的预训练基础检查点，权重以 Apache 2.0 许可在 Hugging Face 开放，也可在 Tinker 上采样或做 LoRA 微调。 | 来源: Thinking Machines Lab：News（网页） | 发布时间: 2026-12-11T07:00:00.000Z ([原文链接](https://thinkingmachines.ai/news/inkling-2-mini-base/))
   - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
 </textarea>
-   <textarea id="md-source-day_4" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_5" style="display:none;">### 🏭 行业动态  
 - **Databricks 用 SNOMED CT 本体提升 Genie Agent 队列筛选准确率** Databricks将SNOMED CT临床本体以闭包表形式加载至Unity Catalog，使Genie Agent疾病子类型匹配精确率从63%升至86%，F1值从0.82升至0.93，无需图数据库且可跨Agent复用 | 来源: Databricks | 发布时间: 2026-12-10 ([原文链接](https://www.databricks.com/blog/power-genie-agents-snomed-ct-and-other-industry-ontologies))  
   - *推荐理由*：展示知识图谱与LLM融合的轻量化落地路径，为医疗、金融等强知识依赖领域提供“低成本、高精度、易复用”的Agent增强范例。  
 
@@ -911,7 +994,7 @@
 - **SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale** 提出SAMTok-v2对象标记器，仅用两个离散token即可表征图像区域，使固定MLLM通过微调即可掌握区域理解与掩码生成能力 | 来源: arXiv | 发布时间: 2026-12-10 ([原文链接](https://arxiv.org/abs/2612.14240))  
   - *推荐理由*：大幅降低多模态大模型空间理解能力训练成本，为工业质检、建筑病害识别等需像素级定位的应急业务提供高效轻量解决方案。  
 </textarea>
-   <textarea id="md-source-day_5" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_6" style="display:none;">### 🏭 行业动态  
 - **Google Gemini Agent for Business 全球推出** Gemini Agent for Business 即日起全球上线，支持 Web/移动端/CLI/Workspace 多入口调用，集成 Gmail/Docs/Sheets，动态路由 Gemini 4 Neon/Argon/Hydrogen，并可选配 Claude Opus 5.5、Sonnet 5.5 及下周起开放的 OpenAI 模型，配备管理控制台、微 VM 沙箱与 Model Armor 安全机制 | 来源: X（Sundar Pichai） | 发布时间: 2026-12-09 ([原文链接](https://x.com/sundarpichai/status/2130707563381694577))  
   - *推荐理由*：标志着通用智能体正式进入企业级生产环境，其多模型动态路由+治理沙箱架构，为政企客户提供了可审计、可管控、可混搭的 agentic AI 落地范式，或将加速替代传统 RPA 与低代码平台。  
 
@@ -987,7 +1070,7 @@
 - **14B 模型仅需 1.5 秒：fal 模型权重加载优化之道** 编者按 今天分享一篇来自 fal 工程师 Maharshi 的技术文章。fal 是一家面向开发者的生成式 AI 推理平台，目前已有超过 250 万开发者在其平台上构建应用。 文章介绍了 fal 开源的模型权重打包与加载工具 FlashPack，重点探讨如何通过应用侧优化，提升模型权重从网络文件系统加载到 GPU 的效率。fal 在 Serverless GP… | 来源: 掘金 人工智能 | 发布时间: 12-09 09:39 ([原文链接](https://juejin.cn/post/7717120431112372224))
   - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
 </textarea>
-   <textarea id="md-source-day_6" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_7" style="display:none;">### 🏭 行业动态  
 - **GitHub项目nexu-io/opengame单日star破6253，成AI游戏智能体新标杆** nexu-io/opengame被称作“超级游戏智能体”，支持Unity/Unreal引擎，集成Claude Code、Codex、DeepSeek等20+编码智能体，提供100+病毒式游戏模板供 remix，可一键发布至TapTap、微信、抖音、Telegram等平台 | 来源: GitHub Trending | 发布时间: 2026-11-25 ([原文链接](https://github.com/nexu-io/opengame))  
   - *推荐理由*：该项目引爆开发者社区，标志AI游戏开发从“单点辅助”（如美术/音效生成）进入“端到端智能体协同创作”新阶段，极可能催生独立游戏开发范式革命。  
 
@@ -1060,83 +1143,11 @@
 - **A Neuro-Symbolic Temporal Reasoning Framework for Multivariate Healthcare Time-Series Data** 提出神经符号融合框架，结合神经网络表征能力与符号逻辑显式建模时序因果、患者特异性上下文及可解释异常推理，解决医疗时序数据中黑盒预测与缺乏解释性问题 | 来源: arXiv | 发布时间: 2026-12-08 ([原文链接](https://arxiv.org/abs/2612.08526))  
   - *推荐理由*：神经符号方法在医疗AI中迎来关键落地契机，该框架兼顾预测准确性与临床可解释性，满足监管对AI决策溯源的要求，为ICU预警、慢病管理等高风险场景提供可信AI底座。  
 </textarea>
-   <textarea id="md-source-day_7" style="display:none;">### 🏭 行业动态  
-- **GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一** GitHub Copilot Fusion 正式面向所有 Copilot 计划用户开放，提供 Standard/High/Max 三档努力等级，在多项编码智能体基准中排名第一，单位任务成本约为 Claude Code 的三分之一 | 来源: GitHub Blog | 发布时间: 2026-12-07 ([原文链接](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/))  
-  - *推荐理由*：标志着编码智能体从“可用”迈向“经济可用”，低成本高可靠特性将加速其嵌入 CI/CD 流程与中小企业研发体系，倒逼竞品重构定价与性能平衡策略。  
-
-- **Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议** Anthropic 推出 Claude Code advisor 功能，支持在方案选择前、错误反复出现、任务完成确认等关键节点调用指定顾问模型；顾问可查看完整对话与工具执行结果并返回建议，Claude 会主动校验建议与证据一致性 | 来源: X：Ado Kukic（Anthropic 开发者关系） | 发布时间: 2026-12-07 ([原文链接](https://x.com/adocomplete/status/2129993310014222790))  
-  - *推荐理由*：开创“双模型协同决策”范式，将单一模型可靠性瓶颈转化为可组合、可验证的协作链路，为高风险领域（如金融代码、航天嵌入式开发）提供可信增强路径。  
-
-- **红星二锅头背后的国资巨头，投了一家AI材料创企** 北京一轻控股（旗下拥有红星二锅头、北冰洋）作为产业战略投资方参与开物纪（Kairos Materials）近1亿美元 Pre-A 轮融资，双方将共建 AI 驱动的新材料研发平台 | 来源: 智东西 | 发布时间: 2026-12-07 ([原文链接](https://zhidx.com/p/617883.html))  
-  - *推荐理由*：标志性事件——传统制造业国资平台深度拥抱 AI for Science，体现“AI+硬科技”融合已从实验室走向产业化闭环，为新材料、新能源等领域提供可复制的产融结合范式。  
-
-- **SkyProduction 独家首发接入 HappyWan 视频生成模型，价格低至 0.03 元/秒** 昆仑万维 SkyProduction 工作台独家首发接入阿里 HappyWan 视频生成模型，支持 45 秒生成、文生/图生/参考生、70 项多模态参考、局部编辑与延长，首发价 0.03 元/秒 | 来源: 公众号：昆仑万维（天工） | 发布时间: 2026-12-07 ([原文链接](https://mp.weixin.qq.com/s/PP6sL7h0MRlsjgLiOvwEIw))  
-  - *推荐理由*：视频生成首次突破“按秒计价”心理阈值，0.03 元/秒相当于 1 分钟视频成本不足 2 元，将彻底激活短视频营销、教育课件、游戏素材等海量长尾需求，加速 AIGC 商业化拐点到来。  
-
-- **Agent日常任务靠得住吗？斯坦福实测23款，最强只能完成一半** 斯坦福联合多校实测 23 款主流 Agent 在 12 类日常任务（如购物比价、行程规划、文档处理）中的完成率，表现最佳者平均完成率仅 52.3%，大量失败源于漏项、逻辑断裂与事实错误 | 来源: 公众号：新智元 | 发布时间: 2026-12-07 ([原文链接](https://mp.weixin.qq.com/s/8a6njGcyzmKRdQV0gS0Ttw))  
-  - *推荐理由*：首次以严谨基准揭示当前 Agent 实用化的真实水位线，52.3% 完成率构成行业重要参照系，警示开发者避免过度承诺，应聚焦任务分解、结果验证、人工回退等可靠性增强机制。
-
-### 🔥 热点新闻  
-- **商汤大装置携手昆明市呈贡区，打造万P国产智算集群** 商汤与昆明市呈贡区签约共建国产智算中心，一期建设 4100P 国产算力，最终扩容至 10,000P，定位西南区域算力枢纽，并探索 Token 工厂运营模式 | 来源: 雷峰网 | 发布时间: 2026-12-07 ([原文链接](https://www.leiphone.com/category/ai/crXC0fIjlcPkjxkk.html))  
-  - *推荐理由*：首个明确以“Token 工厂”为运营核心的万P级国产智算集群，标志算力基建从资源供给转向价值生产，或将催生模型即服务（MaaS）、数据即资产（DaaS）等新型商业模式。  
-
-- **Anthropic 报告：智能体可推动更多新研究出现，但未必能提升生产力** Anthropic 发布首项针对社会科学研究者的随机对照试验（RCT）结果：使用编程智能体的研究者启动新项目数量显著增加，但论文产出量与质量未同步提升；关键瓶颈在于工作流程未适配 AI 协作范式 | 来源: IT之家 | 发布时间: 2026-12-07 ([原文链接](https://www.ithome.com/1/038/324.htm))  
-  - *推荐理由*：戳破“AI 自动化=生产力跃升”的认知泡沫，揭示组织级流程重构才是释放 AI 效能的关键，为高校、科研机构制定 AI 落地路线图提供实证依据。  
-
-- **手写 200 行 ReAct 循环后才发现：90% 的框架讲解是多余的** 文章指出 Agent 本质是可控的五步循环（思考→调工具→看结果→再思考），自研关键在于掌控该循环而非套用黑盒框架；需自主搭建模型接入、上下文管理、工具编排、记忆、规划、执行六大模块 | 来源: 掘金 人工智能 | 发布时间: 2026-12-07 ([原文链接](https://juejin.cn/post/7716498203595980842))  
-  - *推荐理由*：回归 Agent 设计本源，破除对复杂框架的路径依赖，强调“循环即控制权”，为边缘端、嵌入式等资源受限场景下的轻量 Agent 开发提供清晰方法论。  
-
-- **哈佛研究：美国仅 2.9% 消费者为 AI 付费，OpenAI ChatGPT、谷歌 Gemini 等一年留存率暴跌超 5 成** 哈佛商学院基于 1.74 亿美国消费者真实支付数据发现：截至 2026 年 4 月，仅 2.9% 持卡人曾为任一主流 AI 服务付费；ChatGPT、Gemini 等头部产品年留存率同比下滑超 50% | 来源: IT之家 | 发布时间: 2026-12-07 ([原文链接](https://www.ithome.com/1/038/300.htm))  
-  - *推荐理由*：揭示消费级 AI 市场进入“价值验证深水区”，用户正从尝鲜转向理性评估 ROI，倒逼厂商放弃流量思维，转向场景深耕、效果付费与企业级捆绑等可持续模式。  
-
-- **Google 又把 Agent 玩出新高度：解析分子结构、重写 17 万行代码、攻克 70 年数学难题** Google 展示 Agent 科研协作链：Orchestrator 拆解任务、Critic 寻找错误、Challenger 构造反例，成功应用于分子建模、大型代码库重构及经典数学猜想验证 | 来源: 雷峰网 | 发布时间: 2026-12-07 ([原文链接](https://www.leiphone.com/category/ai/OmD8dLuGMtNKB82R.html))  
-  - *推荐理由*：定义下一代科研范式——人类科学家从“执行者”升级为“问题定义者”与“验证仲裁者”，Agent 承担重复性、探索性、验证性工作，极大拓展人类认知边界。  
-
-### 🚨 应急业务  
-#### 应急  
-
-### 🧠 算法专项  
-- **蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型** 蚂蚁百灵发布原生多模态 MoE 模型 Ling-3.2-flash，总参数 560B、每 token 激活 25B，支持 1M token 上下文，在 Artificial Analysis Intelligence Index v5.0.2 中得分 33，较前代提升 3 分 | 来源: X：蚂蚁百灵 (@AntLingAGI) | 发布时间: 2026-12-07 ([原文链接](https://x.com/AntLingAGI/status/2129983905034100982))  
-  - *推荐理由*：首次实现多模态能力与 MoE 架构原生融合，兼顾长上下文与稀疏激活效率，为多模态 Agent 提供高性价比基座，有望加速具身智能与工业质检等场景落地。  
-
-- **Hello-Agents 出续作：6 个实战项目解锁 2026 年智能体前沿技术** Datawhale 开源《How Agentic》教程，含长期记忆、多智能体协作、自进化、强化学习、具身智能、Agent Infra 六大完整实战项目，配套 10 章中文教程与可运行源码 | 来源: 公众号：Datawhale | 发布时间: 2026-12-07 ([原文链接](https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&amp;mid=2247731158&amp;idx=1&amp;sn=8275583fde321c77d0375674a7ef040e))  
-  - *推荐理由*：填补国内智能体工程化教学空白，从“调用 API”跃迁至“设计 Agent”，尤其 Agent Infra 项目直指生产环境核心痛点，对构建企业级智能体平台具有直接指导价值。  
-
-- **斩获全球顶会最佳论文：英伟达携 150+ 项 AI 成果惊艳亮相，医疗、气候、机器人全面开花** 英伟达在 NeurIPS 2026 发布超 150 项 AI 成果，涵盖智能体框架、具身机器人 GR00T 2、气候模拟模型及医疗影像分析工具，其中多项成果获大会最佳论文奖 | 来源: IT之家 | 发布时间: 2026-12-07 ([原文链接](https://www.ithome.com/1/038/313.htm))  
-  - *推荐理由*：集中展示 GPU 厂商向“AI 全栈技术公司”的战略跃迁，从芯片→系统→模型→应用全链条输出，尤其强化在科学计算与垂直行业的不可替代性，挤压纯软件厂商生存空间。  
-
-- **MiniMax 谈 2.74 万亿参数模型的高效扩展路径** MiniMax 披露构建 2.74 万亿参数模型 M4 的自研技术路径：MSA2 稀疏注意力 + MFlashKV SSD 存储 KV Cache，缓解高带宽内存压力；配合 RL 任务预测调度，使整体 RL 吞吐量达两个月前的 5 倍 | 来源: X：MiniMax (@MiniMax_AI) | 发布时间: 2026-12-07 ([原文链接](https://x.com/MiniMax_AI/status/2130058862632046967))  
-  - *推荐理由*：直面大模型训练“内存墙”与“算力利用率低”双重瓶颈，以 SSD 替代 HBM 的激进架构选择，验证了存算分离在超大规模模型时代的工程可行性，或将引发基础设施层重构浪潮。  
-
-- **From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta** Meta 开源 Ads Serving Efficiency Agent（ASEA），作为顶层编排智能体协调广告推理集群容量优化；上线四个月贡献约 20% 的推理吞吐提升，显著降低工程师手动调优负担 | 来源: Engineering at Meta | 发布时间: 2026-12-07 ([原文链接](https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/))  
-  - *推荐理由*：首个在超大规模生产系统（Meta 广告）验证的“AI 驱动基础设施优化”案例，证明 Agent 不仅适用于业务逻辑，更能成为云原生系统的“自愈大脑”，具备跨行业迁移潜力。  
-
-- **给每个 Agent 一台电脑：AgentSpace 把操作系统变成运行时** OpenCloudOS 开源 AgentSpace，为每个 Agent 分配独立云端图形桌面（含真实 GUI、浏览器、文件系统），支持可视化调试、人工接管与多 Agent 隔离运行 | 来源: 掘金 人工智能 | 发布时间: 2026-12-07 ([原文链接](https://juejin.cn/post/7716496930674884649))  
-  - *推荐理由*：解决 Agent 长周期任务中 GUI 交互、验证码处理、状态不可见等顽疾，将“操作系统”升维为 Agent 运行时环境，为办公自动化、RPA 升级提供全新基础设施底座。  
-
-- **Ai2 开源 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率** Ai2 开源 Vernier 模型，可将 NOAA 全球预报数据降尺度至 100 米网格分辨率，覆盖美国本土及加拿大、墨西哥部分地区，输出风速、温度、露点地图及置信区间 | 来源: Ai2 / Allen Institute for AI | 发布时间: 2026-12-07 ([原文链接](https://allenai.org/blog/weather-downscaling))  
-  - *推荐理由*：填补气象服务“最后一公里”精度空白，100 米级预测能力直接支撑城市内涝预警、风电场微调、农业精准灌溉等垂直场景，是物理AI与行业知识深度融合的标杆实践。  
-
-- **NVIDIA 在 NeurIPS 开放 Nemotron-Labs-Sigma、GR00T 2 等多款模型与工具** NVIDIA 在 NeurIPS 发布 Nemotron-Cascade（14B）、Nemotron-Labs-Sigma（8B 扩散文本模型）、GR00T 2（具身机器人模型）等系列开源模型，其中 Nemotron-Labs-Sigma 每步生成超 16 个 token，专为智能体提速设计 | 来源: NVIDIA Blog | 发布时间: 2026-12-07 ([原文链接](https://blogs.nvidia.com/blog/neurips-open-models-research/))  
-  - *推荐理由*：GPU 巨头以“模型即 SDK”思路布局，将硬件优势转化为开发者生态护城河，尤其 Nemotron-Labs-Sigma 直击智能体响应延迟痛点，为 Agent 实时交互提供底层加速支持。  
-
-- **闫圣出手！国产SSD取代HBM，成本暴降99%，新国模推理杀器开源** MiniMax 开源 MFlashKV，采用国产 SSD 承载 KV Cache，相较全 HBM 方案单位存储成本降低 99.4%，已用于 M4 模型长上下文推理服务 | 来源: 智东西 | 发布时间: 2026-12-07 ([原文链接](https://zhidx.com/p/618154.html))  
-  - *推荐理由*：打破“大模型必须依赖昂贵 HBM”的行业共识，以成熟国产存储器件实现性能-成本再平衡，为国产算力集群规模化部署扫清关键成本障碍，具有极强的产业普惠意义。  
-
-- **From Dynamic Gating to Static Masks: Learned Channel Pruning for YOLO** arXiv 新论文提出面向 YOLO 系列的通道剪枝方法，通过学习静态掩码替代动态门控，在消费级 GPU 至 Jetson Orin Nano 等边缘设备上实现模型压缩与推理加速 | 来源: arXiv | 发布时间: 2026-12-07 ([原文链接](https://arxiv.org/abs/2612.06692))  
-  - *推荐理由*：聚焦边缘端视觉检测刚需，静态掩码方案规避动态计算开销，显著提升剪枝后模型在 ARM/NPU 等异构芯片上的部署效率，为无人机巡检、消防机器人等实时视觉任务提供轻量化基座。  
-
-- **CarlAnomaly: A Large-Scale Multimodal Anomaly Detection Benchmark for Autonomous Driving** arXiv 发布 CarlAnomaly 基准，首个面向自动驾驶的大规模多模态异常检测合成数据集，覆盖罕见、多样、时序演化的边缘场景，支持摄像头、激光雷达、IMU 等多源信号联合评估 | 来源: arXiv | 发布时间: 2026-12-07 ([原文链接](https://arxiv.org/abs/2612.06583))  
-  - *推荐理由*：填补自动驾驶安全验证关键缺口，多模态+时序演化特性直指真实道路风险，将推动异常检测从单帧图像识别升级为“感知-预测-决策”全链路鲁棒性评测。  
-
-- **FAR-1: a robotics-native omni-model** arXiv 发布 FAR-1，首个原生支持文本、图像、深度图、分割掩码与机器人动作的具身智能基础模型，采用自回归 any-to-any 架构，在多项机器人任务中达到 SOTA | 来源: arXiv | 发布时间: 2026-12-07 ([原文链接](https://arxiv.org/abs/2612.06623))  
-  - *推荐理由*：定义“机器人原生模型”新范式，摆脱对视觉/语言模型拼接的依赖，为家庭服务、工业巡检等具身场景提供统一感知-决策-执行接口，加速物理世界 AI 落地进程。  
-</textarea>
 
    <script>
        // AI 推荐评分映射（仅 today 有；历史早报 tab 无评分显示）
        // 由后端 render() 注入：url -> score
-       const SCORES_MAP = {"https://x.com/ChatGPT/status/2132537083780825269": 94.0, "https://x.com/Google/status/2132523568323870951": 93.0, "https://x.com/ChatGPT/status/2132537085676732642": 91.0, "https://openai.com/index/meet-skydive": 90.0, "https://openai.com/index/preserving-human-understanding": 90.0, "https://x.com/thsottiaux/status/2132540349994438860": 87.0, "https://x.com/Kling_ai/status/2132491106470564172": 87.0, "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration": 86.0, "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/": 85.0, "https://x.com/OfficialLoganK/status/2132529795909259707": 82.0, "https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/": 82.0, "https://x.com/bot/status/2132582066567123369": 80.0, "https://github.com/51bodila/all-uncensored-ai": 96.0, "https://github.com/warpdotdev/open-factory-spec": 93.0, "https://github.com/wrong-nebula/sculta": 93.0, "https://www.ithome.com/1/041/843.htm": 92.0, "https://x.com/gdb/status/2132598117719851218": 92.0, "https://x.com/rohanpaul_ai/status/2132583314724889037": 92.0, "https://www.leiphone.com/category/transportation/j8nMsO9QbVnow0iX.html": 92.0, "https://www.leiphone.com/category/industrynews/MF1JsriRmRwVBtm9.html": 92.0, "https://36kr.com/p/4111461511071235?f=rss": 92.0, "https://36kr.com/newsflashes/4112747519559427?f=rss": 91.0, "https://www.ithome.com/1/041/815.htm": 91.0, "https://zhidx.com/p/619981.html": 91.0, "https://www.mem.gov.cn/xw/yjglbgzdt/202612/t20261214_742619.shtml": 96.0, "https://www.mem.gov.cn/xw/yjglbgzdt/202612/t20261214_742667.shtml": 94.0, "https://mp.weixin.qq.com/s/BSawUYK2FC7bRBLCaZhfrQ": 93.0, "https://www.mem.gov.cn/xw/yjglbgzdt/202612/t20261214_742697.shtml": 93.0, "https://mp.weixin.qq.com/s/gLvGm5wAXGpVivfz5MKJcw": 92.0, "https://mp.weixin.qq.com/s/klZuaPoxiqbtqvcWaXv_nQ": 92.0, "https://mp.weixin.qq.com/s/pRwKFJwS6MsT2jZ5UmlOUg": 92.0, "https://www.mem.gov.cn/xw/yjglbgzdt/202612/t20261214_742620.shtml": 92.0, "https://mp.weixin.qq.com/s/z-NW-nVeBIBZhWDMUbLMcA": 91.0, "https://www.mem.gov.cn/xw/yjglbgzdt/202612/t20261214_742583.shtml": 91.0, "https://juejin.cn/post/7718982527567233043": 90.0, "https://arxiv.org/abs/2612.17965": 90.0, "https://mp.weixin.qq.com/s/q49fiLYhKnsAJLyfCF0TJg": 89.0, "https://www.infoq.cn/article/HR1ydPBDiqemSTuFqvOO?utm_source=rss&utm_medium=article": 89.0, "https://arxiv.org/abs/2612.17756": 89.0, "https://arxiv.org/abs/2612.17917": 89.0, "https://arxiv.org/abs/2612.18066": 89.0, "https://mp.weixin.qq.com/s/dzajBJUeu4HmFwONSwLrrg": 88.0, "https://mp.weixin.qq.com/s/FiUbKCOxMQeAYv4mSiOnVw": 88.0, "https://juejin.cn/post/7718989191178108928": 88.0, "https://arxiv.org/abs/2612.18100": 88.0, "https://arxiv.org/abs/2612.17398": 88.0};
+       const SCORES_MAP = {"https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/": 95.0, "https://openai.com/index/dynamic-weird-machine-programming": 94.0, "https://openai.com/index/enterprise-ai-in-2027": 90.0, "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/": 88.0, "https://x.com/ChatGPT/status/2132955232338424057": 87.0, "https://mp.weixin.qq.com/s/OcB7x2rW384MjDGtoHlwAw": 86.0, "https://the-decoder.com/this-developer-got-a-real-college-diploma-while-an-ai-agent-handled-his-coursework-and-exams/": 85.0, "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/": 84.0, "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/": 83.0, "https://x.com/WorkBuddy_AI/status/2132880959481803040": 78.0, "https://36kr.com/newsflashes/4114126383662853?f=rss": 92.0, "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/": 92.0, "https://www.ithome.com/1/042/513.htm": 92.0, "https://zhidx.com/p/620590.html": 92.0, "https://www.leiphone.com/category/ai/FvCtnVDamMCHqo45.html": 92.0, "https://www.ithome.com/1/042/539.htm": 91.0, "https://www.ithome.com/1/042/532.htm": 91.0, "https://www.ithome.com/1/042/525.htm": 91.0, "https://www.leiphone.com/category/industrynews/EwpDnOIcoez0YJwt.html": 91.0, "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/": 90.0, "https://www.ithome.com/1/042/527.htm": 90.0, "https://www.ithome.com/1/042/492.htm": 90.0, "https://mp.weixin.qq.com/s/THUfPtSv8Vm47NihGJiiFw": 65.0, "https://arxiv.org/abs/2612.19368": 90.0, "https://mp.weixin.qq.com/s/hp17PAkNVl9G6aFgheBuPw": 89.0, "https://arxiv.org/abs/2612.19176": 89.0, "https://arxiv.org/abs/2612.19411": 89.0, "https://arxiv.org/abs/2612.19557": 89.0, "https://arxiv.org/abs/2612.19732": 89.0, "https://arxiv.org/abs/2612.19754": 89.0, "https://www.qbitai.com/2026/12/517377.html": 88.0, "https://arxiv.org/abs/2612.19132": 88.0, "https://arxiv.org/abs/2612.19165": 88.0, "https://arxiv.org/abs/2612.19433": 88.0, "https://arxiv.org/abs/2612.19294": 88.0};
 
        // 分类配置
        const CATEGORY_CONFIG = {
@@ -1543,7 +1554,7 @@
 
        // 日期元信息（render 时注入，供历史下拉与顶部日期联动使用）
        // 结构: today/day_1..day_7 各含 date_display / date_iso / weekday
-       const DAY_META = {"today": {"date_display": "2026年12月15日", "date_iso": "2026-12-15", "weekday": "周二"}, "day_1": {"date_display": "2026年12月14日", "date_iso": "2026-12-14", "weekday": "周一"}, "day_2": {"date_display": "2026年12月13日", "date_iso": "2026-12-13", "weekday": "周日"}, "day_3": {"date_display": "2026年12月12日", "date_iso": "2026-12-12", "weekday": "周六"}, "day_4": {"date_display": "2026年12月11日", "date_iso": "2026-12-11", "weekday": "周五"}, "day_5": {"date_display": "2026年12月10日", "date_iso": "2026-12-10", "weekday": "周四"}, "day_6": {"date_display": "2026年12月09日", "date_iso": "2026-12-09", "weekday": "周三"}, "day_7": {"date_display": "2026年12月08日", "date_iso": "2026-12-08", "weekday": "周二"}};
+       const DAY_META = {"today": {"date_display": "2026年12月16日", "date_iso": "2026-12-16", "weekday": "周三"}, "day_1": {"date_display": "2026年12月15日", "date_iso": "2026-12-15", "weekday": "周二"}, "day_2": {"date_display": "2026年12月14日", "date_iso": "2026-12-14", "weekday": "周一"}, "day_3": {"date_display": "2026年12月13日", "date_iso": "2026-12-13", "weekday": "周日"}, "day_4": {"date_display": "2026年12月12日", "date_iso": "2026-12-12", "weekday": "周六"}, "day_5": {"date_display": "2026年12月11日", "date_iso": "2026-12-11", "weekday": "周五"}, "day_6": {"date_display": "2026年12月10日", "date_iso": "2026-12-10", "weekday": "周四"}, "day_7": {"date_display": "2026年12月09日", "date_iso": "2026-12-09", "weekday": "周三"}};
 
        // 历史记录列表（今天放第一位，方便从历史日期返回今天）
        const HISTORY_DAYS = ['today', 'day_1', 'day_2', 'day_3', 'day_4', 'day_5', 'day_6', 'day_7'];
