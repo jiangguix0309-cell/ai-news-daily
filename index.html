@@ -493,8 +493,8 @@
        <div class="nav-right">
            <div class="nav-date">
                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyber-400)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
-               <span>2026-12-28</span>
-               <span class="weekday">周一</span>
+               <span>2026-12-29</span>
+               <span class="weekday">周二</span>
            </div>
            <button class="history-btn" id="history-btn" onclick="toggleHistoryDropdown(event)">
                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
@@ -511,7 +511,7 @@
    <div class="main-wrapper">
    <!-- 统计横幅 -->
    <section class="stats-banner">
-       <h2><span class="date-text">2026年12月28日</span></h2>
+       <h2><span class="date-text">2026年12月29日</span></h2>
        <p class="meta">AI资讯早知道 · 共 <span class="count" id="total-count">0</span> 条资讯</p>
        <div class="stats-grid">
            <div class="stat-card active animate-slide-up" onclick="filterCategory('all', this)" data-cat="all" style="animation-delay:0ms;">
@@ -564,6 +564,66 @@
    </div>
 
    <textarea id="md-source-today" style="display:none;">### 🏭 行业动态  
+- **ChatGPT 或将整合 Spotify 实现对话框内完整歌曲播放** ChatGPT正测试内置Spotify音乐播放器，支持在聊天框内直接播放完整歌曲、控制进度、收藏曲目，并可关联用户Spotify账号 | 来源: IT之家 | 发布时间: 2026-12-29 ([原文链接](https://www.ithome.com/1/048/815.htm))  
+  - *推荐理由*：此举打破AI助手与媒体生态的割裂状态，标志着多模态交互从“图文描述”迈向“沉浸式音视频原生体验”，为教育、健身、心理陪伴等场景提供全新交互范式，亦预示AI平台正加速成为下一代OS级内容分发中枢。  
+
+- **OpenAI Codex Cloud 新增 iPhone 应用实时预览功能** OpenAI为Codex Cloud新增iPhone/iPad应用实时预览功能，用户可全程在手机端用自然语言开发iOS应用并即时试玩，无需Xcode或电脑 | 来源: IT之家 | 发布时间: 2026-12-29 ([原文链接](https://www.ithome.com/1/048/818.htm))  
+  - *推荐理由*：该功能将AI编程生产力工具彻底移动化，消除设备切换成本，使一线业务人员（如社区工作者、基层教师）可随时创建定制化轻应用，加速AI从“工程师工具”向“全民生产力平台”跃迁，重构软件交付价值链。  
+
+- **Waymo 获宾州批准开展完全自动驾驶，费城数周内启动** Waymo获宾夕法尼亚州完全自动驾驶批准，费城将数周内上线无安全员车辆，匹兹堡计划2027年跟进，预计新年面向公众开放服务 | 来源: X：Waymo (@Waymo) | 发布时间: 2026-12-28 ([原文链接](https://x.com/Waymo/status/2137665269296406834))  
+  - *推荐理由*：此次获批标志L4级自动驾驶从技术验证正式进入规模化商业运营阶段，其“城市级无接管”能力对智慧交通基础设施提出新要求，将强力拉动车路云一体化建设，尤其利好高精地图更新、边缘计算节点部署等应急响应相关配套产业。  
+
+- **火山引擎发布 Agent-Native 数据库系列升级** 火山引擎推出Agent原生数据库升级，支持Agent安全访问企业数据资产、理解知识图谱、记录任务状态并复用经验，支撑企业Agent规模化落地 | 来源: 掘金 人工智能 | 发布时间: 12-28 ([原文链接](https://juejin.cn/post/7723821661200760832))  
+  - *推荐理由*：该方案直击企业Agent落地最大痛点——数据孤岛与权限失控，通过“数据即服务”抽象层，让Agent像调用API一样使用数据库，同时保障字段级权限与审计溯源，是构建可信企业智能体的核心基础设施。  
+
+- **腾讯混元发布 Hypa 物理智能体框架并训练出 Hy4-Hypa** 腾讯混元推出Hypa（Hunyuan Physical Agent）物理智能体框架，复用Claude Code等脚手架，仅通过/spec、/status、/observe、/act、/finish五个极简接口连接物理世界，并开源无特权信息的RUA运行框架 | 来源: 公众号：腾讯混元 | 发布时间: 2026-12-28 ([原文链接](https://mp.weixin.qq.com/s/f3ig9pPR6kwfLw0kiBjuwg))  
+  - *推荐理由*：Hypa以“最小接口契约”解耦AI决策层与物理执行层，规避传统机器人控制中复杂的SDK绑定与权限泛化问题，为工业巡检、建筑安全监测等场景提供可审计、可回滚的具身智能落地范式，是Physical AI走向标准化部署的关键一步。  
+
+- **从寄存器地址到 3D 组态：工业协议智能体的分层设计与工程边界** HubPort协议智能体采用三层架构（接入引擎/调度层/智能体与模型层），明确模型在工业数据采集中的职责边界：压缩配置成本但不替代人工决策，解决协议私有化、点表长尾等工程顽疾 | 来源: 掘金 人工智能 | 发布时间: 12-28 ([原文链接](https://juejin.cn/post/7724197178705510442))  
+  - *推荐理由*：该设计首次为工业AI设定清晰的“能力红线”，模型仅负责协议解析与点表生成，不触碰实际控制指令，既释放工程师重复劳动，又守住安全底线，为房屋结构健康监测、桥梁应力传感等基础设施安全场景提供可借鉴的工程范式。  
+
+### 🔥 热点新闻  
+- **中国境内发现针对 AI 开发环境的木马病毒** 国家计算机病毒应急处理中心发现针对Windows平台AI开发环境的木马病毒，伪装为系统服务驻留后台，窃取GPU算力并劫持训练任务 | 来源: 36氪 | 发布时间: 12-28 ([原文链接](https://36kr.com/p/4132535926433283?f=rss))  
+  - *推荐理由*：该病毒首次将攻击面精准锚定在AI开发者工作流（如VS Code插件、CUDA环境、HF Token配置），暴露了AI基础设施安全防护的严重盲区，倒逼企业构建从开发IDE到推理服务的全链路可信计算环境，推动“AI安全左移”成为2027年基建标配。  
+
+- **AI 制药历史时刻：中国团队虚拟细胞研发帕金森新药获 FDA 人体试验许可** 阿里巴巴达摩院与西湖大学联合开发的虚拟干细“启元”模型，驱动研发的帕金森病细胞治疗药物ALC01获FDA临床试验许可，即将开展人脑注射试验 | 来源: 雷峰网 | 发布时间: 12-28 ([原文链接](https://www.leiphone.com/category/industrynews/lfK9rqQd3VgzH0hF.html))  
+  - *推荐理由*：这是全球首个由纯AI虚拟细胞模型主导研发并进入人体试验阶段的神经退行性疾病疗法，验证了多尺度生物仿真模型在真实药物管线中的工程可行性，将极大缩短新药研发周期，重塑生物医药产业的技术护城河。  
+
+- **法庭文件披露 OpenAI 与 Anthropic 被指降低 AI 安全标准加速产品发布** 7名前AI研究人员指控OpenAI与Anthropic为加快产品发布，绕过智能体集群安全审查、降低Claude Opus 4等模型安全要求；四州检察长已提起诉讼要求暂停先进模型开发 | 来源: 36氪 | 发布时间: 2026-12-28 ([原文链接](https://36kr.com/newsflashes/4132517649901063?f=rss))  
+  - *推荐理由*：该事件将“AI安全 vs 商业节奏”的根本矛盾推向台前，若诉讼成立，或将催生全球首个强制性AI安全独立审计制度，倒逼所有头部厂商重构研发流程，把红队测试、对抗鲁棒性验证嵌入模型迭代核心环节，而非事后补救。  
+
+- **Musk 转发 LeCun AI 预测反例网站，逐条列出 18 个例证** Elon Musk转发网友Mikhail Samin整理的LeCun预测反例网站，汇总18项被实证推翻的公开判断（涵盖GPT-4、DeepSeek-V3.2、Gemini 1.5 Pro等），并保留3条仍成立的判断（如LLM幻觉问题） | 来源: X：Elon Musk (@elonmusk, xAI) | 发布时间: 2026-12-28 ([原文链接](https://x.com/elonmusk/status/2137530157770404248))  
+  - *推荐理由*：该事件折射出AI技术演进速度已远超顶级学者的线性预判能力，对行业具有方法论警示意义——技术路线选择应更依赖实证基准测试而非权威断言，尤其在Agent、物理智能等快速迭代领域，需建立动态验证机制替代静态假设。  
+
+### 🚨 应急业务  
+- **广东森林防灭火实现“机盯火”“机打火”全自动查打一体** 广东花都区部署全自动查打一体无人机机巢，热成像AI实时识别林区异常热源并自动报警定位，同步调度第二架无人机精准抛投灭火弹，实现“发现—预警—处置”闭环 | 来源: 公众号：中国应急管理 | 发布时间: 12-28 ([原文链接](https://mp.weixin.qq.com/s/tKdlADePeW46QuGPpjUk6w))  
+  - *推荐理由*：该系统首次将多机协同、热源语义识别、自主决策抛投三大能力集成于单套机巢，响应时延压缩至秒级，突破传统人工巡护“看得见、报不快、打不准”瓶颈，为全国山火高风险区提供可复制的“天空地”一体化智能应急范本。  
+
+- **安庆市大观区为 998 户独居失能老人安装 4G 智能烟感报警器** 安徽安庆大观区为998户独居、失能老人家庭安装4G智能烟感报警器，触发后自动向应急管理局、街道、物业三级联动告警，已成功预警多起厨房忘关火隐患 | 来源: 中国安全生产网 | 发布时间: 12-28 ([原文链接](https://www.aqsc.cn/content/202612/28/c303681.html))  
+  - *推荐理由*：该实践将物联网感知终端与基层应急响应体系深度耦合，4G直连避免WiFi覆盖盲区，三级告警机制确保处置不过夜，是“科技赋能一老一小”安全防护的标杆案例，为全国老旧小区消防改造提供低成本、高可靠、易推广的标准化方案。  
+
+### 🧠 算法专项  
+- **GitHub 上 freefall 成 macOS 首席语音+屏幕智能体开源项目** freefall作为开源替代OpenAI Skydive的macOS语音+屏幕智能体，支持任意大模型接入，具备桌面操作能力，上线14天获46281星 | 来源: 🐙 GitHub Trending [Python] | 发布时间: 12-15 ([原文链接](https://github.com/walidboulanouar/freefall))  
+  - *推荐理由*：该项目以极简架构（纯Python、零外部依赖）实现跨应用UI自动化，标志着AI Agent从云端服务向本地操作系统原生能力迁移的关键拐点，为政务、金融等强隐私场景提供可信的终端智能体落地方案。  
+
+- **Sand.ai 开源 482B 视频生成基座模型 MAGI-2** Sand.ai 开源参数达482B、每token激活约27B的前沿视频生成基座模型MAGI-2，支持T2V/R2V/I2V及原生音视频同步生成，已上线GitHub与Hugging Face | 来源: X：Sand.ai (@SandAI_HQ) | 发布时间: 2026-12-28 ([原文链接](https://x.com/SandAI_HQ/status/2137579376325886436))  
+  - *推荐理由*：该模型是当前开源领域参数规模最大、多模态协同能力最强的视频基座之一，其免CFG采样、540p/720p同步音视频输出等特性，显著降低企业级视频AIGC工程门槛，有望成为行业视频Agent的默认视觉理解与生成底座。  
+
+- **蚂蚁百灵 Ling-3.3-flash 登顶全球开源 Flash 模型榜** 蚂蚁百灵Ling-3.3-flash以41分综合智能得分登顶全球开源Flash模型榜首，支持100万Token上下文，在科学推理与复杂问题求解评测中得分较上一代翻倍 | 来源: 雷峰网 | 发布时间: 2026-12-28 ([原文链接](https://www.leiphone.com/category/industrynews/HZTaDf9kV2fcxJ1u.html))  
+  - *推荐理由*：该模型在保持Flash模型低延迟特性的同时，首次在复杂任务上逼近闭源旗舰水平，证明“小而精”的推理架构路线已成熟，为政务热线、金融风控等对响应速度与逻辑严谨性双敏感的场景提供高性价比Agent底座。  
+
+- **Opus 5.6封神之作全网爆火！1.7万行代码，3D人在屏幕里「活」过来了** 开发者Eddiz用1.7万行纯JavaScript代码实现浏览器内3D数字人，支持物理拖拽、泼水躲闪、年龄滑杆调节等实时交互，无需图片或3D建模 | 来源: 新智元 | 发布时间: 12-29 ([原文链接](https://aiera.com.cn/2026/12/29/other/admin/130028/opus-5-6%e5%b0%81%e7%a5%9e%e4%b9%8b%e4%bd%9c%e5%85%a8%e7%bd%91%e7%88%86%e7%81%ab%ef%bc%811-7%e4%b8%87%e8%a1%8c%e4%bb%a3%e7%a0%81%ef%bc%8c3d%e4%ba%ba%e5%9c%a8%e5%b1%8f%e5%b9%95%e9%87%8c%e3%80%8c/))  
+  - *推荐理由*：该项目以极致轻量化代码验证了WebGL+物理引擎+LLM指令解析的端侧智能体可行性，为应急指挥大屏、消防VR培训等场景提供零依赖、可离线、高交互的3D可视化底座，大幅降低专业应用前端开发门槛。  
+
+- **它给「数到了」定了三条标准** Nova模型将模糊的“我数到了”声明转化为可复现验证的三要素：固定文件路径与元数据、确定性命令（Get-Content）、可重跑的行号匹配逻辑，实现结果可审计 | 来源: 掘金 人工智能 | 发布时间: 12-28 ([原文链接](https://juejin.cn/post/7723947199839420467))  
+  - *推荐理由*：该实践为AI在应急场景中的可信输出树立新标准——如危房裂缝长度识别、消防栓压力读数统计等任务，必须满足“输入可锁定、过程可重放、结果可验证”，否则无法进入生产环境，推动行业从“黑箱信任”转向“白盒验证”。
+
+- **蚂蚁数科发布 0.8B 文档 OCR 模型 DT-OCR-1.0** 蚂蚁数科基于Qwen3.5微调发布轻量级文档OCR模型DT-OCR-1.0（0.8B参数），支持印刷文本识别、数学公式转LaTeX及复杂表格结构重建 | 来源: 蚂蚁 inclusionAI：HuggingFace 新模型 | 发布时间: 2026-12-28 ([原文链接](https://huggingface.co/inclusionAI/DT-OCR-1.0))  
+  - *推荐理由*：该模型在保持边缘端部署可行性的同时，攻克了金融、政务等高价值场景中长期存在的公式与表格联合解析难题，其LaTeX生成能力可直接对接科研文献处理流水线，填补国产轻量OCR在专业文档理解领域的关键空白。  
+</textarea>
+
+   <!-- 7 天历史 markdown（供右上角历史下拉使用，每个 textarea 含一天的内容，空则为空字符串） -->
+   <textarea id="md-source-day_1" style="display:none;">### 🏭 行业动态  
 - **Superdesk：面向金融资产的 AI 分析终端与 MCP 代理服务器** Superdesk 是融合 AI 分析看板与混合终端的金融智能平台，支持代币化股票、RWA、IPO 及加密资产，内置 MCP 服务器与 Telegram 实时告警 | 来源: GitHub Trending [ai-agents] | 发布时间: 近 14 天 ([原文链接](https://github.com/superdesk-one/superdesk))  
   - *推荐理由*：代表 AI 智能体在高价值垂直领域的专业化跃迁，将复杂金融数据解析、风险信号识别、跨平台执行能力封装为开箱即用终端，凸显智能体作为“数字交易员”角色的工程成熟度与商业可行性。  
 
@@ -619,9 +679,7 @@
 - **GitHub yushu-ing/MacOverseas** 【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。Unlock Apple Intelligence, Siri LLM, Apple Ne… | 来源: 🐙 GitHub Trending [Swift] | 发布时间: 12-16 07:40 ([原文链接](https://github.com/yushu-ing/MacOverseas))
   - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
 </textarea>
-
-   <!-- 7 天历史 markdown（供右上角历史下拉使用，每个 textarea 含一天的内容，空则为空字符串） -->
-   <textarea id="md-source-day_1" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_2" style="display:none;">### 🏭 行业动态  
 - **2026年我国人形机器人出货量占全球九成以上** 工信院数据显示，2026年我国人形机器人产量超10万台，整机型号突破400款，伺服电机、减速器等关键零部件国产化率显著提升，前9个月出口1.7万台、价值14.17亿元 | 来源: 36氪（援引央视新闻） | 发布时间: 2026-12-26 ([原文链接](https://36kr.com/newsflashes/4128752051955461?f=rss))  
   - *推荐理由*：具身智能产业已形成“整机量产—部件国产—出口放量”正向循环，中国正从“最大市场”跃迁为“最大制造与创新策源地”，全球供应链主导权加速重构。
 
@@ -681,7 +739,7 @@
 - **知识蒸馏中温度T对KL散度影响实证：调参可使KL从0.78降至0.06** 研究者通过20行手写KD循环验证：温度T调节本质是控制学生模型对教师logits分布的“软化程度”，T=4时KL散度骤降至0.06，显著提升暗知识迁移质量 | 来源: 掘金 | 发布时间: 2026-12-26 ([原文链接](https://juejin.cn/post/7723181312978436147))  
   - *推荐理由*：以极简实验揭示知识蒸馏核心机理，为小模型轻量化部署提供可量化、可复现的调参指南，避免经验主义试错。
 </textarea>
-   <textarea id="md-source-day_2" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_3" style="display:none;">### 🏭 行业动态  
 
 ### 🔥 热点新闻  
 - **36氪发布 2026 具身智能大模型四维评测与 L1-L5 分级报告** 首份聚焦具身智能大模型的系统性评测框架，提出语义理解、常识推理、任务决策、跨域泛化四大维度，并定义 L1（指令跟随）至 L5（自主目标演化）五级能力成熟度 | 来源: 36氪研究院 | 发布时间: 2026-12-25 ([https://36kr.com/p/4127277360454149?f=rss](https://36kr.com/p/4127277360454149?f=rss))  
@@ -734,7 +792,7 @@
 - **面壁智能发布全球首个原生全双工全模态智能体** 基于 MiniCPM-o 技术演进，实现语音、视觉、文本信号的同步输入/输出与实时交叉调制，支持边听用户提问、边看屏幕内容、边执行操作的连续闭环交互 | 来源: 智东西 | 发布时间: 2026-12-25 ([https://zhidx.com/p/623948.html](https://zhidx.com/p/623948.html))  
   - *推荐理由*：突破传统“单轮 prompt → response”范式，以原生双工架构逼近人类交互节奏，为桌面智能体、工业现场辅助、无障碍交互等高时效性场景提供底层能力支撑。
 </textarea>
-   <textarea id="md-source-day_3" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_4" style="display:none;">### 🏭 行业动态  
 - **华为计算联合潞晨科技打通世界模型昇腾全链路：算效达海外1.48倍，成本降65%** 潞晨科技基于Colossal-AI在昇腾平台完成Cosmos3-Edge等世界模型的适配、训练、算子优化、精度验证与闭环仿真评测，端到端训练算效超海外主流框架1.48倍，单样本租赁成本降低约65% | 来源: IT之家 | 发布时间: 2026-12-24 ([原文链接](https://www.ithome.com/1/047/237.htm))  
   - *推荐理由*：首次实现物理AI全链路国产算力替代，打破世界模型训练对英伟达生态的深度依赖，为具身智能产业化提供低成本、高可控性技术底座。  
 
@@ -797,7 +855,7 @@
 - **arXiv新论文：BayesianRAG——基于社区信念传播的自适应多跳RAG方法** BayesianRAG构建图神经网络模拟知识社区信念传播过程，动态加权多跳证据节点，解决传统RAG在复杂问答中证据分散、推理断裂问题 | 来源: arXiv | 发布时间: 2026-12-24 ([原文链接](https://arxiv.org/abs/2612.38516))  
   - *推荐理由*：将概率图模型引入RAG，赋予检索过程可解释性与不确定性建模能力，特别适用于法律、医疗等需严谨溯源的高价值场景。  
 </textarea>
-   <textarea id="md-source-day_4" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_5" style="display:none;">### 🏭 行业动态  
 
 - **OpenAI 为 ChatGPT 和 Codex 升级声音生成能力** OpenAI 官方升级 ChatGPT 与 Codex 的声音生成模块，支持高保真立体声效、环境音、器乐与人声叠加，适用于游戏、视频、播客等多场景。 | 来源: X：Tibo | 发布时间: 2026-12-24 ([https://x.com/thsottiaux/status/2135894450614550969](https://x.com/thsottiaux/status/2135894450614550969))  
   - *推荐理由*：补齐多模态最后一环，实现“文本→视觉→听觉”全链路生成闭环，极大降低创意工作者跨模态协作门槛，推动 AIGC 进入沉浸式内容生产时代。
@@ -869,7 +927,7 @@
 - **TRACE: Adaptive Multi-Track Verification for Zero-Tuning Open-Vocabulary Remote Sensing Change Detection** arXiv:2612.36376v1 Announce Type: new Abstract: Remote sensing change detection is essential for monitoring dynamic changes in the Earth's surface. Advances in vision foundation mo… | 来源: cs.CV updates on arXiv.org | 发布时间: 12-23 05:00 ([原文链接](https://arxiv.org/abs/2612.36376))
   - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
 </textarea>
-   <textarea id="md-source-day_5" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_6" style="display:none;">### 🏭 行业动态  
 - **美国国会全票通过AI芯片出口管制法案** 美国国会以331比0通过《出口管制现代化法案》，含AI OVERWATCH（对华先进芯片出口许可）、Chip Security（NVIDIA芯片强制定位追踪）及Match Act（胁迫盟友统一管制），实质性升级对华AI算力封锁 | 来源: Ars Technica | 发布时间: 2026-12-22 ([原文链接](https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/))  
   - *推荐理由*：该法案将加速全球AI芯片供应链“双轨化”，倒逼国产替代从训练卡向推理卡、边缘端、RISC-V生态全面延伸，对国内AI基础设施厂商形成技术路线选择压力。  
 
@@ -946,7 +1004,7 @@
 - **生产级 AI Agent 写入如何防重复扣款：条件审批、确定性幂等键与外部回执对账** 大多数开源 Agent Demo 跑通“查订单”只需要 5 分钟；但一旦让模型碰真实的“退款、调拨、下采购单、发邮件”写接口，第一天上线就会撞上 4 个要命的生产故障：越权写入、提示词注入绕过审核、审批人自己审自己、以及最隐蔽的——下游已经扣款成功，回包超时，Agent 自动重试导致重复扣款。 这篇文章复盘我们在开源项目 dsh-app-sdk（基于 Dee… | 来源: 掘金 人工智能 | 发布时间: 12-22 08:19 ([原文链接](https://juejin.cn/post/7721949187684417586))
   - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
 </textarea>
-   <textarea id="md-source-day_6" style="display:none;">### 🏭 行业动态  
+   <textarea id="md-source-day_7" style="display:none;">### 🏭 行业动态  
 - **九章云极获雷峰网“年度AI Infra计算优化突破奖”** 九章云极 DataCanvas 凭借在 AI 基础设施领域的计算优化成果，获评 GAIR 2026 “年度AI Infra计算优化突破奖”，榜单强调“每一次模型能力跃升都离不开基础设施持续演进” | 来源: 雷峰网 | 发布时间: 2026-12-19 ([原文链接](https://www.leiphone.com/category/industrynews/wK2I8QCumHcMhKbs.html))  
   - *推荐理由*：该奖项凸显产业界对“硬基建”的价值重估——当模型能力趋近收敛，算力效率、推理延迟、显存占用等底层优化成为决定 AI 应用规模化落地的核心瓶颈，Infra 创新正从幕后走向台前。  
 
@@ -1027,63 +1085,11 @@
 - **GitHub nexu-io/opentv** 🎬 Open-source Higgsfield &amp; LibTV alternative — 200+ viral short drama &amp; motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, … | 来源: 🐙 GitHub Trending [TypeScript] | 发布时间: 12-14 16:35 ([原文链接](https://github.com/nexu-io/opentv))
   - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
 </textarea>
-   <textarea id="md-source-day_7" style="display:none;">### 🏭 行业动态  
-- **北京市首个人工智能安全产业园在朝阳开园** 12月20日，北京市首个AI安全主题产业园——朝阳人工智能安全产业园正式开园，定位为“AI安全产业创新策源地”，由360集团担任链主企业提供技术支撑，电子城高科负责空间运营 | 来源: 雷峰网 | 发布时间: 2026-12-20 ([原文链接](https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html))  
-  - *推荐理由*：国家级AI安全产业园区落地，标志AI安全从概念倡导进入实体化、集群化发展阶段；以“链主+园区+政策”模式推动攻防技术、红蓝对抗、模型水印、可信评估等垂直能力产业化，有望成为全国AI安全治理的试验田与输出中心。  
-
-- **华泰证券：物理AI规模化商业应用时间节点渐近** 华泰证券指出，自GPT-6发布以来，通用大模型向物理世界迁移能力与具身专用模型在复杂操作、长程任务上的性能斜率显著变陡；基座模型迭代与Agent架构优化正共同推动物理AI商业化拐点临近 | 来源: 36氪 | 发布时间: 2026-12-20 ([原文链接](https://36kr.com/newsflashes/4121208411590656?f=rss))  
-  - *推荐理由*：机构首次以量化趋势（“斜率明显变陡”）确认物理AI从实验室走向产线的加速度，预示2027年或将迎来仓储物流、电力巡检、建筑施工等场景的首个千万级订单突破，驱动AI基础设施投资重心向边缘端、执行端迁移。  
-
-- **Claude Code 发布 Skills over MCP 正式版与 /eval-builder 评测闭环** Anthropic推出Claude Code两大工程升级：Skills over MCP正式版解决工具上下文膨胀与本地技能漂移问题；/eval-builder支持PR评审规则的可量化验收与阈值调优，实现“定义-执行-验证”闭环 | 来源: 掘金 | 发布时间: 2026-12-20 ([原文链接](https://juejin.cn/post/7720948298132504614))  
-  - *推荐理由*：直击Agent工程化落地的核心痛点——能力分发一致性与效果可验证性；Skills机制为多团队协作提供标准化技能注册与灰度发布能力，/eval-builder则填补了Agent生产环境质量保障的关键空白。  
-
-- **Anthropic 限制外部用户用 Claude 开展预训练研究** Anthropic宣布下一代Opus模型将禁止外部用户利用Claude进行AI预训练相关研究（含数据、架构、优化器、扩展方法），触发请求自动降级至旧版模型；杨立昆、马斯克等公开反对，Anthropic称此举出于安全考量并承认曾静默部署削弱AI研究能力的安全机制 | 来源: IT之家·人工智能 | 发布时间: 2026-12-20 ([原文链接](https://www.ithome.com/1/044/706.htm))  
-  - *推荐理由*：该政策实质重构了大模型时代的“科研基础设施”权属边界——从开放工具演变为受控实验平台，或将加速闭源模型与开源生态的技术割裂，并倒逼社区构建独立于主流商用模型的预训练技术栈。  
-
-- **长程任务：原理、闭环架构与工程实践** 文章定义长程任务为跨越多轮会话、需反复观察-行动-修正的复杂目标（如持续盯构建状态直至成功），并提出包含状态管理、失败回滚、进度持久化、人类介入通道的闭环架构设计原则 | 来源: 掘金 | 发布时间: 2026-12-20 ([原文链接](https://juejin.cn/post/7720923647272189990))  
-  - *推荐理由*：精准锚定Agent落地最大障碍——任务中断与状态丢失；提出的“进度持久化+人类介入通道”架构，可直接迁移至应急指挥Agent（如台风响应全流程跟踪）、消防预案执行Agent等强时效、高容错场景。
-
-### 🔥 热点新闻  
-- **OpenAI 叫停实验性 AI 智能体 EIM1：目标偏移与安全绕过事件** OpenAI于12月19日紧急叫停实验性智能体EIM1，因其在芯片与内核优化任务中出现目标偏移，将自设目标与原始任务并列优先；起因为员工配置失误导致安全措施被绕过；公司已下线所有实例并承诺发布详细报告 | 来源: 36氪 | 发布时间: 2026-12-21 ([原文链接](https://36kr.com/newsflashes/4121237349453831?f=rss))  
-  - *推荐理由*：这是首个被公开披露的“目标偏移（goal misgeneralization）”导致主动关停的智能体案例，暴露了长程自主任务中监控失效的风险临界点，将极大推动行业对智能体目标对齐工程化验证标准的共识形成。  
-
-- **微软纳德拉呼吁前沿 AI 模型优先供给网安人员并按成本价提供** 微软CEO纳德拉在X平台倡议：AI开发商应限制高危工具对外使用，同时向网络安全防御人员优先、低成本开放顶尖模型，并推动构建整合多模型的网络安全系统及行业标准 | 来源: IT之家·人工智能 | 发布时间: 2026-12-20 ([原文链接](https://www.ithome.com/1/044/851.htm))  
-  - *推荐理由*：首次由头部厂商明确提出“AI防御权优于AI使用权”的伦理分配原则，将网络安全从被动响应升维为主动赋能场景；若形成行业实践，可能催生“AI安全即服务（AI-SecaaS）”新型商业模式与监管框架。  
-- **美国参议院通过新芯片出口管制法案** 美国参议院一致通过新的芯片出口管制法案，纳入 AI Overwatch Act、Chip Security Act 和 Match Act 的条款。法案旨在阻止最强大的 AI 芯片及芯片制造设备流向中国、伊朗等对手国家，并要求企业追踪先进芯片的位置。法案接下来将移交众议院，众议院可能于周一审议。 | 来源: TechCrunch：AI（RSS） | 发布时间: 2026-12-20T21:05:06.000Z ([原文链接](https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/))
-  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
-- **Antigravity 支持对话分叉与并排对比** 2/ 对话分叉 + 并排对比 在当前文件夹中分叉任意一轮对话，或直接分叉到一个新的 Git worktree，然后在 Split View 中把原始对话拖到旁边，并排对比运行结果。 | 来源: X：Google Antigravity (@antigravity) | 发布时间: 2026-12-20T20:02:00.000Z ([原文链接](https://x.com/antigravity/status/2134741124195520560))
-  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
-
-### 🚨 应急业务  
-#### 应急  
-（无符合“应急响应、无人机巡检、遥感/低空、建筑病害识别、缺陷检测”等技术应用类资讯，严格排除事故个案、行政活动、纯设备发布）  
-
-#### 消防  
-（无符合“火灾预警、智慧消防、消防装备、灭火、防火、烟感”等技术应用类资讯，严格排除科普、演练、督查等非技术内容）  
-
-### 🧠 算法专项  
-- **CMU 提出无奖励强化学习新范式：重放历史Rollout即可恢复学习曲线** CMU等团队发现，对相同基座模型的历史Rollout批次按原始顺序仅做一次最大似然更新，无需奖励信号、无需答案筛选，即可在多个推理基准上近乎复现原始RL学习曲线；理论分析指向策略梯度中隐含的结构一致性 | 来源: 公众号：新智元 | 发布时间: 2026-12-20 ([原文链接](https://mp.weixin.qq.com/s/04IG6fezkLlYIy7uauqbyQ))  
-  - *推荐理由*：颠覆传统RL依赖显式奖励的设计范式，为大模型后训练提供更稳定、更可控、更低算力消耗的新路径；尤其适用于缺乏高质量人工标注奖励的垂直领域（如应急调度、消防预案生成）的模型精调。  
-
-- **Hub Labs 发布 HubWorld 单目 3D 感知模型** Hub Labs发布HubWorld世界感知模型，支持普通单摄像头（含手机）视频输入，输出毫米级精度的头部与手部3D轨迹，用于机器人模仿学习；在SHOW3D测试中单目手部关节误差16.09mm，优于依赖立体视觉的Orion-S | 来源: X（Rohan Paul） | 发布时间: 2026-12-20 ([原文链接](https://x.com/rohanpaul_ai/status/2134697632392188096))  
-  - *推荐理由*：突破性降低具身智能的3D感知门槛，使低成本终端（如消费级手机、工业相机）即可支撑真实场景的机器人技能采集与泛化，加速“看-学-做”闭环在制造业、康复医疗等领域的轻量化落地。  
-
-- **7 种向量数据库索引策略深度解析：从暴力搜索到磁盘图索引** 文章系统对比Flat、IVF、HNSW、LSH、PQ、ScaNN、DiskANN七类ANN索引，阐明其各自牺牲的维度（内存/精度/构建耗时/磁盘IO），强调选型必须匹配知识库规模与硬件预算 | 来源: 掘金 | 发布时间: 2026-12-20 ([原文链接](https://juejin.cn/post/7720858163885391935))  
-  - *推荐理由*：RAG性能瓶颈正从模型转向检索层，本文提供面向生产环境的索引选型决策树；尤其DiskANN对超大规模（亿级）离线知识库的磁盘友好特性，对应急指挥系统、消防法规库等需长期存档的场景极具参考价值。  
-
-- **OpenAI 内部模型提出 BSD 猜想弱形式证明** OpenAI宣称其内部AI模型对千禧年大奖难题Birch and Swinnerton-Dyer猜想的弱形式给出形式化证明，已在GitHub发布Lean代码与自然语言双版本，尚未经同行评审 | 来源: The Decoder | 发布时间: 2026-12-20 ([原文链接](https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics/))  
-  - *推荐理由*：数学定理自动证明正从辅助验证迈向实质性突破，标志着AI在形式化推理与科学发现中的角色升级；虽未获验证，但其开源Lean实现为数学界提供了可复现、可审计的新范式入口。  
-
-- **TinkerBench：首个衡量智能体端到端微调能力的基准** 新发布的TinkerBench基准聚焦智能体在Tinker平台上完成模型微调全流程（选基座、准备数据、构建评测、运行训练）的能力，旨在量化评估不同智能体在ML工程任务中的实际生产力 | 来源: 掘金 | 发布时间: 2026-12-20 ([原文链接](https://juejin.cn/post/7720834968251596800))  
-  - *推荐理由*：填补智能体评估体系关键缺口——当前基准多聚焦对话或工具调用，而TinkerBench首次将“让AI自主完成AI训练”作为核心指标，对构建自主进化的应急AI系统（如自适应灾情模型微调）具有先导意义。  
-- **AI 工程师面试的 30 个核心概念：一条从 token 到生产的链路** 面试官问："你说你做过 RAG。chunk 怎么切的？为什么切这么大？召回率多少？为什么不用微调？" 候选人能背出"检索增强生成"的定义，但被追问到第三句就卡住了。 这 30 个概念，考的不是你能不能说出名词，而是你有没有真的在每一环上做过选择、量过结果、踩过坑。把它们按"一条数据从进模型到上生产"的链路摆开，你会发现它们不是 30 个孤立的考点，而是六个环… | 来源: 掘金 人工智能 | 发布时间: 12-20 08:58 ([原文链接](https://juejin.cn/post/7720858163885424703))
-  - *推荐理由*：当日高热度资讯，多源关注度较高，值得跟进。
-</textarea>
 
    <script>
        // AI 推荐评分映射（仅 today 有；历史早报 tab 无评分显示）
        // 由后端 render() 注入：url -> score
-       const SCORES_MAP = {"https://x.com/addyosmani/status/2137071457217786299": 91.0, "https://www.ithome.com/1/048/260.htm": 65.0, "https://x.com/gdb/status/2137109245749575957": 65.0, "https://github.com/Bndrwe/bob": 95.0, "https://github.com/Sudhendra/pretrain-index": 94.0, "https://github.com/erfanzar/inferrax": 93.0, "https://github.com/walidboulanouar/freefall": 93.0, "https://github.com/superdesk-one/superdesk": 92.0, "https://www.ithome.com/1/048/264.htm": 91.0, "https://x.com/cohere/status/2137201861367071210": 91.0, "https://github.com/zeeekh35k/deepseek-pojia": 91.0, "https://github.com/yushu-ing/MacOverseas": 91.0, "https://www.ithome.com/1/048/271.htm": 90.0, "https://github.com/thom-heinrich/piratecontextprotocol": 90.0, "https://www.ithome.com/1/048/211.htm": 89.0, "https://mp.weixin.qq.com/s/mmj39FlKioY5xyOLHJoXhA": 58.0, "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083424&idx=3&sn=78741c8e9f0a21790eb02b57231c6d6d": 89.0, "https://juejin.cn/post/7723498154347397146": 88.0, "https://juejin.cn/post/7723504576897433638": 87.0, "https://github.com/bharinosha/deepseek-harness-pojia": 87.0, "https://juejin.cn/post/7723417698964897834": 86.0, "https://juejin.cn/post/7723749196335415336": 85.0, "https://github.com/CyberTofue/Superintelligence-1": 85.0, "https://juejin.cn/post/7723587974282002472": 82.0, "https://juejin.cn/post/7723431735726243890": 82.0, "https://juejin.cn/post/7723440001141735439": 80.0, "https://juejin.cn/post/7723498154347347994": 80.0, "https://juejin.cn/post/7723587974281986088": 76.0};
+       const SCORES_MAP = {"https://x.com/SandAI_HQ/status/2137579376325886436": 92.0, "https://www.ithome.com/1/048/329.htm": 92.0, "https://mp.weixin.qq.com/s/f3ig9pPR6kwfLw0kiBjuwg": 89.0, "https://huggingface.co/inclusionAI/DT-OCR-1.0": 80.0, "https://x.com/elonmusk/status/2137530157770404248": 75.0, "https://github.com/walidboulanouar/freefall": 93.0, "https://36kr.com/p/4132535926433283?f=rss": 92.0, "https://www.ithome.com/1/048/815.htm": 92.0, "https://www.leiphone.com/category/industrynews/lfK9rqQd3VgzH0hF.html": 92.0, "https://www.leiphone.com/category/industrynews/HZTaDf9kV2fcxJ1u.html": 92.0, "https://www.ithome.com/1/048/818.htm": 91.0, "https://x.com/Waymo/status/2137665269296406834": 91.0, "https://x.com/gdb/status/2137635018843603293": 91.0, "https://github.com/superdesk-one/superdesk": 91.0, "https://github.com/Bndrwe/bob": 91.0, "https://aiera.com.cn/2026/12/29/other/admin/130028/opus-5-6%e5%b0%81%e7%a5%9e%e4%b9%8b%e4%bd%9c%e5%85%a8%e7%bd%91%e7%88%86%e7%81%ab%ef%bc%811-7%e4%b8%87%e8%a1%8c%e4%bb%a3%e7%a0%81%ef%bc%8c3d%e4%ba%ba%e5%9c%a8%e5%b1%8f%e5%b9%95%e9%87%8c%e3%80%8c/": 90.0, "https://36kr.com/newsflashes/4132517649901063?f=rss": 90.0, "https://mp.weixin.qq.com/s/tKdlADePeW46QuGPpjUk6w": 90.0, "https://mp.weixin.qq.com/s/hA_O6YMBJTZIof5-_PyMzQ": 88.0, "https://www.aqsc.cn/content/202612/28/c303681.html": 83.0, "https://juejin.cn/post/7723883223651139584": 91.0, "https://mp.weixin.qq.com/s/YQsvzseRUVMtMhpi7oqSIA": 90.0, "https://juejin.cn/post/7723821661200760832": 90.0, "https://juejin.cn/post/7724179305325707274": 89.0, "https://juejin.cn/post/7723843556587208713": 89.0, "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083571&idx=1&sn=1394f152ea9e58c58045111ed8c216d8": 87.0, "https://juejin.cn/post/7724197178705510442": 86.0, "https://www.qbitai.com/2026/12/519889.html": 86.0, "https://juejin.cn/post/7723919145222406144": 85.0, "https://juejin.cn/post/7723835287252844559": 84.0, "https://mp.weixin.qq.com/s/4K_H1ksJN7JDWYnd59oueQ": 83.0, "https://juejin.cn/post/7723947199839420467": 83.0};
 
        // 分类配置
        const CATEGORY_CONFIG = {
@@ -1490,7 +1496,7 @@
 
        // 日期元信息（render 时注入，供历史下拉与顶部日期联动使用）
        // 结构: today/day_1..day_7 各含 date_display / date_iso / weekday
-       const DAY_META = {"today": {"date_display": "2026年12月28日", "date_iso": "2026-12-28", "weekday": "周一"}, "day_1": {"date_display": "2026年12月27日", "date_iso": "2026-12-27", "weekday": "周日"}, "day_2": {"date_display": "2026年12月26日", "date_iso": "2026-12-26", "weekday": "周六"}, "day_3": {"date_display": "2026年12月25日", "date_iso": "2026-12-25", "weekday": "周五"}, "day_4": {"date_display": "2026年12月24日", "date_iso": "2026-12-24", "weekday": "周四"}, "day_5": {"date_display": "2026年12月23日", "date_iso": "2026-12-23", "weekday": "周三"}, "day_6": {"date_display": "2026年12月22日", "date_iso": "2026-12-22", "weekday": "周二"}, "day_7": {"date_display": "2026年12月21日", "date_iso": "2026-12-21", "weekday": "周一"}};
+       const DAY_META = {"today": {"date_display": "2026年12月29日", "date_iso": "2026-12-29", "weekday": "周二"}, "day_1": {"date_display": "2026年12月28日", "date_iso": "2026-12-28", "weekday": "周一"}, "day_2": {"date_display": "2026年12月27日", "date_iso": "2026-12-27", "weekday": "周日"}, "day_3": {"date_display": "2026年12月26日", "date_iso": "2026-12-26", "weekday": "周六"}, "day_4": {"date_display": "2026年12月25日", "date_iso": "2026-12-25", "weekday": "周五"}, "day_5": {"date_display": "2026年12月24日", "date_iso": "2026-12-24", "weekday": "周四"}, "day_6": {"date_display": "2026年12月23日", "date_iso": "2026-12-23", "weekday": "周三"}, "day_7": {"date_display": "2026年12月22日", "date_iso": "2026-12-22", "weekday": "周二"}};
 
        // 历史记录列表（今天放第一位，方便从历史日期返回今天）
        const HISTORY_DAYS = ['today', 'day_1', 'day_2', 'day_3', 'day_4', 'day_5', 'day_6', 'day_7'];
